@@ -1,7 +1,16 @@
 # H9 — Self-loop transitions и no-response branches в MCTS
 
-**Статус:** PROPOSED — сначала требуется code audit  
+**Status:** Env-S and MF depth-2 studies completed (2026-12-02); cooldown deferred.
+
 **Ветка:** `h9/self-loop-transitions`
+
+Results: [Env-S audit and ablation](H9_EXECUTION.md),
+[learned-MF ablation](H9_MF_EXECUTION.md). Skip identity already exists in
+Env-S. On MF, all 24 identity-versus-repaired-negative confidence intervals
+include zero; identity beats the positive-on-skip control in 18/24 unadjusted
+comparisons. The raw historical precision downdate is invalid and is not the
+primary baseline. These controlled results do not prove equivalence or real-data
+benefit. The original proposal below is retained for context.
 
 > H9 продолжает новые линии H1–H4. Перед реализацией проверить, не
 > поддерживает ли текущий planner эквивалентные переходы уже сейчас.

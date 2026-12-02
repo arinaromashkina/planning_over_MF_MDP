@@ -1,5 +1,30 @@
 # Decision log
 
+- 2026-12-02 — H10 adapts ReCache-style multi-budget REINFORCE to chance-node
+  MCTS using sequential Gumbel-Top-1 action/cutoff decisions. B counts every
+  simulator transition call, including revisits; unique nodes are measured
+  separately, with no free rollout. Start with disjoint randomized Env-S catalogs
+  and known dynamics to isolate compute allocation. Shared frozen V_logging,
+  UCT/uniform/untrained/budget-blind controls, exact DP evaluation, interpolation
+  budgets and source-hashed server runs are specified in
+  `docs/H10_BUDGET_ADAPTIVE_MCTS.md`. This is not yet a learned-MF result.
+
+- 2026-12-02 — MF H9 audit found the historical negative rank-one precision
+  update invalid for ~99% of inspected proposals. The new comparison explicitly
+  uses a repaired negative-observation baseline (+0.5*alpha precision), identity,
+  time-decay heuristic and positive-on-skip control. MF trains on engagements;
+  all arms share the same real observer, learned heads and utility. Protocol,
+  privileged quality control, depth-2/MCTS budgets and limitations are frozen in
+  `docs/H9_MF_EXECUTION.md`. Restored the missing Python data package from the
+  existing server copy and anchored dataset ignore/sync rules at repository root.
+
+- 2026-12-02 — H9 Gate A finds Env-S already implements preference identity on
+  observed skip; MF skip updates are not identity. Run a controlled Env-S ablation
+  using existing MCTS, with S0=S1 and an explicitly named forced-positive control.
+  Synthetic drift, response offsets, matched budgets, remaining-horizon handling,
+  repeat semantics and inference limits are frozen in `docs/H9_EXECUTION.md`.
+  This run does not establish a learned-MF result or finish the optional cooldown arm.
+
 Format: date — decision — context/assumption — consequence.
 
 - 2026-11-11 — Reproduction targets the paper text of arXiv:2607.02115v2 (6 pages, incl.

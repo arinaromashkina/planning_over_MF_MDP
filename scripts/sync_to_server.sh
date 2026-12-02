@@ -8,7 +8,7 @@ cd "$(dirname "$0")/.."
 rsync -avz \
   --exclude='.git' \
   --exclude='.venv' \
-  --exclude='data/' \
+  --exclude='/data/' \
   --exclude='outputs/' \
   --exclude='checkpoints/' \
   --exclude='logs/' \

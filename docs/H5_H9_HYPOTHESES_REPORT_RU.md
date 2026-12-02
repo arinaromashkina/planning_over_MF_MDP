@@ -1,6 +1,7 @@
 # Отчёт по гипотезам H5–H9
 
 Дата: 2026-11-25.
+H9 results updated: 2026-12-02; other hypotheses retain their original scope.
 Продолжение `H1_H4_HYPOTHESES_REPORT_RU.md`; нумерация линий та же (новые H1–H9,
 не фазовые H1–H3 из Phase 5). Дизайн-документы: `docs/H5_…DESIGN.md` …
 `docs/H9_…DESIGN.md`; план пакета: `docs/README_H5_H10_RESEARCH_PLAN_RU.md`.
@@ -11,7 +12,7 @@
 | H6 | Response-aware recency/dual-channel fold-in user embedding | 🟡 COMPLETE: SPLIT — recency REJECTED, tuned dual-channel SUPPORTED (conditional, эффект малый) |
 | H7 | SASRec-style трансформер как action-conditioned world model | 🔴 REJECTED (лучшая transition-модель, но true J значимо хуже даже oracle) |
 | H8 | Logistic MF: Bernoulli likelihood внутри факторизации | 🔴 REJECTED на обоих уровнях (predictive и decision) |
-| H9 | Self-loop / no-response ветви в MCTS | ⚪ PROPOSED — только дизайн-док; аудит и эксперименты не запускались |
+| H9 | Self-loop / no-response ветви в MCTS | COMPLETE (Env-S + MF depth2): no demonstrated advantage over valid negative evidence; positive-on-skip control is worse in 18/24 unadjusted MF comparisons |
 
 ---
 
@@ -264,26 +265,41 @@ cooldown и termination обновляются в любом случае. Те 
 unexposed ≠ negative; censored ≠ no-response; finite horizon без бесплатного
 увеличения горизонта.
 
-**Статус: PROPOSED — не проверялась.** На ветке `h9/self-loop-transitions` (worktree
-`planning_over_MF_MDP_h9`) существует только дизайн-документ
-(`docs/H9_SELF_LOOP_TRANSITIONS_DESIGN.md`, untracked); обязательный **code audit
-(Gate H9-A)** не выполнялся, кода/тестов/outputs нет.
+**Status: completed for Env-S and learned-MF depth2 (2026-12-02).** Gate H9-A
+found that Env-S already implements skip identity, so no duplicate was added.
+Its 30-cell ablation completed; at low response without drift, identity minus
+positive-on-skip control is +0.10883, CI95 [0.08763, 0.12882]. This is not a new
+improvement over the existing Env-S baseline, which already uses identity.
 
-**Что запланировано (по дизайн-доку):**
-1. Аудит фактического пути action → response sampling → fold-in → consumed set:
-   может ли preference-компонент остаться прежним после confirmed no-response уже
-   сейчас. Если эквивалентный self-loop реализован — не дублировать, закрыть как
-   already implemented.
-2. Если нет — армы: S0 (текущая семантика), S1 (explicit no-response identity),
-   S2 (no-response + time-only drift), S3 (cooldown re-exposure, exploratory),
-   S4 (oracle). Метрики: true J(π), paired CI95, oracle regret; контроль, что выигрыш
-   не объясняется ошибкой reward/termination.
+The MF study completed 30 cells: 5 seeds x 3 true skip regimes x 2 response
+offsets, 2,000 training / 400 validation / 200 paired evaluation users per cell.
+It compared exact depth2 and MCTS depth2 with logged/privileged item-quality
+controls, trained iALS factors and shared response/hazard models.
+
+- Identity minus repaired negative evidence: **0/24 CI95s exclude zero**;
+  point estimates range from -0.00330 to +0.00261. Extra self-loop benefit is
+  unproven, not formally equivalent to zero.
+- Identity minus positive-on-skip control: **18/24 unadjusted CI95s positive**;
+  the remaining six include zero. Distinguishing skips from clicks helps versus
+  this misspecified control.
+- MF-space decay versus identity: **0/24 nonzero CI95s**. This is a fixed
+  heuristic, not an identified true-preference drift model.
+- Historical skip `alpha_w=-0.5*alpha` fails the positive-definiteness condition
+  in 92.24%-99.90% of inspected training-state proposals. The primary baseline
+  explicitly adds valid positive precision for negative feedback instead;
+  comparisons must not be attributed to the invalid historical code.
+
+Reports: [Env-S](H9_EXECUTION.md), [learned MF](H9_MF_EXECUTION.md). All 570
+MF return arrays and 72 contrast means were checked. Raw outputs remain ignored
+under `outputs/h9/` and `outputs/h9_mf/`. Scope: synthetic environments, depth2
+for MF, exploratory intervals; cooldown/re-exposure and real-log OPE were not run.
 
 ---
 
 ## Общая картина после H5–H9
 
-- **Три REJECTED (H5, H7, H8), один SPLIT (H6), одна неначатая линия (H9).** Паттерн
+- **Three REJECTED (H5, H7, H8), one SPLIT (H6), H9 COMPLETE without demonstrated
+  self-loop benefit over valid negative evidence.** Паттерн
   H1–H4 — «апгрейды компонентов не двигают true J в MF-flavored режиме» — подтверждён
   ещё на трёх независимых компонентах: parameter uncertainty (H5), likelihood/objective
   факторизации (H8), transition model (H7).
@@ -301,9 +317,10 @@ unexposed ≠ negative; censored ≠ no-response; finite horizon без бесп
   с обратной стороны дважды (H6 violation-контроль −0.025; H8 PU-абляция AUC
   0.522 vs 0.731); разрыв «predictive ≠ decision» повторился в H5 (Stage B vs C),
   H7 (E7-A vs E7-B) и H8 (lmf_pu калибровка vs J).
-- **Следующие шаги по плану** (`README_H5_H10_RESEARCH_PLAN_RU.md`): H9 audit
-  (Gate H9-A — проверить, не реализован ли no-response self-loop уже сейчас), затем
-  H10-A (GRPO в истинном simulator с фиксированными MF state и candidate pool).
+- **Current follow-up:** H9 audit and the controlled Env-S/MF studies are complete.
+  The separately scoped [H10 budget-aware scheduler](H10_EXECUTION.md) also
+  completed with an inconclusive first result. Further claims need their own
+  protocol; neither study establishes transfer to real users.
 
 **Артефакты линий:** `outputs/h5/REPORT.md` (основной репо),
 `planning_over_MF_MDP_h6/outputs/h6/`, `planning_over_MF_MDP_h7/outputs/h7/`,

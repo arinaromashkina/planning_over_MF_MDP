@@ -95,13 +95,15 @@ src/mf_mdp/              ← mf (iALS+fold-in), mdp (state/transition/reward),
 experiments/             ← reproduction, diagnostics, phase4, phase5 runners
 figures/                 ← make_figures.py + rendered figures (tracked)
 studio/                  ← one-slide report + generator (RU)
-tests/                   ← 55 math/structure/environment tests
+tests/                   ← math/structure/environment tests, including H9/H10
 docs/                    ← research plan, reproduction, diagnostics, phase4/5 docs, logs
 outputs/                 ← run artifacts (git-ignored)
 ```
 
 ## Documentation
 
+- [H9_MF_EXECUTION.md](docs/H9_MF_EXECUTION.md) — **H9 MF results**: no demonstrated self-loop advantage over valid negative evidence; [Env-S results](docs/H9_EXECUTION.md)
+- [H10_BUDGET_ADAPTIVE_MCTS.md](docs/H10_BUDGET_ADAPTIVE_MCTS.md) — multi-budget learned MCTS scheduler protocol; [results](docs/H10_EXECUTION.md): inconclusive return gain, higher scheduling overhead
 - [paper/ARTICLE.md](paper/ARTICLE.md) — **the article draft** (abstract, intro, problem statement, method, results, limitations) with [references.bib](paper/references.bib)
 - [RESEARCH_PLAN.md](docs/RESEARCH_PLAN.md) — research questions and phase map
 - [REPRODUCTION.md](docs/REPRODUCTION.md) — reproduction protocol and verdict
