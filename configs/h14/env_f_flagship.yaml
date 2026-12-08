@@ -45,7 +45,7 @@ aliasing:
   sat_min_gap: 0.3
 tierB_users: 3000
 seeds: [0, 1, 2]
-n_procs: 4
+n_procs: 2
 true_policy:
   top_cats: 5
   per_cat: 2
