@@ -337,8 +337,9 @@ def main():
 
     gate = {}
     if rep is not None and rep.use_mf:
+        n_gate = len(prefixes)  # tier-B cap may have shortened prefixes
         U = np.stack([rep.init_state(*prefixes[u], V, ials_A0).mf.u
-                      for u in range(n_eval)])
+                      for u in range(n_gate)])
         pairs = find_aliasing_pairs(U, users["s"], **cfg.get("aliasing", {}))
         mism, deltas = oracle_action_mismatch(EnvF(env_cfg), users["t"], users["s"], pairs)
         gate = {"n_pairs": int(len(pairs)), "mismatch_rate": float(mism),
