@@ -152,7 +152,7 @@ def cell_cache(env_cfg: EnvFConfig, data_cfg: dict, ials_cfg: IALSConfig):
         pref_arrays[f"pref_cats_{u}"] = p[1]
         pref_arrays[f"pref_y_{u}"] = p[2]
         pref_arrays[f"pref_dt_{u}"] = p[3]
-    tmp = path + f".tmp{os.getpid()}"
+    tmp = path + f".tmp{os.getpid()}.npz"  # numpy appends '.npz'; keep it in the name
     np.savez_compressed(
         tmp,
         V=V, q=env.q, cat=env.cat,
@@ -190,8 +190,9 @@ def fit_world_model(rep_kind: str, rep_cfg: dict, train: dict, val: dict,
     if "gru" in rep_kind:
         cell = GRUCellWrapper(V.shape[1], rep_cfg.get("gru_hidden", 32), seed=seed)
         t0 = time.time()
-        cell.fit(train, epochs=rep_cfg.get("gru_epochs", 3),
-                 control=rep_cfg.get("gru_control", "clean"), seed=seed)
+        cell.fit(train, epochs=rep_cfg.get("gru_epochs", 10),
+                 control=rep_cfg.get("gru_control", "clean"), seed=seed,
+                 log_every=rep_cfg.get("gru_log_every", 5))
         info["gru_fit_sec"] = round(time.time() - t0, 1)
         gru_cell = cell
     tau_hat = rep_cfg.get("tau_hat", 3.0)

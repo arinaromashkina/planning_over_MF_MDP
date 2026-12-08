@@ -257,20 +257,26 @@ class GRUCellWrapper:
     """torch GRUCell + linear response head; numpy in/out. Import-guarded."""
 
     def __init__(self, dim: int, hidden: int = 32, seed: int = 0):
+        if hidden != dim:
+            raise ValueError(f"zz interaction block needs hidden == dim, got {hidden} vs {dim}")
         try:
             import torch
         except ImportError as e:  # pragma: no cover
             raise ImportError("gru reps need torch (pip install torch)") from e
-        self.torch = torch
         self.dim, self.hidden = dim, hidden
         g = torch.Generator().manual_seed(seed)
         self.cell = torch.nn.GRUCell(dim + 2, hidden)
-        self.head_w = torch.zeros(hidden + dim + 1)
-        self.head_b = torch.zeros(1)
+        self.head_w = torch.nn.Parameter(torch.zeros(hidden + dim + 1))
+        self.head_b = torch.nn.Parameter(torch.zeros(1))
         with torch.no_grad():
             for p in self.cell.parameters():
                 p.copy_(torch.randn(p.shape, generator=g) * 0.1)
-        self._xs = None
+        self._seed = seed
+
+    @staticmethod
+    def _torch():
+        import torch
+        return torch
 
     def zero_state(self) -> np.ndarray:
         return np.zeros(self.hidden)
@@ -279,15 +285,15 @@ class GRUCellWrapper:
         return np.concatenate([e_item, [float(y), np.log1p(dt)]])
 
     def step(self, z: np.ndarray, e_item: np.ndarray, y: float, dt: float) -> np.ndarray:
-        torch = self.torch
+        torch = self._torch()
         with torch.no_grad():
             x = torch.tensor(self._x(e_item, y, dt), dtype=torch.float32)[None, :]
             h = torch.tensor(z, dtype=torch.float32)[None, :]
             h2 = self.cell(x, h)
         return h2.numpy()[0]
 
-    def fit(self, trajs: dict, epochs: int = 3, lr: float = 1e-2,
-            control: str = "clean", batch_users: int = 512, seed: int = 0,
+    def fit(self, trajs: dict, epochs: int = 10, lr: float = 2e-2,
+            control: str = "clean", batch_users: int = 128, seed: int = 0,
             log_every: int = 0):
         """End-to-end BPTT: predict y_t from (z_t, e_{a_t}, q_{a_t}).
 
@@ -295,7 +301,7 @@ class GRUCellWrapper:
         corrupts the ENCODER inputs only; the response head always scores the true
         (z_t, a_t).
         """
-        torch = self.torch
+        torch = self._torch()
         rng = np.random.default_rng(seed)
         E_all = trajs["E"]
         q_all = trajs["q"]
@@ -336,6 +342,7 @@ class GRUCellWrapper:
                 prev_items = np.roll(enc_items, 1, axis=1)
                 prev_y = np.roll(enc_ys, 1, axis=1)
                 prev_items[:, 0] = -1  # start token -> zeros
+                prev_y[:, 0] = 0.0
                 x = np.zeros((B, Lm, self.dim + 2), dtype=np.float32)
                 valid_prev = prev_items >= 0
                 x[valid_prev, : self.dim] = E_all[prev_items[valid_prev]]

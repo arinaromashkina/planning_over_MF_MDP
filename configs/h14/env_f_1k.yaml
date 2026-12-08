@@ -32,14 +32,14 @@ rep:
   tau_grid: [2.0, 4.0, 6.0, 8.0, 12.0]
   recency_k: 10
   gru_hidden: 32
-  gru_epochs: 3
+  gru_epochs: 10
 policy:
   l: 64
   nsim: 64
   depth: 8
   c_uct: 1.4
 aliasing:
-  cos_eps: 0.0005
+  cos_eps: 0.002
   sat_min_gap: 0.3
 tierB_users: 3000
 seeds: [0, 1, 2, 3, 4]

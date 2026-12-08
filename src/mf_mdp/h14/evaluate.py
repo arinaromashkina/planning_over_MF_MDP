@@ -23,6 +23,11 @@ WORKER: dict = {}
 
 def init_worker_wm(env_cfg_dict, kind, kwargs, wm_nocat, ials_A0):
     """Pool initializer: rebuild the catalog + world model inside the worker."""
+    try:
+        import torch
+        torch.set_num_threads(1)
+    except ImportError:
+        pass
     env = EnvF(EnvFConfig(**env_cfg_dict))
     wm = wm_nocat
     wm.E = env.V.astype(np.float32)

@@ -106,6 +106,28 @@ class EnvF:
         self.cat_top_items: list[np.ndarray] = []
         for c in range(C):
             self.cat_top_items.append(np.flatnonzero(self.cat == c))
+        # User-independent quality machinery, built ONCE (behavior_candidates is
+        # called ~10^5-10^6 times per run — rebuilding per call was the flagship
+        # bottleneck, found by py-spy 2026-12-08).
+        pad = max(len(x) for x in self.cat_top_items)
+        qmat = np.full((C, pad), -1.0)
+        for c in range(C):
+            items_c = self.cat_top_items[c]
+            qmat[c, : len(items_c)] = self.q[items_c]
+        self._pad = pad
+        self._qmat = qmat
+        self._order = np.argsort(-qmat, axis=1)  # (C, pad) rank -> position
+        self._cat_max_q = qmat.max(axis=1)       # (C,)
+        self._rank_cache: dict[int, np.ndarray] = {}
+
+    def _best_by_rank(self, per_cat: int) -> np.ndarray:
+        if per_cat not in self._rank_cache:
+            out = np.empty((self.cfg.n_categories, per_cat), dtype=np.int64)
+            for c in range(self.cfg.n_categories):
+                items_c = self.cat_top_items[c]
+                out[c] = items_c[self._order[c, :per_cat]]
+            self._rank_cache[per_cat] = out
+        return self._rank_cache[per_cat]
 
     # ---- user state -----------------------------------------------------
 
@@ -209,23 +231,13 @@ class EnvF:
         (t - beta*s) never contains cold high-q categories).
 
         Quality order inside a category is user-independent: padded per-category
-        quality matrix, argsorted once per call.
+        quality matrix, argsorted ONCE in __init__ (per-call rebuild was the
+        flagship bottleneck, found by py-spy 2026-12-08).
         """
         cfg = self.cfg
         n = t.shape[0]
         cat_score = t - cfg.sat_beta * s  # (n, C), quality handled inside category
-        C = cfg.n_categories
-        pad = max(len(x) for x in self.cat_top_items)
-        qmat = np.full((C, pad), -1.0)
-        for c in range(C):
-            items_c = self.cat_top_items[c]
-            qmat[c, : len(items_c)] = self.q[items_c]
-        order = np.argsort(-qmat, axis=1)  # (C, pad) rank -> position in cat_top_items
-        best_by_cat_rank = np.empty((C, per_cat), dtype=np.int64)
-        for c in range(C):
-            items_c = self.cat_top_items[c]
-            best_by_cat_rank[c] = items_c[order[c, :per_cat]]
-        cat_max_q = qmat.max(axis=1)  # (C,)
+        best_by_cat_rank = self._best_by_rank(per_cat)
         top = np.argpartition(cat_score, -top_cats, axis=1)[:, -top_cats:]
         ncols = top_cats + q_cats
         out = np.empty((n, ncols, per_cat), dtype=np.int64)
@@ -234,7 +246,7 @@ class EnvF:
             for k in range(per_cat):
                 out[:, j, k] = best_by_cat_rank[cj, k]
         if q_cats > 0:
-            topq = np.argpartition(cat_max_q, -q_cats)[-q_cats:]
+            topq = np.argpartition(self._cat_max_q, -q_cats)[-q_cats:]
             for j in range(q_cats):
                 for k in range(per_cat):
                     out[:, top_cats + j, k] = best_by_cat_rank[topq[j], k]
