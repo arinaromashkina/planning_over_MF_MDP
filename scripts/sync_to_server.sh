@@ -8,10 +8,10 @@ cd "$(dirname "$0")/.."
 rsync -avz \
   --exclude='.git' \
   --exclude='.venv' \
-  --exclude='data/' \
-  --exclude='outputs/' \
-  --exclude='checkpoints/' \
-  --exclude='logs/' \
+  --exclude='/data/' \
+  --exclude='/outputs/' \
+  --exclude='/checkpoints/' \
+  --exclude='/logs/' \
   --exclude='__pycache__/' \
   --exclude='.DS_Store' \
   ./ "${REMOTE}:${DEST}"

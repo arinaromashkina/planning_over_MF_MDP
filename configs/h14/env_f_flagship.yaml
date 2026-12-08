@@ -1,0 +1,54 @@
+# Flagship cell: max scale (per owner decision 2026-12-07). d/n = 32/200000 —
+# deep flat-leverage zone per the H13 scaling law, so MF-only planning is expected
+# to collapse to greedy BY CONSTRUCTION; the fatigue/gru arms carry live state
+# transitions and are the test of sufficiency.
+
+env:
+  n_items: 200000
+  n_categories: 50
+  dim: 32
+  horizon: 24
+  gamma: 0.95
+  sat_beta: 1.6
+  sat_kappa: 0.2
+  rec_tau: 8.0
+  taste_alpha_pos: 0.4
+  taste_alpha_neg: -0.02
+  taste_drift: 0.03
+  dt_sigma: 0.5
+  obs_noise: 0.3
+  seed: 0
+data:
+  n_train: 100000
+  n_val: 10000
+  n_eval: 20000
+  n_episodes: 3
+  burn_in: 12
+  eps: 0.2
+ials:
+  dim: 32
+  alpha: 1.0
+  lam: 1.0
+  n_iter: 10
+rep:
+  tau_grid: [2.0, 4.0, 6.0, 8.0, 12.0]
+  recency_k: 10
+  gru_hidden: 32
+  gru_epochs: 3
+policy:
+  l: 64
+  nsim: 64
+  depth: 8
+  c_uct: 1.4
+aliasing:
+  cos_eps: 0.0005
+  sat_min_gap: 0.3
+tierB_users: 3000
+seeds: [0, 1, 2, 3, 4]
+n_procs: 8
+true_policy:
+  top_cats: 5
+  per_cat: 2
+  nsim: 64
+  depth: 10
+  c_uct: 1.4

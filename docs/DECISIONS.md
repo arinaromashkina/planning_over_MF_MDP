@@ -64,3 +64,29 @@ Format: date — decision — context/assumption — consequence.
   full-catalog Plan-K (n_sim=100): the planner's own argmax, not a true-reward optimum.
   J(pi) = raw eq. (8) discounted return of the recommended slate rolled out in the
   MF-MDP model (unnormalized rewards).
+
+## H14 (2026-12-07/08) — Representation sufficiency for planning
+
+- Line H14 registered in workspace `docs/H14_REPRESENTATION_SUFFICIENCY_DESIGN.md`;
+  branch `h14/representation-sufficiency`, worktree `planning_over_MF_MDP_h14`
+  (based on h2 tree f33423f — fullest: envs/sequential/planning/data).
+- Env-F design AFTER two pilot gates (both findings precede any main run):
+  1. Pure satiation-recovery with STATIC taste has ZERO greedy-vs-optimal tension
+     (plan1-true == greedy-true to 4 decimals at tau=3 and tau=8, J=0.3104):
+     the dynamics are separable across substitute categories, myopic is near-optimal
+     (same failure mode as H1's Env-P pilot). -> added taste assimilation
+     (investment): consumption moves taste toward the consumed category.
+  2. Weak assimilation (alpha 0.12) + harsh termination (c0=-2, c1=3) makes
+     investment suicidal: steering trajectories lose -0.12..-0.52 (cold-start
+     engagement ~0.15 throttles the investment rate below the session lifetime).
+     -> recalibrated: eng_a 6->3 (cold-start p ~ 0.42), alpha_pos 0.3->0.4,
+     termination (-3, 1.5). Result: MCTS-true beats greedy-true by +0.058..+0.123
+     (4 users, nsim=64/depth=10) — planning headroom exists and is large.
+  3. Oracle/planner candidate pools must include top-quality categories
+     (q_cats=2; behavior_candidates gains a q_cats argument) — greedy pools by
+     (t - beta*s) never contain cold high-q investment targets.
+- Response/hazard logistics are fit on STANDARDIZED features; the affine map is
+  folded back into raw-space weights (pilot: unstandardized lr=0.5 logistic gave
+  ECE 0.43 / log-loss 1.75 — worse than constant).
+- Cell cache keys include every env dynamics parameter (a stale-key bug swapped
+  catalogs across dynamics arms until 2026-12-08).

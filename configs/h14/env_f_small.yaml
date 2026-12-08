@@ -1,0 +1,53 @@
+# H14 Env-F configs. Cells: scale x dynamics arm. One file per cell; the grid
+# driver loops (config x rep x policy). All counts paired via fixed seeds.
+
+# ---- local smoke (minutes) ----
+env:
+  n_items: 5000
+  n_categories: 50
+  dim: 32
+  horizon: 24
+  gamma: 0.95
+  sat_beta: 1.6
+  sat_kappa: 0.2
+  rec_tau: 8.0
+  taste_alpha_pos: 0.4
+  taste_alpha_neg: -0.02
+  taste_drift: 0.03
+  dt_sigma: 0.5
+  obs_noise: 0.3
+  seed: 0
+data:
+  n_train: 4000
+  n_val: 1000
+  n_eval: 2000
+  n_episodes: 2
+  burn_in: 12
+  eps: 0.2
+ials:
+  dim: 32
+  alpha: 1.0
+  lam: 1.0
+  n_iter: 8
+rep:
+  tau_grid: [2.0, 4.0, 6.0, 8.0, 12.0]
+  recency_k: 10
+  gru_hidden: 32
+  gru_epochs: 2
+policy:
+  l: 48
+  nsim: 48
+  depth: 8
+  c_uct: 1.4
+aliasing:
+  cos_eps: 0.001
+  sat_min_gap: 0.3
+tierB_users: 3000
+seeds: [0, 1, 2]
+n_procs: 4
+true_policy:
+  top_cats: 5
+  per_cat: 2
+  nsim: 64
+  depth: 10
+  c_uct: 1.4

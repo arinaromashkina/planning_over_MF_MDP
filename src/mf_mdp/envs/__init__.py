@@ -6,5 +6,7 @@ EnvSConfig. The environment is defined INDEPENDENTLY of any learned model.
 """
 
 from .discrete_env import EnvS, EnvSConfig, GreedyPolicy, DPPolicy, MCTSPolicy
+from .env_f import EnvF, EnvFConfig
 
-__all__ = ["EnvS", "EnvSConfig", "GreedyPolicy", "DPPolicy", "MCTSPolicy"]
+__all__ = ["EnvS", "EnvSConfig", "GreedyPolicy", "DPPolicy", "MCTSPolicy",
+           "EnvF", "EnvFConfig"]
