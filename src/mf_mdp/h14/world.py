@@ -108,21 +108,27 @@ class FeatureMap:
         rep = self.rep
         E32 = getattr(self, "E32", None)
         Ef = E32 if E32 is not None else E
-        e_coeff = w[self.slices["e"]].copy()
-        s = Ef @ e_coeff.astype(Ef.dtype) + self.q * w[self.slices["q"]][0] + b
-        if rep.use_mf:
-            u = st.mf.u
-            uhat = u / max(np.linalg.norm(u), 1e-9)
-            sl = self.slices["mf"]
-            s += Ef @ ((w[sl][0] * u + w[sl][1] * uhat).astype(Ef.dtype))
+        s = Ef @ self._e_coeff(w, st).astype(Ef.dtype) + self.q * w[self.slices["q"]][0] + b
         if rep.use_gru:
-            z = st.gru.z
-            s += float(w[self.slices["z"]] @ z)
-            s += Ef @ ((w[self.slices["zz"]] * z).astype(Ef.dtype))
+            s += float(w[self.slices["z"]] @ st.gru.z)
         cf = self._cat_feats(st)
         if cf is not None:
             s += cf[cat] @ w[self.slices["cat"]]
         return s
+
+    def _e_coeff(self, w: np.ndarray, st: RepState) -> np.ndarray:
+        """Item-embedding coefficient of one head (vector over raw e)."""
+        rep = self.rep
+        e_coeff = w[self.slices["e"]].copy()
+        if rep.use_mf:
+            u = st.mf.u
+            uhat = u / max(np.linalg.norm(u), 1e-9)
+            sl = self.slices["mf"]
+            e_coeff += w[sl][0] * u + w[sl][1] * uhat
+        if rep.use_gru:
+            z = st.gru.z
+            e_coeff += w[self.slices["zz"]] * z
+        return e_coeff
 
 
 # ------------------------------------------------------------------ world model
@@ -153,8 +159,29 @@ class WorldModel:
         z = self.fmap.catalog_scores(st, self.haz_w, self.haz_b, self.E, self.cat)
         return 1.0 / (1.0 + np.exp(-np.clip(z, -30, 30)))
 
+    def triple_catalog(self, st: RepState) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """(p, R, h) over the catalog in ONE E32 pass. The per-step catalog scan
+        is memory-bandwidth-bound at flagship scale (25 MB per pass), so the
+        planners route all hot loops through this instead of three passes."""
+        ws = (self.resp_w, self.rew_w, self.haz_w)
+        e3 = np.stack([self.fmap._e_coeff(w, st) for w in ws], axis=1)
+        S = self.fmap.E32 @ e3.astype(self.fmap.E32.dtype)  # (N, 3)
+        q3 = np.array([w[self.fmap.slices["q"]][0] for w in ws])
+        S += self.q[:, None] * q3[None, :]
+        cf = self.fmap._cat_feats(st)
+        if cf is not None:
+            c3 = np.stack([w[self.fmap.slices["cat"]] for w in ws], axis=1)
+            S += cf[self.cat] @ c3
+        if self.rep.use_gru:
+            S += np.array([float(w[self.fmap.slices["z"]] @ st.gru.z) for w in ws])[None, :]
+        S += np.array([self.resp_b, self.rew_b, self.haz_b])[None, :]
+        p = 1.0 / (1.0 + np.exp(-np.clip(S[:, 0], -30, 30)))
+        h = 1.0 / (1.0 + np.exp(-np.clip(S[:, 2], -30, 30)))
+        return p, S[:, 1], h
+
     def expected_reward_catalog(self, st: RepState) -> np.ndarray:
-        return self.p_catalog(st) * self.R_catalog(st)
+        p, R, _ = self.triple_catalog(st)
+        return p * R
 
     def p_items(self, st: RepState, items: np.ndarray) -> np.ndarray:
         X = self.fmap.rows(st, items, self.E, self.cat)

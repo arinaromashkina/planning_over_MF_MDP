@@ -84,8 +84,14 @@ class ReplayState:
         ue = float(self.u @ V[item])
         c = float(self.u @ V[item]) / max(vnorm[item] * np.linalg.norm(self.u), 1e-9)
         row = [ue, c, log_pop[item], cluster_base[cluster]]
-        if self.kind in ("mf_recency", "mf_fatigue"):
+        if self.kind == "mf_fatigue":
             row += [self.counts[cluster], self.t_since[cluster]]
+        elif self.kind == "mf_recency":
+            w = (np.arange(self.K) + 1.0) / self.K  # oldest -> newest
+            agg = (self.hist * w[:, None]).sum(axis=0)
+            ages_min = self.ages.min(axis=0)
+            ages_min = np.where(np.isfinite(ages_min), ages_min, self.max_age)
+            row += [agg[cluster], ages_min[cluster]]
         return row
 
     def update(self, V, item, cluster, y, dt_days):

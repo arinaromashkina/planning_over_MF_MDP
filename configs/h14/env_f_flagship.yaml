@@ -22,7 +22,7 @@ data:
   n_train: 100000
   n_val: 10000
   n_eval: 20000
-  n_episodes: 3
+  n_episodes: 2
   burn_in: 12
   eps: 0.2
 ials:
@@ -44,7 +44,7 @@ aliasing:
   cos_eps: 0.002
   sat_min_gap: 0.3
 tierB_users: 3000
-seeds: [0, 1, 2, 3, 4]
+seeds: [0, 1, 2]
 n_procs: 8
 true_policy:
   top_cats: 5
