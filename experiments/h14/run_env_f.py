@@ -264,7 +264,7 @@ def eval_policy(env_cfg_dict, rep_kind, wm, kind, users, n_episodes, seeds, kwar
             args_extra = (env_cfg_dict, kind, kwargs, wm_nocat, ials_A0)
         with ctx.Pool(n_procs, initializer=init, initargs=args_extra) as pool:
             args = _chunked(users["t"], users["s"], users["prefixes"], n_episodes,
-                            int(sd), n_procs * 4)
+                            int(sd), n_procs)
             fn = run_true_chunk if kind == "__true__" else run_learned_chunk
             out = pool.map(fn, args)
         results[int(sd)] = np.concatenate([np.asarray(c) for c in out])
