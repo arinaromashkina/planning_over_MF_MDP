@@ -146,11 +146,13 @@ def _plan1_user(wm: WorldModel, st, p: np.ndarray, R: np.ndarray,
 def run_learned_chunk_batched(args) -> list[float]:
     """Lockstep batched evaluation of greedy / plan1 for a chunk of users.
 
-    Episodes of a chunk run in lockstep; per step, ONE (N x d)@(d x 3B') GEMM
-    scores all alive users (the sequential path re-read the 25 MB catalog for
-    every user — the flagship bottleneck). Env stepping stays per-user with a
-    dedicated Generator per (user, episode) so episode realizations are
-    reproducible.
+    The chunk is processed in sub-blocks of BLOCK users: per step, ONE
+    (N x d)@(d x 3B') GEMM scores all alive users of the block (the
+    sequential path re-read the 25 MB catalog for every user — the flagship
+    bottleneck). Sub-blocking caps the score matrix at N*3*BLOCK*4 bytes
+    (307 MB at N=200k; an uncapped full chunk was 12 GB and got OOM-killed).
+    Env stepping stays per-user with a dedicated Generator per (user,
+    episode) so episode realizations are reproducible.
     """
     wm: WorldModel = WORKER["wm"]
     kind = WORKER["kind"]
@@ -158,52 +160,59 @@ def run_learned_chunk_batched(args) -> list[float]:
     env = WORKER["env"]
     ials_A0 = WORKER["ials_A0"]
     (t0, s0, prefixes, n_episodes, seed) = args
-    B = len(t0)
+    B_total = len(t0)
     H = env.cfg.horizon
     gamma = env.cfg.gamma
     cat, V = env.cat, env.V
     l = int(kwargs.get("l", 64))
-    out = np.zeros((B, n_episodes))
-    for ep in range(n_episodes):
-        states = [wm.rep.init_state(*prefixes[u], V, ials_A0) for u in range(B)]
-        t = t0.copy()
-        s = s0.copy()
-        tb = t0.copy()
-        alive = np.ones(B, dtype=bool)
-        totals = np.zeros(B)
-        rngs = [np.random.default_rng(seed + 1009 * u + 7919 * ep)
-                for u in range(B)]
-        for step in range(H):
-            idx = np.flatnonzero(alive)
-            if idx.size == 0:
-                break
-            S = _batched_triple_scan(wm, states, idx)  # (N, 3B')
-            S3 = S.reshape(S.shape[0], idx.size, 3)
-            p_all = _sig(S3[..., 0])
-            R_all = S3[..., 1]
-            h_all = _sig(S3[..., 2])
-            if kind == "greedy":
-                acts = np.argmax(p_all * R_all, axis=0)
-            else:
-                acts = np.array([
-                    _plan1_user(wm, states[u], p_all[:, j], R_all[:, j],
-                                h_all[:, j], l, gamma)
-                    for j, u in enumerate(idx)])
-            for j, u in enumerate(idx):
-                a = int(acts[j])
-                r, term, s2, t2, eng, dt = env.step(
-                    t[u][None, :], s[u][None, :], np.array([a]), rngs[u],
-                    tb[u][None, :])
-                s[u] = s2[0]
-                t[u] = t2[0]
-                totals[u] += (gamma ** step) * float(r[0])
-                if bool(term[0]):
-                    alive[u] = False
+    BLOCK = 128
+    returns: list[float] = []
+    for b0 in range(0, B_total, BLOCK):
+        b1 = min(b0 + BLOCK, B_total)
+        B = b1 - b0
+        for ep in range(n_episodes):
+            states = [wm.rep.init_state(*prefixes[u], V, ials_A0)
+                      for u in range(b0, b1)]
+            t = t0[b0:b1].copy()
+            s = s0[b0:b1].copy()
+            tb = t0[b0:b1].copy()
+            alive = np.ones(B, dtype=bool)
+            totals = np.zeros(B)
+            rngs = [np.random.default_rng(seed + 1009 * u + 7919 * ep)
+                    for u in range(b0, b1)]
+            for step in range(H):
+                idx = np.flatnonzero(alive)
+                if idx.size == 0:
+                    break
+                S = _batched_triple_scan(wm, states, idx)  # (N, 3B')
+                S3 = S.reshape(S.shape[0], idx.size, 3)
+                p_all = _sig(S3[..., 0])
+                R_all = S3[..., 1]
+                h_all = _sig(S3[..., 2])
+                if kind == "greedy":
+                    acts = np.argmax(p_all * R_all, axis=0)
                 else:
-                    states[u] = wm.rep.transition(
-                        states[u], a, int(cat[a]), bool(eng[0]), float(dt[0]), V)
-        out[:, ep] = totals
-    return out.ravel().tolist()
+                    acts = np.array([
+                        _plan1_user(wm, states[idx[j]], p_all[:, j], R_all[:, j],
+                                    h_all[:, j], l, gamma)
+                        for j in range(idx.size)])
+                for jj in range(idx.size):
+                    j = int(idx[jj])
+                    a = int(acts[jj])
+                    r, term, s2, t2, eng, dt = env.step(
+                        t[j][None, :], s[j][None, :], np.array([a]), rngs[j],
+                        tb[j][None, :])
+                    s[j] = s2[0]
+                    t[j] = t2[0]
+                    totals[j] += (gamma ** step) * float(r[0])
+                    if bool(term[0]):
+                        alive[j] = False
+                    else:
+                        states[j] = wm.rep.transition(
+                            states[j], a, int(cat[a]), bool(eng[0]),
+                            float(dt[0]), V)
+            returns.extend(totals.tolist())
+    return returns
 
 
 def run_true_chunk(args) -> list[float]:

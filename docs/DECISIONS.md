@@ -98,3 +98,12 @@ Format: date — decision — context/assumption — consequence.
   vs 0.6125) — within seed noise. Jobs finished BEFORE the switch keep their
   sequential numbers (pairing by user/episode index unaffected). planK stays
   sequential (tier-B, 3k users). Grid re-launched with skip-existing.
+- OOM post-mortem (2026-12-09): the first batched evaluator built the score
+  matrix for the WHOLE pool chunk (5000 users x 200k items x 3 heads x 4 B =
+  12 GB) — global OOM killed the tmux grids. Fixed by sub-blocking at 128
+  users (S <= 307 MB). The block rewrite initially introduced an alive-index
+  misalignment (flatnonzero indices vs positions) that silently degraded J
+  (0.33 vs 0.62 on the smoke check); caught by the distribution check against
+  the sequential path, fixed, and the corrected blocked evaluator reproduces
+  the sequential smoke numbers exactly (mf 0.3774 vs 0.3766; mf_fatigue
+  0.6153 vs 0.6125).
