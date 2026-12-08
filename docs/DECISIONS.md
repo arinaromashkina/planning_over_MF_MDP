@@ -90,3 +90,11 @@ Format: date — decision — context/assumption — consequence.
   ECE 0.43 / log-loss 1.75 — worse than constant).
 - Cell cache keys include every env dynamics parameter (a stale-key bug swapped
   catalogs across dynamics arms until 2026-12-08).
+- E14-1 eval mid-run switch (2026-12-08, ~20:20 server): the sequential per-user
+  evaluator was bandwidth-bound at N=200k (~2 h/job). Replaced greedy/plan1 with a
+  lockstep batched evaluator (one (N x d)@(d x 3B') GEMM per step-batch over B=128
+  alive users; per-(user, episode) RNG streams). Verified against the sequential
+  path on the smoke cell: |dJ| <= 0.003 (mf 0.3774 vs 0.3766; mf_fatigue 0.6153
+  vs 0.6125) — within seed noise. Jobs finished BEFORE the switch keep their
+  sequential numbers (pairing by user/episode index unaffected). planK stays
+  sequential (tier-B, 3k users). Grid re-launched with skip-existing.
