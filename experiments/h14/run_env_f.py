@@ -250,7 +250,10 @@ def _chunked(t0, s0, prefixes, n_episodes, seed, n_chunks):
 
 def eval_policy(env_cfg_dict, rep_kind, wm, kind, users, n_episodes, seeds, kwargs,
                 ials_A0, n_procs) -> dict[int, np.ndarray]:
-    ctx = get_context("fork")
+    # spawn (not fork): the parent runs BLAS-backed fits before this point, and
+    # forking a multithreaded numpy process deadlocked the pool workers (hours
+    # of silent repopulation loops, found by py-spy 2026-12-09).
+    ctx = get_context("spawn")
     wm_nocat = None
     if wm is not None:
         wm_nocat = copy.deepcopy(wm)
