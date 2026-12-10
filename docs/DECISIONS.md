@@ -107,3 +107,12 @@ Format: date — decision — context/assumption — consequence.
   the sequential path, fixed, and the corrected blocked evaluator reproduces
   the sequential smoke numbers exactly (mf 0.3774 vs 0.3766; mf_fatigue
   0.6153 vs 0.6125).
+- GPU port (2026-12-10, owner question on idle L4): the whole line was CPU-only
+  per the repo's NumPy convention, leaving the L4 idle while ~55 TFLOP/job of
+  catalog scans ran on 2-4 vCPUs. torch 2.14.1+cu126 installed (only CUDA index
+  with Python 3.14 wheels); GPU-resident policy step (mm + feature adds +
+  sigmoid + top-k on L4; only actions/candidates downloaded), single-state scans
+  via _gpu_mm_fn for planK. dtype fix at upload (e_coeff is float64, GPU f32).
+  CPU fallback intact (tests 14/14). planK remains Python-sequential MCTS, so
+  its wall time is still hours (GPU accelerates scans only). Jobs after this
+  switch used the GPU step; numbers are identical up to float32 rounding.
