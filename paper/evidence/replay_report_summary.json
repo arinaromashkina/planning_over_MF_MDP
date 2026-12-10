@@ -1,0 +1,26 @@
+{
+  "evidence_level": "report-level; transcribed from previously audited completed reports",
+  "source_revision": "cdc7992",
+  "sources": {
+    "H6": "outputs/h6/REPORT_KUAIREC.md",
+    "H11": "outputs/h11/REPORT.md",
+    "H12": "outputs/h12/REPORT.md"
+  },
+  "retrieval": {
+    "source": "H6",
+    "protocol": "GTS",
+    "metric": "next-positive Recall@10",
+    "positive_only": 0.0201,
+    "recency": 0.0495,
+    "difference": 0.0294,
+    "difference_ci95": [0.0285, 0.0303]
+  },
+  "replay_contrasts": [
+    {"source": "H6", "protocol": "GTS", "label": "Recency vs positive-only", "mean": -0.0884, "ci95": [-0.0947, -0.0825]},
+    {"source": "H11", "protocol": "LLN", "label": "Updated greedy vs static", "mean": 0.0070, "ci95": [0.0051, 0.0092]},
+    {"source": "H11", "protocol": "GTS", "label": "Aligned ranker vs greedy", "mean": -0.0123, "ci95": [-0.0194, -0.0050]},
+    {"source": "H12", "protocol": "LLN", "label": "SASRec top-50 vs full pool", "mean": -0.0101, "ci95": [-0.0166, -0.0038]},
+    {"source": "H12", "protocol": "GTS", "label": "SASRec top-100 vs full pool", "mean": -0.0495, "ci95": [-0.0572, -0.0422]},
+    {"source": "H11", "protocol": "GTS", "label": "Popularity ranker vs greedy", "mean": 0.0157, "ci95": [0.0119, 0.0196]}
+  ]
+}

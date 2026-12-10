@@ -1,0 +1,4 @@
+# Optional document verification and figure generation; not required for LaTeX-only builds.
+numpy>=1.26
+matplotlib>=3.8
+pypdf>=5

@@ -1,435 +1,998 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=2.4cm]{geometry}
-\usepackage{amsmath,amssymb,amsfonts}
-\usepackage{booktabs}
-\usepackage{graphicx}
-\usepackage[dvipsnames]{xcolor}
-\usepackage{hyperref}
-\usepackage{booktabs}
-\usepackage{caption}
-\captionsetup{font=small,labelfont=bf}
-
-\title{Beyond Optimistic Planning: When Does Learning Stochastic User Dynamics\\
-Make Recommendation Planning Better?}
-\author{Arina Romashkina\\
-\small AI VK / Scientific Studio research project\\
-\small \url{github.com/arinaromashkina/planning_over_MF_MDP}}
-\date{November 2026}
-
-\newcommand{\J}{J(\pi)}
+\documentclass{article}
+\usepackage{iclr2026_conference,times}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,tabularx,array}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\iclrfinalcopy
 \newcommand{\E}{\mathbb{E}}
-
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calI}{\mathcal{I}}
+\newtheorem{proposition}{Proposition}
+\title{Beyond Predictive Accuracy:\\Evaluating Planning over\\Matrix-Factorization States}
+\author{Arina Romashkina\\Central University\\
+\url{https://github.com/arinaromashkina/planning_over_MF_MDP}}
 \begin{document}
 \maketitle
+% Use the ICLR layout without a running conference or manuscript banner.
+\fancyhead{}
+\renewcommand{\headrulewidth}{0pt}
 
 \begin{abstract}
-The MF-MDP formulation casts top-K retrieval as planning over the implicit-ALS
-posterior: the state is the fold-in posterior $(P,u)$, the transition is a closed-form
-rank-one update that \emph{optimistically} assumes every recommendation is accepted, and
-the reward mixes cosine relevance with a posterior-alignment term. We reproduce this
-method and show that, on MovieLens-1M under the leave-last-$n$ protocol, the static
-baseline is reproduced (Recall@10 0.0704 vs.\ 0.0694 reported) but the reported planning
-gains are not. A leverage analysis explains why: the quantity driving the reward's
-alignment term is bounded by $\approx d/n_{\text{items}}$ for spread embedding
-geometries and correlates with item popularity rather than user relevance, leaving the
-planning layer quality-inert. We then ask whether \emph{learning stochastic user
-responses} fixes this. In two controlled environments with known generative dynamics and
-exact oracles we show that feedback-conditioned stochastic planning reaches the oracle
-and beats the optimistic planner by $+0.122$ (paired bootstrap CI95 $[0.115, 0.129]$)
-when the state representation is faithful, and does not differ from it ($-0.004$, CI95
-$[-0.010, 0.002]$) when the state is a compressed MF posterior. The benefit of deeper
-planning is governed by the same bottleneck: regret falls $5$--$15\times$ from depth-2 to
-full-horizon planning once the model is reasonable, and response-model estimation error
-stops being binding once the model saturates. On KuaiRand-1K, graded engagement
-(watch-ratio) is predictable and transfers to randomized exposure (AUC $0.839 \to
-0.826$), while binary click prediction is policy-bound and temporally miscalibrated
-(ECE $0.234$). Our answer to ``when does learning a stochastic recommendation environment
-make planning better?'' is: only when the state representation carries the dynamics ---
-otherwise the transition model's sophistication is irrelevant.
+Planning over matrix-factorization states offers an inexpensive extension of static
+recommendation, but improving a predictive model does not necessarily improve the
+resulting decisions. We investigate this distinction through reproduction, learned
+reward and value components, replay with observed outcomes, and controlled simulation.
+Our evaluation separates retrieval accuracy, response prediction, state updating,
+and the incremental value of search. We establish a catalog-average leverage bound
+and characterize the information lost by an order-invariant state, without treating
+either property as a universal explanation of planning performance. On KuaiRec,
+a recency update improves next-positive recall by 0.0294 while reducing mean replay
+reward by 0.0884. Under a leave-last-100 protocol, ordinary positive-feedback updates
+improve replay reward by 0.0070, whereas additional item-level search contributes
+little. A cluster planner improves over its cluster-static baseline by 0.0170,
+with a conditional 95\% confidence interval of [0.0099, 0.0247], but remains 0.1629
+below item-level static ranking on matched users. In a discrete controlled
+environment, learned stochastic planning improves cumulative utility over optimistic
+planning by 0.122, with a 95\% confidence interval of [0.115, 0.129]. We also audit
+new representation experiments and identify implementation and evaluation defects
+that prevent confirmatory interpretation. The findings demonstrate that useful
+state updates, stronger prediction, and effective search are distinct outcomes.
+Planning gains depend on the evaluated model and policy class; the observed replay
+gains do not establish causal improvements for real users.
 \end{abstract}
 
+\noindent\textbf{Keywords:} sequential recommendation; matrix factorization;
+model-based planning; learned reward; Monte Carlo tree search; offline evaluation.
+
 \section{Introduction}
+A recommender can predict the next interaction accurately and still make poor
+sequential decisions. Prediction follows the distribution of logged interactions;
+a policy selects its own actions, changes its observed history, and may face a
+different distribution. This distinction matters when a retrieval model is extended
+with a learned reward, a value function, or a search procedure. The relevant question
+is whether the extension improves the decisions made by the complete system.
 
-A recommendation is never an isolated event. A consumed item changes the user, and
-therefore what should be retrieved next; a poor pick can end the session or push the
-user into an irrelevant region of the catalog. Sequential recommendation is naturally a
-Markov decision process: the state describes the user's current context, the action is
-the recommended item, the reward is the user's feedback, and the transition encodes how
-the state evolves. Exploiting this structure for \emph{candidate generation} --- quickly
-selecting a small set of promising items from a large catalog --- is the goal of the
-starting paper~\cite{trapeznikov2026mfmdp}, which builds an MDP directly on the
-implicit-ALS posterior. The user state is the pair $(P, u)$ where $P = A^{-1}$ is the
-inverse precision of the fold-in least-squares problem, actions are catalog items with
-fixed embeddings, and the transition is a closed-form Sherman--Morrison rank-one
-update~\cite{sherman1950morrison} that folds the recommended item in as \emph{accepted}
-positive feedback --- an \textbf{optimistic} dynamics model. The reward combines a
-cosine relevance term with a posterior-alignment term driven by the leverage
-$\ell = v^{\top} P v$, and the compared planners span static retrieval, one-step
-lookahead (Plan-1), and horizon-$K$ MCTS (Plan-K).
+We study this question using the matrix-factorization (MF) Markov decision process
+(MF-MDP) of \citet{trapeznikov2026mfmdp}. The method represents a user by an implicit
+alternating-least-squares (iALS) vector and an inverse precision matrix
+\citep{hu2008ials}. An imagined accepted recommendation updates this state analytically,
+enabling Monte Carlo tree search (MCTS) with fixed item factors. The starting paper proposes learning
+values and using sequence models as future directions. These extensions are
+attractive because they could add sequential reasoning without retraining a large
+recommender at every decision.
 
-The optimistic transition is, however, a misspecified model of the user: real users
-skip, partially consume, dislike, or leave. Whether planning over such a posterior helps
-at all --- and whether replacing the optimistic assumption with a \emph{learned
-stochastic response model} changes the answer --- is an open and falsifiable question.
-It cannot be answered from logged-data metrics alone, because the counterfactual
-dynamics are unobservable: responses to unexposed items are unknown, and the logging
-policy confounds what is visible.
+However, a fold-in update changes an estimator; it is not automatically a model of
+how a person's preferences change. The planner's similarity-based reward is also
+different from observed engagement and cumulative utility. A value model trained
+on returns from the logging policy need not evaluate the planner's policy. These
+mismatches motivate evaluating components and decisions separately.
 
-\paragraph{What exists.}
-Learned world models for recommendation are an active area. MCRL~\cite{li2023mcrl}
-learns reward and transition structure with contrastive objectives; ROLeR~\cite{zhang2024roler}
-and R3S~\cite{shu2025r3s} refine reward models and uncertainty penalties; KuaiSim~\cite{zhao2023kuaisim},
-RecSim NG~\cite{hsu2021recsimng}, and the KuaiEnv of CIRS~\cite{gao2023cirs} provide
-hand-built simulators; a recent session-level REINFORCE method~\cite{matveev2026sessionreinforce}
-simulates user feedback at test time; WMG-RL~\cite{li2026wmg} distills a frozen user
-engagement world model into a policy. Model-based RL contributes the planning machinery:
-MuZero~\cite{schrittwieser2020muzero}, Sampled MuZero~\cite{hubert2021sampledmuzero} for
-large action spaces, Stochastic MuZero's chance nodes~\cite{antonoglou2022stochasticmuzero},
-MOReL's pessimism under model error~\cite{kidambi2020morel}, and the value-equivalence
-principle~\cite{grimm2021valueequivalence} that justifies planning over a compressed,
-value-oriented state.
+Our research proceeds from reproduction to controlled extensions and then to dense
+real-data replay. We ask: (1) do gains in prediction or retrieval transfer to the
+policy objective; (2) what does search add beyond ordinary state updates; and
+(3) how do the state representation and action space constrain those gains?
+The newest completed experiments vary reward alignment, candidate pools, search
+budgets, and cluster actions. An additional representation study is included as
+an audited, unfinished extension.
 
-\paragraph{What is missing.}
-None of these works measures, against a \emph{known} true environment, whether
-feedback-conditioned stochastic dynamics create planning value \emph{specifically over
-the analytic MF posterior} --- the representation used in production retrieval stacks
-via iALS~\cite{hu2008ials,rendle2022ials}. The starting paper evaluates only on logged
-data; the learned-model approaches evaluate inside their own models or on offline
-proxies. The contribution of the transition model itself is therefore confounded.
+The contribution is an empirical and analytical account of the conditions under
+which MF planning helps. We separate the value of updates from the value of search,
+verify positive cluster-policy contrasts against stronger matched baselines, and
+bound the interpretation of leverage and state aliasing. We find both positive and
+negative effects, depending on the setting. The evidence supports neither a universal
+failure of planning nor a general claim that a richer predictive model improves it.
 
-\paragraph{Our proposal.}
-We keep the analytic posterior and replace only the optimistic assumption. A learned
-stochastic response model $p_\phi(y \mid s, a)$, trained on decision-time features,
-feeds exact feedback-conditioned weighted fold-in transitions $(\alpha, \beta)$, and a
-chance-node lookahead planner evaluates actions under the resulting Bellman equation.
-All claims are validated in controlled environments with known dynamics and exact
-oracles, at matched compute budgets, with paired bootstrap confidence intervals.
-
-\paragraph{Contributions.}
-\begin{itemize}
-  \item A test-verified reproduction of the MF-MDP pipeline and a mechanistic
-  explanation of its inertness on MovieLens-1M: the alignment-driving leverage is a
-  popularity proxy bounded by $\approx d/n_{\text{items}}$.
-  \item A controlled-environment answer to when stochastic planning helps: faithful
-  state $\rightarrow$ near-oracle gains; compressed MF posterior $\rightarrow$ no effect.
-  \item An error-versus-depth analysis: deeper planning cuts regret sharply once the
-  model is reasonable; model error stops binding once the response model saturates.
-  \item A KuaiRand-1K validation: graded engagement transfers to randomized exposure;
-  binary click does not.
-\end{itemize}
-
-\section{Problem statement}
-
-\paragraph{Plain form.}
-At each step a recommender shows one item $a$; the user responds stochastically with
-$y \in \{\text{engage}, \text{skip}\}$ and may terminate; the response changes the
-user's future preferences. We ask which planning model --- optimistic or stochastic ---
-produces better \emph{sequences} of recommendations.
-
-\paragraph{Formal statement.}
-Let $s_t$ be a representation of the user's history, $a_t$ an item from the catalog,
-$y_t$ the response, $d_t$ termination, and $r_t$ the immediate utility. A planner maps
-states to actions. The objective is the expected discounted return under the \emph{true}
-transition $T^{*}$:
-\begin{equation}
-  \J \;=\; \E_{\pi, T^{*}} \left[ \sum_{t=0}^{H-1} \gamma^{t} r_t \right]
-  \quad\longrightarrow\quad
-  \pi^{*} \in \arg\max_{\pi \in \Pi} \J .
-\end{equation}
-The internal training criterion is the negative log-likelihood of observed responses
-(and, for value heads, Monte-Carlo return-to-go regression under a \emph{named} policy).
-External criteria are $\J$ in the true environment, regret against an exact oracle,
-Recall@10 / nDCG@10 on logged data (secondary only), and latency. Constraints: offline
-data support, matched compute budgets, documented assumptions. The model class:
-logistic/MLP response heads, analytic weighted fold-in transitions, ridge/MLP value
-heads, and chance-node lookahead search.
-
-\paragraph{Labeling contract.}
-Four concepts are kept separate throughout: (i) the response distribution $p_\phi$;
-(ii) the utility mapping $U(y)$; (iii) the logging-policy value $V_{\text{logging}}$,
-estimated from logged trajectories; (iv) the target-policy value $V^{\pi}$, which we do
-not claim to estimate on real data. Monte-Carlo returns from logs are always reported as
-logging-policy value.
-
-\section{Related work}
-
-Table~\ref{tab:related} summarizes the closest lines; the full table is in the
-repository (\texttt{docs/LITERATURE\_REVIEW\_PHASE5.md}). The defensible gap is the
-controlled-environment measurement of optimistic-vs-stochastic planning over the
-analytic MF posterior, with error-vs-depth accounting. We do not claim novelty for
-learned world models, reward or value learning, or MCTS per se.
-
-\begin{table}[t]
-\centering\small
-\caption{Closest work vs.\ ours (full table in the repository).}
-\label{tab:related}
-\begin{tabular}{@{}llll@{}}
-\toprule
-Work & State & Dynamics & Planning \\
-\midrule
-MCRL 2023 & neural seq & contrastive & none \\
-ROLeR 2024 & neural & world model & none \\
-R3S 2025 & neural & world model & none \\
-KuaiSim 2023 & simulator & hand-crafted & evaluation \\
-RecSim NG 2021 & ecosystem & probabilistic program & --- \\
-CIRS 2022 & latent interest & counterfactual causal & --- \\
-Session-REINFORCE 2026 & two-tower & feedback model & rollout scaling \\
-WMG-RL 2026 & LLM/UEWM & learned env model & none \\
-\midrule
-\textbf{This work} & \textbf{MF posterior} & \textbf{learned response + exact fold-in} &
-\textbf{chance-node lookahead} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\section{Method}
-
-\subsection{The MF-MDP and the optimistic baseline}
-
-For a user history $H$, the fold-in solves
-$\min_u \sum_i c_i (p_i - u^{\top} v_i)^2 + \lambda \|u\|^2$ with
-$A = \lambda I + \sum_i c_i v_i v_i^{\top}$, $b = \sum_{i \in H} c_i v_i$, $u = A^{-1} b$.
-The state is $s = (P, u)$ with $P = A^{-1}$. The optimistic transition folds the chosen
-item $a$ in as a unit-confidence positive:
-\begin{equation}
-  z = Pv, \quad \ell = v^{\top} P v, \quad
-  P^{+} = P - \frac{zz^{\top}}{1+\ell}, \quad
-  u^{+} = u + \frac{z(1 - u^{\top} v)}{1 + \ell},
-\end{equation}
-with self-score shift $\Delta s(a) = \frac{\ell}{1+\ell}(1 - u^{\top} v)$ and reward
-$r(s,a) = \operatorname{sim}(u, v_a) + \eta / (1 + |\Delta s(a)|)$. We verified all
-closed forms against direct recomputation (inverse and weighted least squares).
-
-\subsection{Reproduction findings that shape the method}
-
-Our reproduction (Section~\ref{sec:results-repro}) shows the static baseline is
-reproduced but the planning gains are not. The mechanism, established by a dedicated
-diagnostic phase, is structural: for spread embedding geometries the leverage obeys
-$\ell \lesssim d / n_{\text{items}}$ (verified via the trace identity
-$\lambda \operatorname{tr}(P) + \sum_i \ell_i + \alpha \sum_{i \in H} \ell_i = d$), and
-$\ell$ correlates with item norm and popularity (Spearman up to $1.0$ / $0.96$) far more
-than with user relevance. The alignment term is therefore inert where embeddings are
-good and popularity-sorted where it is active. Learned reward variants (response
-distribution $\times$ fixed utility; direct expected-utility regression) lose to the
-paper heuristic on MovieLens-1M, whose only labels are 4-vs-5-star ratings on consumed
-items (response AUC $0.62$).
-
-\subsection{The stochastic model}
-
-The response model $p_\phi(y \mid s, a)$ is a logistic or small-MLP head on decision-time
-features (cosine, leverage, self-shift, item norm, train-period popularity, state
-summaries); a termination hazard head models churn. Transitions are \emph{exact weighted
-fold-ins}: for response type with confidence increment $\alpha_w$ and target increment
-$\beta_w$,
-\begin{equation}
-  P^{+} = P - \frac{\alpha_w z z^{\top}}{1 + \alpha_w \ell}, \qquad
-  u^{+} = u + \frac{z(\beta_w - \alpha_w u^{\top} v)}{1 + \alpha_w \ell},
-\end{equation}
-which we proved and tested to equal the exact re-fold of the extended history for
-$(\alpha_w, \beta_w) = (\alpha, 1+\alpha)$ on engagement. Planning uses chance-node
-lookahead,
-\begin{equation}
-  Q(s,a) = \E_{y \sim p_\phi} \left[ r(s,a,y) + \gamma (1 - h(s,a)) \, V(s') \right],
-\end{equation}
-with $V$ either the exact oracle (Env-S), a bounded-candidate closed form, or a learned
-leaf value.
-
-\subsection{Controlled environments (Experiment A)}
-
-\paragraph{Env-S (exact oracle).}
-Twelve discrete states (interest mode $\times$ fatigue), ten items with documented
-affinities and qualities. Engagement
-$p_i(s) = \sigma(4(m_i[s] - 0.5) + q_i)$; reward $q_i m_i[s] (1 - 0.35 f)$ on engagement;
-assimilation to the item's dominant mode w.p.\ $\rho = 0.6$; termination hazard
-$\sigma(-1.5 - 4r)$. Handcrafted high-quality off-mode items create greedy-vs-optimal
-tension. The exact oracle is backward induction over the $12$-state MDP.
-
-\paragraph{Env-C (approximate oracle).}
-Continuous true state $\theta_t \in \mathbb{R}^{16}$ with assimilation/drift dynamics,
-latent per-step response noise, termination hazard on mismatch; iALS factors are trained
-on logged trajectories; planners see only the MF posterior $(P, u)$ and use learned
-response/termination heads with exact weighted fold-ins. The oracle is a high-budget
-MCTS in the true environment (labeled approximate).
-
-\section{Experimental setup}
-
-MovieLens-1M under leave-last-1 ($n_{\text{test}}=1$) for the reproduction; MF
-hyperparameters are unreported in the starting paper and were selected on a validation
-sweep (documented in \texttt{docs/DECISIONS.md}). Env-S: $5$ seeds, $4000$ rollouts per
-policy, exact DP oracle; stochastic components trained on trajectories from
-$\varepsilon$-greedy and uniform behavior policies. Env-C: $5$ seeds, $200$ evaluation
-users per seed, true-environment $\J$. KuaiRand-1K: chronological split (standard period
-1 $\to$ standard period 2), decision-time-only features, the randomized-exposure file as
-an unbiased probe. Reported metrics: $\J$, regret vs oracle, Recall@10/nDCG@10, latency;
-AUC / log-loss / Brier / ECE for response models.
-
-\section{Results}
-
-\subsection{Reproduction and diagnostics (MovieLens-1M)}
-\label{sec:results-repro}
-
-\begin{table}[t]
-\centering\small
-\caption{MovieLens-1M LLN reproduction (6035 test users, 3 seeds): ours vs.\ the paper.}
-\label{tab:repro}
-\begin{tabular}{@{}lcccc@{}}
-\toprule
-Method & Ours R@10 & Paper R@10 & Ours nDCG & Paper nDCG \\
-\midrule
-Static (dot) & \textbf{0.0704} & 0.0694 & 0.0343 & 0.0567 \\
-Static cosine (ablation) & 0.0696 & --- & 0.0342 & --- \\
-Plan-1 (cos) & 0.0694 & 0.0762 & 0.0341 & 0.0612 \\
-Plan-1 (dot ablation) & 0.0704 & 0.0630 & 0.0343 & 0.0513 \\
-Plan-K (subset, 1 seed) & 0.0685 & 0.0764 & 0.0343 & 0.0611 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Table~\ref{tab:repro}: Static(dot) is reproduced within the paper's variance; the
-planning gains are not. The diagnostics phase established the mechanism (leverage as a
-popularity proxy; alignment inert or harmful; nine geometry variants without a planning
-gain). A candidate-generation bug found during the reward-semantics audit (consumed
-items leaking into ANN pools when $l \ge n_{\text{unconsumed}}$) was fixed and
-regression-tested; the earlier ``popularity amplification'' interpretation was retracted
-in a dated addendum --- the paper's alignment term \emph{decreases} in leverage.
-
-\subsection{Controlled environments}
-
-\begin{table}[t]
-\centering\small
-\caption{Env-S ablation ($5$ seeds, $4000$ rollouts, matched depth-$H$ budgets):
-true-environment return $\J$. Stochastic $-$ optimistic $= +0.122$, CI95 $[0.115, 0.129]$.}
-\label{tab:envs}
-\begin{tabular}{@{}lcc@{}}
-\toprule
-Planner & $\J$ mean & $\J$ std \\
-\midrule
-Greedy (myopic) & 0.559 & 0.002 \\
-Optimistic depth-$H$ (paper T0) & 0.523 & 0.012 \\
-\textbf{Stochastic depth-$H$ (ours)} & \textbf{0.645} & 0.007 \\
-Oracle (exact DP) & 0.651 & 0.007 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{A1 (planning correctness).}
-Greedy differs from the DP-optimal policy ($\J$ gap $0.084$, CI95 $[0.069, 0.099]$);
-chance-node MCTS converges to the DP choice as the simulation budget grows (residual
-disagreements are statistically tied states). This cross-check caught a bug in our first
-DP oracle (it ignored assimilation failure); the corrected oracle is Monte-Carlo
-verified.
-
-\paragraph{A3 (Env-S ablation).}
-Table~\ref{tab:envs}: the stochastic planner nearly matches the exact oracle
-(regret $0.006$) and beats the optimistic planner decisively. The learned response
-model recovers the environment (AUC $0.75$, ECE $0.012$; assimilation estimate
-$\hat\rho = 0.599$ vs.\ true $0.6$).
-
-\begin{table}[t]
-\centering\small
-\caption{Env-C ablation (MF posterior; $5$ seeds, $200$ users each):
-stochastic $-$ optimistic $= -0.004$, CI95 $[-0.010, 0.002]$.}
-\label{tab:envc}
-\begin{tabular}{@{}lcc@{}}
-\toprule
-Planner & $\J$ mean & $\J$ std \\
-\midrule
-Greedy MF (no planning) & 0.171 & 0.039 \\
-Optimistic 2-step & 0.217 & 0.059 \\
-Stochastic 2-step & 0.213 & 0.054 \\
-True-state greedy (reference) & 0.685 & 0.082 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{A4 (Env-C ablation).}
-Table~\ref{tab:envc}: over the compressed MF posterior, stochastic and optimistic
-planners do not differ; both sit far below the true-state greedy. The bottleneck is the
-representation (iALS alignment with the true factors $\approx 0.6$), not the transition
-model.
-
-\paragraph{H3 (depth $\times$ noise).}
-\begin{table}[t]
-\centering\small
-\caption{Env-S regret vs exact oracle by planning depth and response-noise level
-($3000$ training trajectories; full grid in the repository).}
-\label{tab:h3}
-\begin{tabular}{@{}lcccc@{}}
-\toprule
-Response noise $\sigma$ & depth 2 & depth 6 & depth 2 (250 traj) & depth 6 (250 traj) \\
-\midrule
-0.5 & 0.110 & 0.013 & 0.110 & 0.025 \\
-1.5 & 0.124 & 0.001 & 0.124 & 0.026 \\
-3.0 & 0.134 & 0.009 & 0.134 & 0.041 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Table~\ref{tab:h3}: regret falls $5$--$15\times$ from depth-2 to depth-6 at every noise
-level; estimation error (training-set size) further reduces regret at depth 6, but the
-response model saturates quickly --- the transition structure is exactly known here, so
-no ``depth hurts'' regime appears.
-
-\subsection{KuaiRand-1K}
-
-\begin{table}[t]
-\centering\small
-\caption{KuaiRand-1K response models (chronological split; $5$M training rows).
-Popularity-only baselines: AUC $0.51$--$0.54$.}
-\label{tab:kuairand}
-\begin{tabular}{@{}lccccc@{}}
-\toprule
-Target & Test AUC & Test ECE & Rand AUC & Rand ECE & Base rate (test) \\
-\midrule
-click & 0.607 & 0.234 & 0.515 & 0.438 & 0.377 \\
-long\_view & 0.627 & 0.104 & 0.542 & 0.366 & 0.261 \\
-wr80 on clicks & \textbf{0.839} & \textbf{0.043} & \textbf{0.826} & 0.229 & 0.559 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Table~\ref{tab:kuairand}: graded engagement (watch-ratio $\ge 0.8$ on clicks) is
-predictable and transfers to randomized exposure; binary click is policy-bound and
-temporally miscalibrated (ECE $0.234$ on the chronological test) --- direct evidence of
-temporal drift for calibration-sensitive uses.
-
-The transition validation at full scale (all eligible sessions; top-5000 pool; iALS on
-clicks) shows the MF posterior state predicting the next in-session click with test AUC
-$0.586$ (train $0.659$), ECE $0.044$; per-position AUC is flat in $0.57$--$0.61$ with
-late-session calibration degradation (ECE $0.099$ at position $7$). On real data, as in
-Env-C, the MF representation is the bottleneck.
-
+Figure~\ref{fig:overview} summarizes the policy loop and the distinct evaluation targets.
 \begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/main_figure.pdf}
-\caption{The project's main message: stochastic feedback-conditioned planning pays only
-when the state carries the dynamics. Left (faithful state, Env-S): stochastic $\approx$
-oracle, $+0.122$ over optimistic. Right (compressed MF posterior, Env-C): no difference.}
-\label{fig:main}
+\centering\includegraphics[width=\linewidth]{overview_v3_1.pdf}
+\caption{The evaluated system family. A history produces the planner state; a surrogate
+or learned model supplies scores to the policy. Only observed feedback closes the
+outer loop; hypothetical feedback is used inside search. Prediction, retrieval,
+and decision quality have separate evaluation targets. The two decision settings
+use different outcome assumptions and are never pooled.}
+\label{fig:overview}
 \end{figure}
 
-\section{Limitations}
+\section{Related work}
+\paragraph{Retrieval and sequential representations.}
+iALS remains a competitive baseline under careful tuning \citep{hu2008ials,rendle2021ials}.
+EASE \citep{steck2019ease} and reproducibility studies \citep{dacrema2019progress}
+reinforce the need to compare complex methods with strong simple alternatives.
+SASRec \citep{kang2018sasrec} and BERT4Rec \citep{sun2019bert4rec} encode ordered
+histories, whereas an ordinary MF state aggregates positive observations. A sequence
+model can therefore improve retrieval without making a downstream planner's reward
+more appropriate. Our candidate-pool experiments test this transfer directly.
 
-Env-S and Env-C are handcrafted; their contrast indicates the role of the state
-representation but is not a strict single-variable isolation. Simulator results are
-diagnostics, not evidence of real-user improvement. MovieLens-1M lacks exposure labels;
-KuaiRand propensities are not verified, so no off-policy evaluation claims are made.
-$V_{\text{logging}}$ (logging-policy value) is never $V^{\pi}$; target-policy value
-remains unimplemented. The KuaiRand response model uses basic features; the $3.4$GB
-statistic feature file is unused.
+\paragraph{Feedback models for recommendation.}
+MCRL combines contrastive modeling and conservative value learning
+\citep{li2023mcrl}; ROLeR refines rewards and uncertainty penalties
+\citep{zhang2024roler}; R3S studies reward balancing and diversity
+\citep{shu2025r3s}. CIRS models counterfactual interaction and overexposure
+\citep{gao2022cirs}. Session-level retrieval with simulated feedback
+\citep{matveev2026session} and engagement world models for policy learning
+\citep{li2026wmg} further motivate learned reward and transition components.
+Our focus is their motivation applied to a lightweight analytic state, rather than
+an empirical comparison with these complete systems.
+
+\paragraph{Models, values, and search.}
+MuZero couples learned dynamics, rewards, and values with search
+\citep{schrittwieser2019muzero}; Sampled MuZero addresses large action spaces
+\citep{hubert2021sampled}. EfficientZero, EfficientZero V2, and UniZero develop
+more data-efficient or scalable models
+\citep{ye2021efficientzero,wang2024efficientzero,pu2024unizero}.
+Dreamer and TD-MPC2 optimize behavior through latent models
+\citep{hafner2023dreamer,hansen2023tdmpc2}. Transformer world models
+\citep{micheli2022iris}, Decision Transformer \citep{chen2021decision}, and Trajectory
+Transformer \citep{janner2021trajectory} use sequence modeling in different ways.
+The value-equivalence principle \citep{grimm2020value} explains why a model useful
+for planning need not optimize the same criterion as a predictive model.
+
+\paragraph{Evaluation and computation.}
+Model-based policy optimization studies rollout length under model error
+\citep{janner2019mbpo}; MOPO, MOReL, and COMBO address unsupported states in offline
+learning \citep{yu2020mopo,kidambi2020morel,yu2021combo}. RecSim NG and KuaiSim
+provide broader simulators \citep{mladenov2021recsimng,zhao2023kuaisim}.
+MovieLens, KuaiRec, and KuaiRand differ in observation coverage
+\citep{harper2015movielens,gao2022kuairec,gao2022kuairand}; dense observations do not
+remove the assumptions required for sequential policy evaluation
+\citep{jiang2015dr}. We distinguish calibration \citep{guo2017calibration} from
+policy performance and state the statistical unit \citep{agarwal2021statistical}.
+Held-out catalogs test only a limited form of generalization
+\citep{kirk2023generalisation}. Finally, ReCache \citep{aliev2026recache} motivates
+learning computation allocation across budgets. Our separate scheduler experiment
+uses REINFORCE \citep{williams1992reinforce} and compares with upper confidence
+bounds applied to trees (UCT; \citealp{kocsis2006uct}).
+
+\section{Problem formulation}
+\label{sec:problem}
+Let $\calI$ be a catalog of $N$ items and $h_t$ the observed history before decision
+$t$. An exposure is one displayed item $a_t$; an engagement is a positive observed
+response $y_t=1$, and a skip is a confirmed negative response $y_t=0$. Missing
+observations are not assigned negative labels. The environment state $x_t$ produces
+responses, rewards, and transitions. The planner uses an observable representation
+$s_t=\phi(h_t)$, an action set $C(s_t)$, and fitted or specified models.
+
+For fixed item factors $v_i\in\R^d$, positive history $\mathcal H$, confidence
+$c_i=1+\alpha\ind[i\in\mathcal H]$, and $\lambda>0$, the binary-history MF state is
+\begin{equation}
+ A=\lambda I+\sum_{i\in\calI}c_i v_i v_i^\top,\qquad
+ b=\sum_{i\in\mathcal H}c_i v_i,\qquad P=A^{-1},\quad u=Pb.
+ \label{eq:state}
+\end{equation}
+The precision includes the entire catalog, with baseline confidence for unobserved
+items. Event-count variants sum repeated evidence explicitly. We use \emph{MF state}
+for $(P,u)$ throughout; it is not assumed to be a calibrated probability distribution
+over preferences. Time, exposed-item masks, and other observable features are
+additional state components when a protocol requires them.
+
+We keep three evaluation targets distinct. Retrieval uses Recall@10 and normalized
+discounted cumulative gain (nDCG@10) on held-out positives. Prediction uses log loss,
+area under the receiver operating characteristic curve (AUC), and expected calibration
+error (ECE). Decision evaluation uses either simulator return or mean replay reward:
+\begin{equation}
+ J_{\rm sim}(\pi)=\E\!\left[\sum_{t=0}^{H-1}\gamma^t r_t\ind[t<T]\right],
+ \qquad J_{\rm replay}(\pi)=\E_u\!\left[\frac{1}{H_u}\sum_{t=1}^{H_u}r_{ut}\right].
+ \label{eq:objectives}
+\end{equation}
+Here $T$ is termination, $H_u\leq20$ is the replay episode length, and $r_{ut}$ is
+the fixed observed outcome of the selected user--item pair. These quantities have
+different units and assumptions; we never pool them. Replay assumes outcomes do not
+change with the counterfactual recommendation order. It evaluates a policy on a
+fixed outcome matrix, not its causal effect on a person.
+
+A learned response model $p_\theta(y=1\mid s,a)$ minimizes regularized binary
+cross-entropy; a learned leaf value fits logging-policy return-to-go $G_t^\mu$:
+\begin{align}
+ \theta^*&=\arg\min_\theta\left\{-\frac1n\sum_{j=1}^n
+ [y_j\log p_\theta(s_j,a_j)+(1-y_j)\log(1-p_\theta(s_j,a_j))]
+ +\frac{\lambda_\theta}{2}\|\theta\|^2\right\},\label{eq:responsefit}\\
+ \omega^*&=\arg\min_\omega\left\{\sum_t(V_\omega(s_t)-G_t^\mu)^2+
+ \lambda_\omega\|\omega\|^2\right\}.\label{eq:valuefit}
+\end{align}
+Intercept conventions follow the implementation. A reward head may instead regress
+observed reward, and a hazard head predicts termination. Training fits parameters;
+validation selects specified hyperparameters; evaluation uses held-out users,
+windows, or environments. The audited representation extension violates parts of
+this separation and is excluded from confirmatory conclusions.
+
+For a fixed state and reward model, the planning objective is
+$\pi_B^*\in\arg\max_{\pi\in\Pi_B}J_{\rm sim}(\pi)$, or the corresponding replay
+objective, where $\Pi_B$ restricts computation. We estimate contrasts between
+implemented policies, not this global optimum. In particular,
+$\Delta_{\rm update}=J(\pi_{\rm greedy})-J(\pi_{\rm static})$ and
+$\Delta_{\rm search}=J(\pi_{\rm search})-J(\pi_{\rm greedy})$ answer different questions.
+The greedy policy incorporates observed feedback; the static policy retains its
+initial ranking.
+
+\section{Planning methods and analytical properties}
+\subsection{Analytic transitions and their limits}
+For an imagined accepted item $v=v_a$, write $z=Pv$ and $\ell=v^\top Pv$.
+The optimistic unit-confidence transition and original planning reward are
+\begin{align}
+ P^+&=P-\frac{zz^\top}{1+\ell},\qquad
+ u^+=u+\frac{z(1-u^\top v)}{1+\ell},\qquad
+ \Delta_s(a)=\frac{\ell}{1+\ell}(1-u^\top v),\label{eq:optimistic}\\
+ r_{\rm MF}(s,a)&=\cos(u,v_a)+\frac{\eta}{1+|\Delta_s(a)|}.
+ \label{eq:paperreward}
+\end{align}
+The reward is a surrogate and is not identified with either objective in
+Equation~\eqref{eq:objectives}. Our ``one-step MF score'' evaluates
+Equation~\eqref{eq:paperreward} at the current state; historical experiments that
+used post-transition relevance are labeled separately.
+
+\begin{proposition}[Catalog-average leverage]
+Under Equation~\eqref{eq:state}, $0\leq v_i^\top A^{-1}v_i<1$ and
+$N^{-1}\sum_i v_i^\top A^{-1}v_i\leq d/N$.
+\end{proposition}
+\begin{proof}
+Let $G=\sum_i v_i v_i^\top$. Since $A\succeq G$, the trace of
+$A^{-1/2}GA^{-1/2}$ is at most $d$. This trace equals $\sum_i v_i^\top A^{-1}v_i$.
+Also $A-v_i v_i^\top\succ0$, so congruence by $A^{-1/2}$ yields
+$I-ww^\top\succ0$, $w=A^{-1/2}v_i$, and hence $\|w\|^2<1$.
+\end{proof}
+This is an average bound, not a $d/N$ bound on every selected action. It bounds
+neither a learned model's sensitivity nor the change in normalized cosine when
+$\|u\|$ is small. Small average leverage alone does not prove that search cannot help.
+
+The Sherman--Morrison identity \citep{sherman1950morrison} gives the more general
+update $A'=A+wvv^\top$, $b'=b+qv$:
+\begin{equation}
+ P'=P-\frac{wzz^\top}{1+w\ell},\qquad
+ u'=u+\frac{z(q-wu^\top v)}{1+w\ell}.
+ \label{eq:general}
+\end{equation}
+It preserves positive definiteness iff $1+w\ell>0$. Positive confidence with target
+zero, $(w,q)=(\alpha/2,0)$, is valid negative evidence; a negative confidence
+increment need not be. An identity skip leaves $(P,u)$ unchanged but still advances
+time and records exposure. These distinctions matter when comparing stochastic
+feedback models with an optimistic transition.
+
+\subsection{What state information can search recover?}
+Equation~\eqref{eq:state} is invariant to permutations of the same observations,
+provided their weights do not depend on order. Thus it can merge histories with
+different recency or satiation. If two such histories also have identical auxiliary
+inputs and available actions, a policy based only on this state cannot distinguish
+them. Figure~\ref{fig:aliasing} illustrates the information that can be lost.
+This does not imply that every permutation matters for utility.
+
+\begin{proposition}[A conditional limitation of state aliasing]
+Suppose two equally likely histories have the same complete planner input. Their
+unique optimal actions differ, and every nonoptimal action has optimal-action-value
+loss at least $\delta>0$ in its respective history. Any policy using only that input
+has average action-value loss at least $\delta/2$, regardless of search budget.
+\end{proposition}
+\begin{proof}
+Let the two optimal actions be $a_1\ne a_2$ and let $p$ be the common action
+distribution. The average loss is at least
+$\delta[(1-p(a_1))+(1-p(a_2))]/2\geq\delta/2$.
+\end{proof}
+The proposition specifies sufficient conditions for a limitation, not an empirical
+bound for our data. Near-equality of user-vector cosine does not establish equality
+of $(P,u)$, and disagreement between two greedy reference actions does not establish
+the required optimal-value margins.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{aliasing_v3_1.pdf}
+\caption{An illustrative example of state aliasing, not an experimental result.
+Both histories contain the same two positive items from categories A and B, in
+opposite orders. Order-independent fold-in gives identical $(P,u)$. Starting from
+zero, category counts that halve before each engagement end at $(.5,1)$ and
+$(1,.5)$. A policy restricted to identical MF and auxiliary inputs cannot distinguish
+these histories. Different optimal actions would require additional conditions;
+the diagram does not establish a policy-regret bound for the empirical data.}
+\label{fig:aliasing}
+\end{figure}
+
+\subsection{Search, candidate pools, and cluster actions}
+The original MCTS uses top-$L$ cosine expansion, discounted return-to-go backups,
+and a closed-form leaf estimate. Its selection score is
+\begin{equation}
+ Q(s,a)+c_{\rm uct}\sqrt{\frac{\log N(s)\,[2+\cos(u_s,v_a)]}{N(s,a)+1}}.
+ \label{eq:uct}
+\end{equation}
+Retrieval experiments read out a trajectory; sequential replay executes its first
+action and replans after feedback. Learned stochastic planning instead integrates
+or samples feedback branches. With a response model and hazard $\hat h$, an exact
+finite-depth version uses
+\begin{equation}
+ Q_D(s,a)=\sum_y p_\theta(y\mid s,a)
+ \left[\hat r(s,a,y)+\gamma(1-\hat h(s,a,y))
+ \max_{a'}Q_{D-1}(\mathsf T_y(s,a),a')\right].
+ \label{eq:bellman}
+\end{equation}
+The actual remaining horizon caps depth, with zero continuation at termination.
+At truncated search leaves, the specified leaf estimate supplies continuation.
+A learned leaf estimates continuation
+under its training distribution; it is not an oracle for the searched policy.
+
+The candidate study freezes root pools produced by MF, SASRec, popularity, random
+selection, or unions, and varies MCTS simulations. The cluster study changes the
+action space: $K$ k-means centroids represent cluster actions, and the selected
+cluster supplies its highest-ranked remaining item under a fixed root item ranking.
+Cluster-static, cluster-greedy, and cluster-MCTS share this retrieval rule.
+The implemented MCTS normalizes centroids for imagined transitions, whereas
+observed-history updates use raw centroids; it also permits repeated cluster actions
+without decrementing queue capacity inside the tree. We therefore interpret its
+contrast as the effect of this implemented cluster policy, not a pure intervention
+on leverage or search depth.
+
+A fold-in update costs $O(d^2)$ rather than a new $O(d^3)$ inverse. Exact catalog
+scoring costs $O(Nd)$; an MCTS expansion additionally updates $L$ states and evaluates
+leaves. Restricting the pool or using $K\ll N$ clusters can reduce work, but does not
+ensure better decisions. The separate learned scheduler allocates a fixed budget of
+transition calls; its timing includes scheduling overhead.
+
+Table~\ref{tab:algorithm} summarizes the evaluation procedure.
+
+
+\section{Experimental protocol}
+\label{sec:protocol}
+\paragraph{Reproduction and real-data replay.}
+MovieLens-1M uses ratings of at least four as positives and 6,035 leave-last-one test
+users. These data support retrieval evaluation, not true sequential return.
+KuaiRec uses the dense small matrix: 1,411 users and 3,327 items, with 95.7\% valid
+pair coverage after missing response fields are removed. A watch ratio at least 1
+is positive, below .5 is negative, and the middle band is ambiguous: reward zero
+and no feedback update. Candidates must have an observed outcome in the test window;
+previously exposed items are excluded. This restriction is part of the evaluation,
+not a deployable full-catalog policy.
+
+The global time split (GTS) uses the 60th and 80th percentiles of event timestamps.
+The leave-last-100 split (LLN) reserves each user's last 100 events, with 20\% of
+eligible users reserved for calibration where needed. Reserving only 20 events
+would make a 20-item replay episode degenerate. KuaiRec factors use $d=16$,
+$\alpha=10$, $\lambda=.1$, and 15 iALS iterations; factors are frozen within each
+comparison. State updating uses positive engagements. The aligned ranker is a
+logistic model on cosine, leverage, self-shift, the alignment term, and log popularity.
+SASRec uses dimension 64, two blocks, and maximum history length 200.
+
+\paragraph{Controlled environments and extensions.}
+Env-S is a discrete environment with 10 actions, 12 observable states, horizon 6,
+and an exact dynamic-programming oracle. Learned stochastic and optimistic models
+share the action set and utility definition. A rerun uses five seeds and 4,000
+rollouts per seed. The repaired MF skip study holds response and reward models fixed
+while varying imagined skip transitions across three true skip regimes, two response
+offsets, two searches, and two item-quality sources. The budget study trains a
+scheduler across budgets and evaluates exact policy return on held-out catalogs.
+
+The newer Env-C search controls use 30 simulator item vectors directly, dimension
+16, horizon 12, and $\gamma=.9$; they are not an iALS representation-recovery test.
+The scale study increases the catalog to 100, 300, 1,000, and 3,000 items, using six
+seeds and 100 users per seed in each of two assimilation regimes. The regime called
+``stationary'' in the source disables preference assimilation; other simulator
+components, including fatigue, remain. Cluster replay uses $K\in\{30,50,100\}$,
+100 simulations, expansion width 20, and depth 8.
+
+\paragraph{Uncertainty and evidence provenance.}
+Replay intervals are paired percentile bootstrap intervals over users after averaging
+available seed differences within each user (2,000 resamples). They condition on the
+trained seeds and do not estimate all training uncertainty. The cluster primary
+contrast has 128 common LLN users with available MCTS results and 300 GTS users,
+despite a nominal cap of 300 per seed. MCTS and full-cohort means are never compared
+without matching users. The scale study resamples six seed means; we also report a
+Student-$t$ sensitivity analysis. Intervals are unadjusted unless stated otherwise.
+The source reports for alignment and candidate-pool experiments were checked against
+code; their complete raw runs were not locally available. Cluster and scale results
+were recomputed from saved server outputs. Appendix~\ref{app:provenance} gives exact
+source revisions and the evidence boundary.
+
+\section{Results}
+\subsection{Predictive and retrieval gains do not guarantee decision gains}
+\label{sec:transfer}
+The reproduction obtains MovieLens static dot-product Recall@10 of .0704, close to the
+starting paper's .0694, but nDCG@10 is .0343 rather than .0567. This is a partial
+reproduction, not a reproduction of every reported gain. Learned reward and leaf
+value variants did not establish a robust retrieval improvement in the initial
+experiments (Appendix~\ref{app:history}).
+
+The later experiments show a clearer separation of targets. On KuaiRec GTS,
+recency weighting improves next-positive Recall@10 from .0201 to .0495, while
+reducing $J_{\rm replay}$ from about .535 to .4465. A validation-tuned dual-channel
+update obtains only $+.0005$ over positive-only updating, with interval
+$[-.0024,+.0033]$; validation disables the negative channel in four of five seeds.
+In the candidate study, SASRec reaches LLN next-item Recall@10 of .3127 versus
+.0078 for MF, but restricting greedy replay to its top-50 pool reduces reward by
+.0101. These are different metrics on explicitly defined evaluation procedures,
+not contradictory estimates of one quantity (Figure~\ref{fig:transfer}).
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{transfer_v3_1.pdf}
+\caption{Retrieval improvement is not sufficient for decision improvement.
+(A) Recency increases next-positive Recall@10 under GTS. (B) Paired differences
+in mean replay reward from completed H6/H11/H12 reports; horizontal bars show
+reported conditional 95\% intervals. The first contrast corresponds to the recency
+comparison in A. Other rows have their own labeled baselines and are not pooled.
+Exact differences and intervals are retained in Table~\ref{tab:replay}.}
+\label{fig:transfer}
+\end{figure}
+
+Alignment alone also fails to predict policy improvement. On MovieLens, cosine has
+candidate-level AUC .857, whereas Equation~\eqref{eq:paperreward} has .850;
+the paired difference is $-.0069$ $[-.0074,-.0064]$. Both obtain Recall@10 .0698.
+On KuaiRec, the aligned logistic ranker underperforms updated greedy under both
+splits: $-.0123$ under GTS and $-.0693$ under LLN. This rejects the tested calibration
+strategy, not the possibility of learning a useful reward model with other features.
+
+\subsection{State updates and additional search have different effects}
+Under LLN, updated greedy improves over static by $+.0070$; under GTS the improvement
+is only about $+.0004$. The LLN result is evidence for using new feedback. It does
+not itself establish a benefit from imagining future feedback.
+
+In the candidate-budget study, full-pool MCTS minus greedy is approximately $-.0011$
+under LLN and $+.0002$ under GTS. On their matched evaluation subsets, mean replay
+reward changes from .4917 to .4909 and from .5377 to .5378, respectively. The reported
+latency is 372--443 ms per decision for 100-simulation MCTS versus about .02 ms for
+greedy, excluding proposer training and unreported deployment overheads. These
+measurements show little practical benefit from this search budget in this replay
+setting; they are not a formal equivalence result. Pools smaller than the 20-step
+horizon are excluded from primary pool contrasts because they shorten the episode.
+
+Search can nevertheless help under controlled dynamics. In the discrete Env-S rerun,
+stochastic planning exceeds optimistic planning by $+.12246$ $[+.11528,+.12925]$,
+with an estimated exact-oracle gap of .00612. The newer Env-C 30-item search control
+reports MCTS-minus-greedy differences of $+.0337$ in the zero-assimilation regime
+and $+.0596$ under strong assimilation. Thus the absence of a useful item-level
+replay gain cannot be generalized to all environments.
+
+\subsection{Cluster planning improves a weaker policy class}
+\label{sec:cluster}
+Recomputation from per-user outputs confirms the prespecified LLN $K=50$ contrast:
+cluster-MCTS minus cluster-static is $+.01704$ $[+.00991,+.02473]$.
+Five of six split-by-$K$ intervals exclude zero (Figure~\ref{fig:cluster}A).
+At $K=50$, MCTS also exceeds cluster-greedy by $+.01863$
+$[+.01117,+.02659]$ under LLN and $+.02150$ $[+.01542,+.02834]$ under GTS.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{cluster_v3.pdf}
+\caption{Recomputed cluster replay results. (A) MCTS improves over cluster-static
+in five of six cells; bars are conditional paired 95\% bootstrap intervals.
+(B) On the same $K=50$ user--seed pairs, item-static and cluster-popularity remain
+stronger. LLN uses 128 users (619 available seed--user pairs); GTS uses 300 users
+(600 pairs). Positive within-class contrasts do not establish an improved recommender.}
+\label{fig:cluster}
+\end{figure}
+
+The stronger baselines change the practical conclusion. On matched LLN users,
+cluster-static, cluster-MCTS, cluster-popularity, and item-static obtain .31484,
+.33189, .48188, and .49474. Cluster-MCTS is therefore $-.16285$
+$[-.18720,-.13981]$ below item-static. The corresponding GTS difference is
+$-.10108$ $[-.11200,-.08916]$. The implementation produces a positive contrast
+inside the cluster policy class while remaining a worse overall recommender on
+this evaluation. In addition, cluster aggregation changes geometry, action reuse,
+transition normalization, and retrieval constraints. It does not isolate leverage
+as the sole cause of the improvement.
+
+\subsection{Leverage, feedback semantics, and computation}
+The scale sweep supports leverage as a diagnostic, with average root leverage
+approximately tracking $d/N$, but does not establish a monotone performance law.
+At $N=30$, the recomputed MCTS-minus-greedy difference is $+.0440$ in the
+zero-assimilation regime and $+.1002$ under strong assimilation; at $N=3,000$,
+point estimates are negative and the Student-$t$ intervals include zero. The seed
+bootstrap interval excludes zero for the zero-assimilation cell. Intermediate cells have
+wide, nonmonotone effects (Appendix~\ref{app:scale}). A catalog-average algebraic
+bound cannot turn these finite observations into a universal threshold.
+
+Feedback semantics also matter independently of search scale. In the repaired MF
+skip study, none of 24 identity-minus-valid-negative-evidence intervals excludes
+zero. Identity is better than the positive-on-skip control in 18 of 24 unadjusted
+comparisons. The meaningful distinction is between those controls, not a blanket
+claim that skips should always be identity transitions. The learned scheduler has
+an inconclusive aggregate gain of $+.00679$ $[-.02207,+.03583]$ over UCT at equal
+transition-call budgets and incurs greater latency
+(Appendix~\ref{app:controls}).
+
+\subsection{Representation sufficiency: an audited extension}
+\label{sec:h14}
+The newest study adds recency, category consumption counts, and recurrent states,
+and scales a satiation-and-recovery simulator to 200,000 items. Its draft reports
+large differences between representation quality and additional planning gain.
+However, our code audit found that evaluation replaces learned item factors with
+simulator vectors while catalog scoring retains the learned factors. A small
+reproducible check increases the maximum disagreement between two implementations
+of the same response probability from $2.3\times10^{-8}$ to .584 after worker
+initialization. This invalidates interpretation of the reported policy contrasts
+as clean representation comparisons.
+
+The accompanying KuaiRec prediction analysis also divides already converted time
+gaps by 86,400, tunes an LLN decay parameter on the test fold, and discards repeated
+user draws in its claimed bootstrap. Its reported AUC gains are therefore exploratory
+and are not confirmatory evidence here. The exact order-invariance property remains
+valid. The reported near-twin diagnostic compares user-vector directions rather than
+complete MF states and cannot establish the assumptions of Proposition 2.
+Appendix~\ref{app:audit} records the defects and the required reruns.
+
+\section{Discussion and limitations}
+The results distinguish three sources of improvement: a better scoring model, a
+useful update after observed feedback, and a useful search over hypothetical futures.
+A gain in one does not identify a gain in the others. This is visible within KuaiRec,
+where recency improves next-positive retrieval but harms replay reward, and within
+cluster replay, where a positive planning contrast coexists with a large deficit to
+a simpler item-level baseline. These findings favor matched ablations of the complete
+policy over selection by AUC or internal planner reward alone.
+
+Several limits constrain interpretation. Fixed-outcome replay cannot measure how
+recommendations change a person's preferences or fatigue. It also masks unavailable
+outcomes and uses one dense panel rather than a representative population. Conditional
+user bootstrap intervals omit some training uncertainty; the scale sweep has only
+six independent seeds, and most contrasts lack multiplicity correction. Search
+subsets differ from full cohorts, so matching is essential. Simulator parameters
+are designed, not inferred from real users. The latest representation grid is
+unfinished and contains defects; we do not use its large effects to strengthen the
+conclusion. A null interval is not evidence of equivalence or state sufficiency.
+
+Future work should first preserve one factor matrix throughout representation
+training and evaluation, fix time and validation semantics, and compare complete
+states under controlled aliasing. A consistent cluster transition and capacity-aware
+search would isolate the mechanism behind cluster-policy gains. Learned values should
+then be tested with explicit policy and distribution matching, alongside reward models
+that use information beyond MF geometry. Evaluation on randomized sequential
+interventions is needed before claiming real-user benefit.
 
 \section{Conclusion}
+Planning over MF states can improve decisions in specified controlled environments
+and within a restricted cluster policy class. The completed real-data replay studies
+show that stronger prediction and useful state updates do not necessarily translate
+into useful additional search. Matched strong baselines and implementation checks
+substantially narrow the apparent gains. The evidence supports evaluating prediction,
+updating, and planning separately; it does not establish a universal leverage law or
+a deployable improvement over item-level recommendation.
 
-The answer to our research question is conditional: \textbf{learning stochastic user
-dynamics makes model-based planning better than optimistic or greedy recommendation if
-and only if the state representation carries the dynamics.} When the state is faithful,
-a learned response model plus exact feedback-conditioned transitions recovers the
-oracle; when the state is a compressed MF posterior, the transition model's
-sophistication is irrelevant. This shifts the design question from ``how to plan
-deeper'' to ``what state to build''. All results are reproducible with
-\texttt{python run\_experiment.py}; the experiment log records every run with metrics.
+\clearpage
+\bibliography{references}
+\bibliographystyle{iclr2026_conference}
+\clearpage
+\appendix
+\section{Terminology, reproduction, and earlier research}
+\label{app:history}
+\paragraph{Terminology.}
+An \emph{item} is a catalog element; an \emph{exposure} is a confirmed displayed item.
+\emph{Engagement} and \emph{skip} are observed positive and negative responses under
+the specified label rule. An ambiguous response is neither. The \emph{MF state} is
+$(P,u)$; the \emph{environment state} generates responses. A \emph{response model}
+predicts feedback; a \emph{transition} specifies the next state; a \emph{reward model}
+predicts per-step reward. \emph{Return} is discounted cumulative reward; mean replay
+reward is named explicitly. A \emph{value model} predicts expected future return under
+a specified policy. A \emph{search scheduler} allocates internal computation. An
+\emph{oracle} is exact dynamic programming in Env-S. Finite-budget policies using
+privileged simulator state are \emph{references}; they are not upper bounds.
+A hindsight ranking is an upper reference for the fixed replay matrix only.
 
-\bibliographystyle{plain}
-\bibliography{paper/references}
 
+
+\begin{table}[h]
+\caption{Historical MovieLens-1M reproduction. Our full-set estimates average three
+seeds; the paper does not specify the leave-last-$n$ count. The one-step row uses
+the historical post-transition relevance variant, not the current origin-state score.}
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Recall@10} & \multicolumn{2}{c}{nDCG@10}\\
+Method & Ours & Paper & Ours & Paper\\
+\midrule
+Static dot product & .0704 & .0694 & .0343 & .0567\\
+Static cosine & .0696 & --- & .0342 & ---\\
+One-step, post-transition cosine & .0694 & .0762 & .0341 & .0612\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The validation sweep considers dimension $\{32,64,128\}$, confidence multiplier
+$\{1,10,20,40\}$, and regularization $\{.01,.1,1\}$. The selected configuration is
+$(64,40,1)$ with 20 iterations. Planner choices are $\eta=1$, $\gamma=.9$,
+UCT constant 1, expansion width 20, 100 simulations, and horizon 10. These choices
+are documented assumptions because the starting paper omits them. On the matched
+2,000-user MCTS subset, static cosine and MCTS both obtain .0685 Recall@10, while
+the historical one-step variant obtains .0690. The source paper's five-dataset,
+two-protocol study is not reproduced in full. An earlier consumed-item exclusion
+bug was repaired; its recall collapse is not evidence against the reward.
+
+The initial response task predicts rating five versus four conditional on
+consumption, with test AUC .623 and ECE .0064. It does not learn exposure rejection.
+On 500 validation users, original-reward Recall@10 is .0740 versus .0680 for the
+best reported response-based alternative and .0420 for direct utility.
+The learned value uses user-disjoint 70/15/15 splits and normalized surrogate
+Monte Carlo returns over the last 30 decision points. Test $R^2$ is .019 with
+available features, whereas .989 uses remaining logged-window length, which is not
+available online. Replacing it by a planned horizon is an unvalidated substitution.
+In a 300-user leaf diagnostic at seed 0, original, zero, and learned leaves all
+obtain .0733 Recall@10. Their times are 479, 32, and 48 ms per user, respectively.
+A faster learned leaf does not establish a quality advantage over the zero leaf.
+
+The KuaiRand-1K diagnostics use chronological splits and a 30-minute session-gap
+rule. Conditional on click, a watch-ratio-at-least-.8 model has AUC .839 on the
+temporal test split and .826 on randomized exposures. The click model has AUC .607
+and .515, respectively. These are distinct conditional targets, not evidence for
+whole-session policy performance. The MF-state next-click diagnostic has test
+AUC .586. The historical observer folds in every logged exposure as positive;
+that convention differs from the later repaired feedback-conditioned experiment.
+
+\begin{table}[h]
+\caption{Selected KuaiRec contrasts from the completed experiment records.
+All decision differences use mean replay reward. Intervals condition on trained
+seeds. The first row concerns a different endpoint and is not pooled with the others.}
+\label{tab:replay}
+\centering\small
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Protocol & Contrast & Difference & 95\% interval\\
+\midrule
+GTS & Recency $-$ positive-only: Recall@10 & $+.0294$ & [$+.0285,+.0303$]\\
+GTS & Recency $-$ positive-only: replay reward & $-.0884$ & [$-.0947,-.0825$]\\
+LLN & Updated greedy $-$ static & $+.0070$ & [$+.0051,+.0092$]\\
+GTS & Aligned ranker $-$ greedy & $-.0123$ & [$-.0194,-.0050$]\\
+LLN & SASRec top-50 pool $-$ full pool & $-.0101$ & [$-.0166,-.0038$]\\
+GTS & SASRec top-100 pool $-$ full pool & $-.0495$ & [$-.0572,-.0422$]\\
+GTS & Popularity ranker $-$ greedy & $+.0157$ & [$+.0119,+.0196$]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Coverage of the research program.}
+The article synthesizes all retrieved research lines but does not pool unrelated
+estimands. The project identifiers below are provenance labels, not article hypotheses.
+Older conclusions are treated as conditional on their implementations and protocols.
+
+\begin{table}[h]
+\caption{Earlier extensions reviewed for the synthesis. Detailed numerical evidence
+from the newer completed replay and cluster studies is presented in the main text.}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Line & Evidence boundary and implication\\
+\midrule
+H1 & Joint belief/preference filters improve a pilot tracking diagnostic, but the
+planned isolation experiment did not pass all pilot gates. No confirmatory policy claim.\\
+H2 & Tested recurrent and hybrid states do not improve the MF policy in the reported
+grid. A stochastic-planning advantage is sensitive to estimated item quality.\\
+H3 & SASRec pools improve MovieLens retrieval and restrict search cost. The KuaiRec
+follow-up (H12) shows that the retrieval gain need not transfer to replay reward.\\
+H4 & Grounded response cross-features do not consistently improve on additive
+history features or random-cross controls. No established decision improvement.\\
+H5 & The tested factor-uncertainty approximation is poorly calibrated; sampling
+does not establish a policy benefit. This is not a theorem about Bayesian methods.\\
+H6 & Tuned feedback updates show conditional simulator gains; the dense KuaiRec
+follow-up finds no reliable tuned-update gain on its primary replay endpoint.\\
+H7--H8 & Sequence transitions and logistic factorization do not establish the
+proposed decision gains in their tested pipelines. Their negative outcomes do not
+prove state sufficiency or exclude different reward/state models.\\
+H9 & The repaired skip comparison has no demonstrated identity advantage over
+valid negative evidence; several positive-on-skip controls are worse.\\
+H10 & The completed budget scheduler is inconclusive. A separate proposed policy
+optimization experiment also called H10 in later reports was gated out; it is a
+different experiment and is not conflated with the scheduler.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Controlled models and the budget experiment}
+\label{app:controls}
+\begin{table}[t]
+\caption{Evaluation algorithm shared by the controlled comparisons. The estimand,
+available information, and components held fixed are specified before evaluation.}
+\label{tab:algorithm}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Input & Logged trajectories, train/validation/evaluation split, representation,
+feedback rule, candidate protocol, horizon, and computation budget.\\
+\midrule
+1. Fit & Fit item factors, response/reward models, and any logging-policy value;
+select specified settings on validation data.\\
+2. Freeze & Hold all components outside the tested contrast fixed. Check state
+updates, candidate exclusion, and scoring consistency.\\
+3. Decide & Initialize from the observed prefix. At each step, choose an item by
+the tested policy, respecting the available actions and budget.\\
+4. Observe & Reveal the fixed replay outcome or step the independent simulator;
+record reward, update the state, and stop at termination or the horizon.\\
+5. Compare & Match users and seeds; estimate paired policy differences, intervals,
+predictive diagnostics, and decision latency.\\
+\midrule
+Output & Distinct prediction, retrieval, and decision estimates with a traceable
+record of the implementation and evaluation population.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\paragraph{Env-S.}
+Four preference modes, three fatigue levels, ten items, and horizon six permit exact
+dynamic programming. With mode $m$, fatigue $f$, affinity $M_i$, and item quality $q_i$,
+\begin{align}
+ p_i(m)&=\sigma(4(M_i[m]-.5)+q_i),\\
+ r(m,f,i,y)&=yq_iM_i[m](1-.35f),\qquad h(r)=\sigma(-1.5-4r).
+\end{align}
+An engagement moves the mode to the item's dominant mode with probability .6;
+a skip preserves mode and fatigue. Within-mode engagement increases fatigue to at
+most two; an item targeting another mode resets fatigue, including failed assimilation.
+Repeated items are allowed. Each seed has 3,000 training trajectories. The response
+model uses one-hot state, affinity, and quality, L2 penalty $10^{-4}$, learning rate
+.5, and 800 steps. Assimilation is estimated from eligible observed transitions.
+Both compared planners use full-horizon expected planning with known reward and
+hazard rules; the optimistic baseline sets engagement and assimilation probabilities
+to one. Thus the contrast changes both modeling assumptions.
+
+The rerun obtains optimistic return $.5228\pm.0121$, stochastic return
+$.6453\pm.0072$, and oracle return $.6514\pm.0073$ (mean $\pm$ standard deviation
+over five seed estimates). Greedy return is .5591. The paired interval resamples
+seed-level differences. Five seeds in one catalog do not establish environment
+generalization. A separate transition-only control with low response and no true
+drift gives identity minus positive-on-skip $+.10883$ $[+.08763,+.12882]$;
+identity is already the correct Env-S skip rule, so this is a misspecification check.
+
+\paragraph{Repaired MF skip experiment.}
+Thirty cells cross five seeds, three true skip regimes, and two response offsets.
+Each uses 2,000 training, 400 validation, and 200 evaluation users, 30 normalized
+true item vectors in dimension 16, and horizon six. With true preference $x$, true
+item vector $e_i$, fatigue $f$, and response offset $o$,
+\begin{align}
+ p(y=1\mid x,i,\epsilon)&=\sigma(6x^\top e_i+2q_i+o+\epsilon),
+ \quad\epsilon\sim\mathcal N(0,.5^2),\\
+ r(x,f,i,y)&=yq_i(x^\top e_i)(1-.3f),\qquad h(x,i)=\sigma(-2-3x^\top e_i),\\
+ x'&=\operatorname{normalize}((1-\lambda_x)x+\alpha_y e_i+
+ \lambda_x x_{\rm anchor}),\qquad f'=\min(2,f+y).
+\end{align}
+Positive assimilation is .35. The true skip regimes are negative assimilation
+($-.2$, shrinkage .1 toward zero), identity (both zero), and drift (.1 toward a
+separately seeded anchor). Offsets are $-1.5$ and zero. These parameters are designed
+simulator choices, not estimates of real preferences.
+
+Item factors are trained on engagements with dimension 16, confidence multiplier
+10, regularization .1, and 15 iterations. Response/hazard heads use ten features,
+L2 penalty .001, learning rate .5, and 800 steps. Estimated quality uses shrinkage
+five; a privileged control supplies true quality. Both use the utility proxy
+$q_i\max(\cos(u,v_i),0)(1-.3f)$, multiplied by engagement probability for expected
+reward. This is distinct from true utility. Exact depth-two search and 200-simulation
+depth-two MCTS share all unexposed candidates and a one-step leaf; MCTS uses UCT
+constant 1.4. The actual-history observer is positive-only across comparisons.
+Imagined positive feedback uses $(w,q)=(\alpha,1+\alpha)$ in
+Equation~\eqref{eq:general}; valid skip evidence uses $(\alpha/2,0)$.
+Other skip arms are identity, $u\leftarrow.9u$, and positive-on-skip.
+
+The historical $w=-\alpha/2$ skip update violates positive definiteness in
+92.24--99.90\% of inspected proposals in the audited cells. It is excluded from
+primary evidence. The 24 repaired contrasts use hierarchical paired bootstrap
+intervals over seeds and users. All 570 saved policy-array means and 72 contrast
+means were independently verified. The full primary table is supplied below.
+
+\paragraph{Learned computation allocation.}
+The scheduler study shares disjoint sets of 64 training, 3 validation, and 8 test
+Env-S catalogs across five training seeds. Catalog seeds are 1000--1063,
+20000--20002, and 40000--40007. Catalogs perturb affinities, qualities, item order,
+and response offset. Each frozen ridge leaf is fitted to 12,000 trajectories under
+.3-exploratory greedy behavior, with penalty .1 and 30 continuous features.
+A learned linear residual on 36 search features modifies fixed UCT logits, with a
+STOP option at non-root nodes. Features include depth, visits, horizon, and budget.
+Sequential Gumbel sampling selects actions. Four paired schedules and a leave-one-out
+baseline yield a REINFORCE update on real episode return. Training uses 240 batches,
+Adam learning rate .01, gradient clipping at five, and validation every 40 batches,
+including initialization as a candidate checkpoint.
+
+Every simulator transition call consumes budget, including revisits; the shared
+leaf requires no extra rollout. Training budgets are 8, 16, 32, and 64; 24 and 48
+are held-out interpolation budgets. Test policies are compiled at all 72 time/state
+pairs and evaluated exactly. The aggregate weights the four training budgets
+equally. The intervals use crossed bootstrap resampling over training seeds and
+held-out catalogs. Independent verification checks 1,920 policy tables and 23 source
+hashes. Greedy, 512-call UCT, and the exact oracle obtain .79038, .92409, and .98108,
+respectively. The learned scheduler has no demonstrated speedup or MF transfer result.
+
+\begin{figure}[h]
+\centering\includegraphics[width=\linewidth]{budget_v2.pdf}
+\caption{Budget study retained from the verified run. Left: learned-minus-UCT exact
+return differences with crossed-bootstrap 95\% intervals; all include zero.
+Right: search latency, excluding shared leaf-table setup. Asterisks mark budgets
+absent from training. Equal transition-call budgets do not imply equal execution time.}
+\label{fig:budget}
+\end{figure}
+
+\clearpage
+\section{All repaired MF skip contrasts}
+\begin{table}[h]
+\caption{Identity minus valid negative evidence in true simulator return.
+All 24 unadjusted hierarchical paired 95\% intervals include zero. ``True'' quality
+is privileged item quality, not an oracle state or an optimal policy.}
+\centering\small
+\input{mf_contrasts.tex}
+\end{table}
+
+\begin{table}[h]
+\caption{Budget study numerical results. Budgets marked * are absent from training.
+The primary aggregate weights 8, 16, 32, and 64 equally.}
+\centering\small
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$B$ & Learned $J_{\rm sim}$ & UCT $J_{\rm sim}$ & Difference & 95\% interval\\
+\midrule
+8 & .732317 & .694896 & +.037421 & [$-.012949,+.085353$]\\
+16 & .764877 & .755850 & +.009027 & [$-.031786,+.054568$]\\
+24* & .762921 & .757411 & +.005510 & [$-.035305,+.043837$]\\
+32 & .775276 & .785369 & $-.010093$ & [$-.043293,+.020447$]\\
+48* & .796519 & .803567 & $-.007048$ & [$-.034170,+.022091$]\\
+64 & .814769 & .823951 & $-.009182$ & [$-.029773,+.012556$]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Scale sensitivity and matched cluster estimates}
+\label{app:scale}
+\begin{figure}[h]
+\centering\includegraphics[width=\linewidth]{leverage_v3.pdf}
+\caption{Saved scale sweep, independently recomputed. Points are MCTS-minus-greedy
+return differences; intervals resample six seed means. Connecting lines aid reading
+and are not fitted laws. Effects are not monotone in $d/N$; the wide intervals and
+changes in the catalog limit mechanistic interpretation.}
+\label{fig:leverage}
+\end{figure}
+\begin{table}[h]
+\caption{Scale sweep: two interval constructions from the same six seed means.
+The Student-$t$ interval uses five degrees of freedom. Neither construction gives
+strong coverage guarantees with six seeds and arbitrary nonnormal effects.
+These recomputed intervals supersede differing rounded intervals in the prose report.}
+\centering\small
+\input{leverage_table.tex}
+\end{table}
+The scale study holds $d=16$ but changes catalog size and the resulting geometry,
+action choices, and simulator catalog. Mean root leverage decreases from about
+.483 at 30 items to .005 at 3,000. The experiment is consistent with small updates
+in large catalogs, but it does not isolate a universal causal scaling relationship.
+The 30-item search-control and scale-sweep runs have different saved estimates;
+they are separately identified rather than silently substituted for one another.
+
+
+For LLN, calibration-user splits vary across seeds. We first intersect evaluation
+users across seeds, then keep those with at least one finite MCTS outcome. The
+contrast averages available seed differences within each user and then users.
+This reproduces the source contrast while preventing an absolute comparison against
+a different cohort. The available seed count varies by user, and the resulting
+interval conditions on that selection. The complete 24 comparisons against four
+references at each split and cluster count are in \texttt{cluster\_contrasts.csv}.
+
+\clearpage
+\section{Audit of the representation extension}
+\label{app:audit}
+The H14 report at revision \texttt{3d11423} is explicitly a draft. It records
+unfinished flagship and intermediate-scale grids. We downloaded 40 saved JSON
+summaries, inspected the producing code, and reproduced a worker-initialization
+invariant failure without running a new training experiment. The checked remote
+and fetched evaluation/prediction files have identical SHA-256 hashes.
+
+\paragraph{Factor consistency.}
+Training in \path{experiments/h14/run_env_f.py} produces iALS factors and constructs
+$A_0=V^\top V+\lambda I$. In \path{src/mf_mdp/h14/evaluate.py},
+\texttt{init\_worker\_wm} replaces \texttt{wm.E} with \texttt{env.V}, the simulator's
+category-based vectors. The fast catalog scorer retains the trained factors in
+\texttt{fmap.E32}, while item scoring and observed-history transitions use the
+replacement vectors. Thus these paths do not implement one learned state/model.
+The reproducible 60-item, eight-dimensional check in
+\texttt{verify\_new\_evidence.py} measures maximum response-probability disagreement
+of approximately .584 after initialization, versus $2.3\times10^{-8}$ beforehand.
+No corrected policy results are claimed in this article.
+
+\paragraph{Time, selection, and resampling in KuaiRec prediction.}
+In \path{experiments/h14/run_kuairec.py}, timestamps are converted from seconds to
+days in \texttt{main}, and their differences are divided by 86,400 again in
+\texttt{collect\_events}. A one-day gap becomes .001 after clipping. Therefore the
+selected decay parameter cannot be interpreted in the stated time units.
+LLN supplies no validation fold, and decay selection falls back to test data.
+The purported user bootstrap converts sampled user IDs into a membership mask,
+so duplicate sampled users contribute once rather than with their bootstrap
+multiplicity. Log popularity is computed from all retained events, not only the
+training window. The recency implementation stores the newest event at index zero
+but weights later indices more heavily. These defects require correction and a
+fresh held-out evaluation before comparative claims.
+
+\paragraph{Reported numbers and their status.}
+The archived GTS prediction result reports AUC .5553 for MF and .6441 for
+MF plus category-count features on 548,865 events; LLN reports a difference of .0807.
+We retain them only as traceable historical outputs. Their accompanying intervals
+are not accepted as valid bootstrap confidence intervals. The reported invariance
+check, maximum change about $4.2\times10^{-16}$ in $u$ after permuting positive
+observations, is consistent with Equation~\eqref{eq:state}; it does not validate the
+prediction pipeline.
+
+At 200,000 items, the draft reports main-regime greedy/one-step returns of
+.495/.784 for MF and .937/.960 for MF plus category-count features. These are
+outputs of the inconsistent factor pipeline, not evidence against or for a leverage
+law. They are excluded from the abstract's findings and the main comparison figures.
+The smoke grid is also not confirmatory. The seeds in the runner repeat evaluation
+randomness while retaining one fitted factor/world model and one catalog; they
+should not be described as independent training replicas.
+
+\paragraph{Aliasing and reference-policy claims.}
+The near-twin procedure selects pairs using normalized $u$ similarity and a gap in
+true satiation; it does not match $P$, vector magnitude, full history, or every
+auxiliary input. Its 1,042 pairs and 68.5\% action mismatch refer to greedy true-state
+choices within a constructed pool. The reported $\delta$ compares reward levels
+across users, not within-history optimal-action regret. It cannot be substituted
+for $\delta$ in Proposition 2. A finite-budget true-state MCTS with a different pool
+is also not an upper bound on learned-policy return. Its environment-model timing
+and hazard approximations need a separate consistency check.
+
+\paragraph{Required repair and scope.}
+A corrected experiment must retain trained factors for all model paths, match the
+state used for catalog and item scoring, repair the time scale and recency order,
+select decay on validation only, compute training-only statistics, and preserve
+bootstrap multiplicities. Model training seeds, catalog seeds, evaluation users,
+and rollout seeds must be recorded separately. Deep-search subsets must be matched
+to their baselines. These repairs were not applied to historical outputs, and the
+unfinished grid was not relaunched for this manuscript.
+
+\clearpage
+\section{Evidence provenance and reproducibility}
+\label{app:provenance}
+The public source repository is linked on the first page; local manuscript changes
+have not been published. The literature matrix records metadata, relevance, and
+verification for all 41 cited sources; 25 are dated 2021--2026.
+
+\begin{table}[h]
+\caption{Evidence sources and verification scope. Revisions identify fetched source
+snapshots. Several historical raw runs are not bundled; source reports remain
+explicitly distinguished from recomputed results.}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Source & Evidence used and checks performed\\
+\midrule
+\texttt{b2dca0e} & Current H9 branch: reproduction and component reports, repaired
+MF skips, completed budget scheduler. Previously verified 107 tests, 570 MF return
+arrays, 72 contrast means, and 1,920 scheduler policy tables.\\
+\texttt{233cf02} & H1--H4 synthesis on the fetched cross-response-model branch.
+Historical reports and protocols, not a fresh reproduction of every line.\\
+\texttt{cdc7992} & H6 and H11--H13 reports, protocols, and source code on the fetched
+leverage-restoration branch. Alignment and pool results are report-level evidence.
+Seven cluster per-seed files and ten scale files were downloaded and recomputed.\\
+\texttt{3d11423} & H14 draft, code, configurations, and 40 saved output summaries.
+Audit identifies a factor inconsistency and prediction-evaluation defects;
+quantitative representation claims are excluded from confirmatory conclusions.\\
+Env-S rerun & \path{outputs/paper_v2/phase5/env_a_ablation.json}:
+five seeds, 4,000 rollouts each; reproduced the principal difference and interval.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The H13 snapshot test run passes 119 tests with one optional test skipped; H14 passes
+13 with one optional test skipped. Passing existing tests did not detect the
+worker-initialization defect. A separately implemented invariant check does.
+H13 raw files record no Git commit because Git was unavailable on the producing
+server; the fetched source revision is an inspection snapshot, not a cryptographically
+verified record of every historical run. Downloaded JSON files are hashed in
+\path{paper/evidence/input_manifest.json}.
+
+\paragraph{Portable article build.}
+From the repository root, run:
+\begin{quote}\small\ttfamily
+bash paper/build.sh\\
+.venv/bin/python paper/check\_article.py
+\end{quote}
+The source bundle includes the style, bibliography, figures, tables, aggregate
+evidence, and figure-generation scripts. Building the PDF requires Tectonic or
+latexmk, but no raw dataset or experiment run. The bibliography is generated from
+BibTeX, with no uncited padding. The document checker verifies citation coverage,
+abstract length, cross-references, and layout warnings.
+
+\paragraph{Evidence verification.}
+With the downloaded inputs in the paths named by the manifest,
+\texttt{paper/verify\_new\_evidence.py} recomputes 24 matched cluster contrasts,
+ten scale contrasts, bootstrap intervals, and the H14 invariant check.
+\texttt{paper/make\_artifacts\_v3.py} renders the new figures from portable aggregates.
+\texttt{paper/make\_visuals.py} renders the system and aliasing diagrams and the
+replay comparison from \texttt{replay\_report\_summary.json}; the diagrams are
+explicitly explanatory, while the comparison retains its report-level provenance.
+The earlier \texttt{paper/make\_artifacts.py} checks MF arrays and regenerates the
+budget figure and MF contrast table. Full-run commands and amendments are recorded
+in the respective experiment protocols, which remain on their identified branches.
+The top-level experiment runner does not reproduce the entire research program.
+
+\paragraph{Resources and limitations of reproduction.}
+Development uses Python 3.11 on an Apple Silicon Mac. Completed CPU experiments ran
+on an eight-vCPU remote host; the MF skip study used four workers and took 1,123 s,
+and the scheduler study used two workers and took 473 s. These are whole-run times,
+not inference speedups. The new large-catalog representation pipeline uses additional
+GPU acceleration but is not validated by these CPU results. The historical raw
+MovieLens, KuaiRand, alignment, and candidate-pool runs were not regenerated for
+this manuscript. No new expensive training run, online test, or publication was
+performed during article preparation.
 \end{document}

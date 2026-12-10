@@ -1,0 +1,7 @@
+{
+  "snapshot": "3d11423",
+  "catalog_vs_item_probability_max_error_before_worker": 2.250904740375148e-08,
+  "catalog_vs_item_probability_max_error_after_worker": 0.5837269696122757,
+  "one_day_gap_as_run_days": 0.001,
+  "h14_status": "excluded from confirmatory conclusions; requires corrected rerun"
+}

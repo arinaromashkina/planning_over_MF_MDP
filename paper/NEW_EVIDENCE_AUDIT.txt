@@ -1,0 +1,79 @@
+ARTICLE V3 — NEW EVIDENCE AUDIT, 2026-12-10
+
+Source snapshots inspected without switching the working branch:
+  b2dca0e — current H9 working tree and earlier verified runs.
+  233cf02 — origin/h4/cross-response-model, H1–H4 synthesis.
+  cdc7992 — origin/h13/leverage-restoration, H6/H11/H12/H13.
+  3d11423 — origin/h14/representation-sufficiency, draft H14.
+Snapshot copies: outputs/article_v3/evidence/.
+Saved output copies: outputs/article_v3/remote/.
+Raw inputs: 7 H13 cluster files, 10 H13 scale files, 40 H14 summaries.
+Hashes: paper/evidence/input_manifest.json.
+
+VERIFIED NEW RESULTS
+- Cluster primary LLN K=50 MCTS100 minus cluster-static:
+  +0.017044270833333333; user-bootstrap 95% [0.00990853, 0.02472917].
+- Actual matched primary population: 128 users, 619 available seed-user pairs.
+  Nominal 300 users/seed is not the final intersection population.
+- Same-user MCTS100 minus item-static:
+  LLN -0.1628515625, 95% [-0.18720182, -0.13981478];
+  GTS -0.1010833333, 95% [-0.11200208, -0.08916458].
+- Five of six cluster-versus-cluster-static intervals exclude zero.
+- H13 scale cell means and percentile intervals recomputed from six seed means.
+  Some differ from the prose report. The article uses the downloaded artifacts,
+  also showing Student-t intervals to expose sensitivity to small seed counts.
+- Tests at H13 snapshot: 119 passed, 1 skipped (optional dependency).
+- Tests at H14 snapshot: 13 passed, 1 skipped (optional dependency).
+- H11/H12 full raw outputs not available locally: their results remain explicitly
+  labeled report-level evidence, checked against protocols and source.
+
+H13 INTERPRETATION LIMITS
+- cluster_mcts.py normalizes centroids for imagined fold-in; cluster history and
+  observed updates in run_cluster_mdp_replay.py use raw centroids.
+- Cluster actions are reusable inside the tree without decrementing item queues.
+- Clustering changes geometry, action constraints, priors, and retrieval along
+  with catalog size. Its gain is not a causal isolation of d/N or pure depth.
+- The source arm named item_greedy is frozen root item ranking; article calls it
+  item-static. Absolute source-report means mix MCTS and full cohorts; the new
+  article recomputes all shown absolute cluster means on matched pairs.
+- User-bootstrap CIs condition on fitted seeds and the available-pair selection.
+- Raw H13 run files have git:null; source snapshot attribution is not a claim
+  that historical run code was cryptographically verified.
+
+H14 DEFECTS: DO NOT USE ITS NUMBERS AS CONFIRMATORY EVIDENCE
+1. Evaluation factor mismatch (src/mf_mdp/h14/evaluate.py):
+   init_worker_wm replaces wm.E by env.V (simulator vectors), but fmap.E32 keeps
+   trained iALS factors. Catalog scores and item scores/transition updates use
+   different matrices; even A0 comes from the trained matrix.
+   Reproduced by paper/verify_new_evidence.py on a 60-item, d=8 synthetic fixture:
+   max probability disagreement before initializer = 2.250904740e-08;
+   after initializer = 0.5837269696.
+2. Time units (experiments/h14/run_kuairec.py): main converts seconds to days;
+   collect_events divides gaps by DAY_S again, then clips at 0.001. A one-day
+   gap is therefore treated as 0.001 days. Declared recovery-time units are wrong.
+3. Test selection: LLN has no validation fold, so decay selection uses test labels.
+4. Bootstrap: block_bootstrap_dauc samples users with replacement but uses isin,
+   losing multiplicity. These are not valid user-block bootstrap intervals.
+5. Recency indexing: newest event is stored at index 0 while the weighting vector
+   increases toward the last index. The supposed recency baseline weights older
+   events more highly.
+6. Popularity uses all retained events, not just training-window exposure counts.
+7. Near twins: find_aliasing_pairs matches cosine(u), not P, norm(u), full state,
+   or all auxiliary inputs. Its reference is greedy on a restricted pool, not
+   exact optimal action; its delta is not within-history optimal-action regret.
+8. Repeated evaluation seeds retain one catalog and one fitted world model;
+   they are not independent training seeds. The grid remains incomplete.
+9. True-state finite-budget search uses its own candidate restriction, mean-gap
+   dynamics, and hazard approximation; it is not an upper bound or exact oracle.
+
+Remote source equality confirmed for the two key files:
+ evaluate.py SHA256:
+ 34328ca4759400784c95e467a8ab2d8528fd9598cfac6075d779b77928fac3e9
+ run_kuairec.py SHA256:
+ b9ac2573e627f5879bcb7ddfe33efe58c06a184b690713034a46532d633eefed
+
+WHAT WAS CHANGED
+The manuscript, evidence aggregates, figures, validation scripts, and guides were
+updated. Experiment code and historical output files were not repaired in place.
+No remote jobs were started/stopped, no branch was merged, and no result was
+silently relabeled as corrected. Corrected H14 experiments are future work.

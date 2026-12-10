@@ -1,4 +1,82 @@
+## Article author/header correction — 2026-12-10
+
+User requested removal of the running Scientific Studio/version/date banner and
+confirmed the author's affiliation as Central University. Updated article.tex,
+article.pdf, document check, and current v3.1 source ZIP. Header text and horizontal
+rule are suppressed; page numbers remain. Author: Arina Romashkina, Central University.
+
+## Article v3.1 illustration update — 2026-12-10
+
+User approved the article and requested more graphs/illustrations. Added three vector
+figures via paper/make_visuals.py: overview_v3_1, transfer_v3_1, aliasing_v3_1.
+Six figures total, four in main text. Main text now 9 pages; total 20 (3 references,
+8 appendix pages). The 41 sources, title, conclusions, and H14 caveats are retained.
+The old main replay table moved to appendix A; empirical plot uses portable
+paper/evidence/replay_report_summary.json (report-level H6/H11/H12 at cdc7992).
+The aliasing example is explicitly illustrative, with identical MF states but
+counts (.5,1) and (1,.5); it is not new empirical evidence or a regret claim.
+PDF: paper/article.pdf. Source ZIP: outputs/article_v3_1/mf_mdp_article_v3_1_sources.zip.
+Earlier source ZIP remains under outputs/article_v3/; no new experiments launched.
+
+## Article v3 update — 2026-12-10
+
+User pulled new branches and requested a reread and rewritten Scientific Studio article.
+Deliverable: paper/article.pdf + article.tex; title **Beyond Predictive Accuracy:
+Evaluating Planning over Matrix-Factorization States**. 41 cited sources, abstract
+223 words, 8 main pages + 3 references + 8 appendices. See paper/ARTICLE.md.
+
+Inspected fetched cdc7992 (H6/H11–H13), 3d11423 (H14), 233cf02 (H1–H4).
+Working branch remains b2dca0e H9. New evidence is on remote refs, not merged.
+Downloaded 7 cluster + 10 scale H13 JSONs and 40 H14 summaries; manifest in
+paper/evidence/input_manifest.json. Recomputed primary LLN K50 cluster-MCTS minus
+cluster-static +.017044 [+.009909,+.024729], actual n128 users/619 seed-user pairs.
+Matched item-static is much stronger: delta -.162852 [-.187202,-.139815].
+H13 normalized imagined centroids vs raw observed centroids and reusable clusters
+confound a pure leverage/depth interpretation. Scale effects are not monotone.
+
+CRITICAL H14 AUDIT: evaluation replaces learned wm.E by simulator env.V, but
+fmap.E32 retains learned factors; reproduced p_catalog vs p_items max error .584.
+KuaiRec script divides already-converted day gaps by 86400, tunes LLN decay on
+test, loses bootstrap multiplicities through isin, reverses recency weighting,
+and uses all-event popularity. Near twins match only direction(u), not full
+state. H14 results excluded from confirmatory conclusions; no corrected rerun
+was launched. Remote/local key source hashes match. Details in
+paper/NEW_EVIDENCE_AUDIT.txt. Do not revive the draft's broad sufficiency claim.
+H13 tests:119 pass/1 skip; H14:13 pass/1 skip. Existing tests miss the factor defect.
+
+No experiment source was modified, no branch switch/merge/commit/push/submission.
+The article is a complete local deliverable; H14 research repairs remain future work.
+Older interpretations below are historical and superseded where they conflict.
+
 # MEMORY.md
+
+## Scientific Studio article v2 (2026-12-09)
+
+- User deadline: December 10, 2026; peer review December 11. At least 25 sources
+  and consistent terminology are mandatory. Requirements read from SC_STUDIO_INFO.
+- Current manuscript: paper/article.tex and paper/article.pdf, official ICLR 2026
+  template with a course header. English; 9 main-text + 3 references + 4 appendix
+  pages. 41 cited sources, 25 dated 2021–2026; 229-word abstract.
+- paper/ARTICLE.md now points to the authoritative LaTeX/PDF instead of retaining a
+  divergent Markdown draft. README reflects the corrected conclusions.
+- Corrected the old representation-bottleneck claim: historical Env-C used invalid
+  negative precision updates and cannot isolate a state-representation effect.
+  The December H9 MF experiment is primary evidence. d/N is a catalog-average
+  leverage bound, not a per-item bound. Static recall proximity is not full
+  reproduction (nDCG differs); historical Plan-1 post-transition values are labeled.
+- Re-ran Env-S with 5 seeds / 4000 rollouts, reproducing delta +0.122457 and its CI.
+  Verified 570 MF return-array means / 72 contrasts, and independently rechecked
+  1920 H10 policy tables / 23 source files. Current suite: 107 passed.
+- Build: bash paper/build.sh. Check: .venv/bin/python paper/check_article.py.
+  Figures/tables from saved data: paper/make_artifacts.py. Article build needs
+  no raw datasets. Local supporting files: literature_review.csv,
+  mf_contrasts.csv, SUBMISSION_CHECKLIST.txt.
+- Historical MovieLens/KuaiRand raw outputs were not regenerated; source records
+  are explicitly identified. No real-user benefit, MF scheduler transfer, or
+  speedup claim. H5–H8 cross-branch results are not pooled into the primary evidence.
+- Public repository URL was checked without authentication (HTTP 200). Article
+  changes remain local; no commit/push or group-table submission was requested.
+  Existing presentation slides still reflect the earlier research story.
 
 ## Repository publication scope (2026-12-02)
 
