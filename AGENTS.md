@@ -69,3 +69,16 @@ planning, not about final recommendation quality. Design:
 `docs/H3_LEARNED_ACTION_PROPOSALS_DESIGN.md`. New code lives in
 `src/mf_mdp/proposal/` (sasrec/pools/planning), `experiments/h3/`,
 `tests/test_h3.py`; torch is optional (import-guarded); existing modules untouched.
+
+Branch `h14/representation-sufficiency`: "Are recommendation embeddings sufficient
+for planning?" — order-invariance of the MF posterior as state aliasing (Prop 1-3,
+design `../docs/H14_REPRESENTATION_SUFFICIENCY_DESIGN.md`). Env-F (satiation +
+taste assimilation, pilot-gated), representation ladder (mf / +recency / +fatigue /
++gru / gru_only / oracle), world models with one-pass catalog scoring, batched
+lockstep evaluator, true-state oracle policies. Status (2026-12-10): E14-1 grid
+running on adrianna (N=1k complete, N=200k main/strong, N=10k local), E14-R
+KuaiRec done (dAUC +0.089). Findings: dJ_plan(mf)=+0.289@200k / +0.0005 stationary
+(null) / +0.0001 strong; stationary control shows count-features act as taste proxy
+and planning add-on of fatigue is noise-level; planK harmful outside its regime.
+Full report: `outputs/h14/REPORT.md` (force-added). Infra lessons in
+`docs/DECISIONS.md`.
