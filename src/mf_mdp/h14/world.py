@@ -147,6 +147,13 @@ class WorldModel:
     q: np.ndarray
     cat: np.ndarray
     dt_plan: float = 1.13  # mean lognormal gap exp(sigma^2/2)
+    _gpu_mm_fn: object | None = None  # optional (N,d)@(d,k) accelerator (CUDA)
+
+    def _fast_mm(self, A32: np.ndarray, B: np.ndarray) -> np.ndarray:
+        fn = self._gpu_mm_fn
+        if fn is not None:
+            return fn(A32, B)
+        return A32 @ B
 
     def p_catalog(self, st: RepState) -> np.ndarray:
         z = self.fmap.catalog_scores(st, self.resp_w, self.resp_b, self.E, self.cat)
@@ -165,7 +172,7 @@ class WorldModel:
         planners route all hot loops through this instead of three passes."""
         ws = (self.resp_w, self.rew_w, self.haz_w)
         e3 = np.stack([self.fmap._e_coeff(w, st) for w in ws], axis=1)
-        S = self.fmap.E32 @ e3.astype(self.fmap.E32.dtype)  # (N, 3)
+        S = self._fast_mm(self.fmap.E32, e3.astype(self.fmap.E32.dtype))  # (N, 3)
         q3 = np.array([w[self.fmap.slices["q"]][0] for w in ws])
         S += self.q[:, None] * q3[None, :]
         cf = self.fmap._cat_feats(st)

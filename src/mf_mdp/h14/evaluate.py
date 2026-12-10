@@ -21,6 +21,24 @@ from mf_mdp.h14.planning import ModelPolicy, TrueStatePolicy
 WORKER: dict = {}
 
 
+def _make_gpu_mm(wm):
+    """(N,d)@(d,k) accelerator on the L4: catalog resident in VRAM (25 MB),
+    one cuBLAS GEMM per scan. Returns None on CPU-only hosts (tests, Mac)."""
+    try:
+        import torch
+        if not torch.cuda.is_available():
+            return None
+    except Exception:
+        return None
+    E_t = torch.from_numpy(np.ascontiguousarray(wm.fmap.E32)).to("cuda")
+
+    def mm(A32: np.ndarray, B: np.ndarray) -> np.ndarray:
+        Bt = torch.from_numpy(np.ascontiguousarray(B)).to("cuda")
+        return (E_t @ Bt).cpu().numpy()
+
+    return mm
+
+
 def init_worker_wm(env_cfg_dict, kind, kwargs, wm_nocat, ials_A0):
     """Pool initializer: rebuild the catalog + world model inside the worker."""
     try:
@@ -33,6 +51,7 @@ def init_worker_wm(env_cfg_dict, kind, kwargs, wm_nocat, ials_A0):
     wm.E = env.V.astype(np.float32)
     wm.q = env.q
     wm.cat = env.cat
+    wm._gpu_mm_fn = _make_gpu_mm(wm)
     WORKER.clear()
     WORKER.update({"env": env, "kind": kind, "kwargs": kwargs,
                    "ials_A0": ials_A0, "wm": wm})
@@ -96,7 +115,7 @@ def _batched_triple_scan(wm: WorldModel, states: list, idx: np.ndarray) -> np.nd
                        for w in (wm.resp_w, wm.rew_w, wm.haz_w)], axis=1)
         cols.append(e3)
     E3 = np.concatenate(cols, axis=1).astype(wm.fmap.E32.dtype)  # (d, 3B')
-    S = wm.fmap.E32 @ E3  # (N, 3B')
+    S = wm._fast_mm(wm.fmap.E32, E3)  # (N, 3B') — GPU GEMM when available
     q3 = np.array([wm.resp_w[wm.fmap.slices["q"]][0],
                    wm.rew_w[wm.fmap.slices["q"]][0],
                    wm.haz_w[wm.fmap.slices["q"]][0]])
