@@ -44,7 +44,7 @@ def _make_gpu_mm(wm):
     E_t = torch.from_numpy(np.ascontiguousarray(wm.fmap.E32)).to("cuda")
 
     def mm(A32: np.ndarray, B: np.ndarray) -> np.ndarray:
-        Bt = torch.from_numpy(np.ascontiguousarray(B)).to("cuda")
+        Bt = torch.from_numpy(np.ascontiguousarray(B, dtype=np.float32)).to("cuda")
         return (E_t @ Bt).cpu().numpy()
 
     return mm
@@ -62,7 +62,7 @@ def _gpu_step(wm, states, idx, kind: str, l: int):
     rep = wm.rep
     ws = (wm.resp_w, wm.rew_w, wm.haz_w)
     e3 = np.stack([wm.fmap._e_coeff(w, states[u]) for u in idx for w in ws], axis=1)
-    E3 = torch.from_numpy(np.ascontiguousarray(e3.reshape(-1, 3 * B))).to("cuda")
+    E3 = torch.from_numpy(np.ascontiguousarray(e3.reshape(-1, 3 * B), dtype=np.float32)).to("cuda")
     S = wm._gpu_E @ E3  # (N, 3B)
     N = S.shape[0]
     S3 = S.view(N, B, 3)
