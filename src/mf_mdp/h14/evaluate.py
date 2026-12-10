@@ -19,16 +19,27 @@ from mf_mdp.h14.world import WorldModel
 from mf_mdp.h14.planning import ModelPolicy, TrueStatePolicy
 
 WORKER: dict = {}
+_TORCH = None
+
+
+def _gpu_env():
+    """Per-process CUDA cache: torch module + resident catalog tensors."""
+    global _TORCH
+    if _TORCH is None:
+        try:
+            import torch
+            if not torch.cuda.is_available():
+                return None
+            _TORCH = torch
+        except Exception:
+            return None
+    return _TORCH
 
 
 def _make_gpu_mm(wm):
-    """(N,d)@(d,k) accelerator on the L4: catalog resident in VRAM (25 MB),
-    one cuBLAS GEMM per scan. Returns None on CPU-only hosts (tests, Mac)."""
-    try:
-        import torch
-        if not torch.cuda.is_available():
-            return None
-    except Exception:
+    """(N,d)@(d,k) accelerator for single-state scans (planK hot loops)."""
+    torch = _gpu_env()
+    if torch is None:
         return None
     E_t = torch.from_numpy(np.ascontiguousarray(wm.fmap.E32)).to("cuda")
 
@@ -37,6 +48,77 @@ def _make_gpu_mm(wm):
         return (E_t @ Bt).cpu().numpy()
 
     return mm
+
+
+def _gpu_step(wm, states, idx, kind: str, l: int):
+    """Full policy step on the GPU for a block of alive users.
+
+    Returns (acts, plan1_data): acts (B,) chosen items; plan1_data None for
+    greedy, else (cands (l,B), p_c (l,B), R_c (l,B), h_c (l,B)) for the
+    per-user lookahead (cheap CPU work on candidates only).
+    """
+    torch = _TORCH
+    B = len(idx)
+    rep = wm.rep
+    ws = (wm.resp_w, wm.rew_w, wm.haz_w)
+    e3 = np.stack([wm.fmap._e_coeff(w, states[u]) for u in idx for w in ws], axis=1)
+    E3 = torch.from_numpy(np.ascontiguousarray(e3.reshape(-1, 3 * B))).to("cuda")
+    S = wm._gpu_E @ E3  # (N, 3B)
+    N = S.shape[0]
+    S3 = S.view(N, B, 3)
+    q3 = torch.tensor([w[wm.fmap.slices["q"]][0] for w in ws], device="cuda")
+    S3 += wm._gpu_q.view(N, 1, 1) * q3.view(1, 1, 3)
+    c3 = None
+    if rep.use_fat or rep.use_rec:
+        c3 = torch.stack([torch.tensor(w[wm.fmap.slices["cat"]], device="cuda")
+                          for w in ws], dim=1)  # (2, 3)
+        cf = torch.stack([torch.from_numpy(
+            np.ascontiguousarray(wm.fmap._cat_feats(states[u]).astype(np.float32)))
+            for u in idx]).to("cuda")  # (B, C, 2)
+        g = cf[:, wm._gpu_cat, :]  # (B, N, 2)
+        S3 += (g @ c3).permute(1, 0, 2)  # (N, B, 3)
+        del g, cf
+    if rep.use_gru:
+        z3 = torch.tensor([float(w[wm.fmap.slices["z"]] @ states[u].gru.z)
+                           for u in idx for w in ws], device="cuda").view(B, 3)
+        S3 += z3.view(1, B, 3)
+    S3 += torch.tensor([wm.resp_b, wm.rew_b, wm.haz_b], device="cuda").view(1, 1, 3)
+    p = torch.sigmoid(S3[..., 0])
+    R = S3[..., 1]
+    h = torch.sigmoid(S3[..., 2])
+    rbar = p * R
+    if kind == "greedy":
+        acts = rbar.argmax(dim=0)
+        return acts.cpu().numpy(), None
+    vals, cand = torch.topk(rbar, min(l, N), dim=0)  # (l, B)
+    ar = torch.arange(B, device="cuda")
+    p_c = p[cand, ar].cpu().numpy()
+    R_c = R[cand, ar].cpu().numpy()
+    h_c = h[cand, ar].cpu().numpy()
+    return cand.cpu().numpy(), (cand.cpu().numpy(), p_c, R_c, h_c)
+
+
+def _plan1_user_cands(wm: WorldModel, st, cands: np.ndarray, p_c: np.ndarray,
+                      R_c: np.ndarray, h_c: np.ndarray, gamma: float) -> int:
+    """plan1 from PRESELECTED candidates (GPU top-k) with pool leaves."""
+    best_v, best_a = -np.inf, int(cands[0])
+    for j, a in enumerate(cands):
+        pa, ra, ha = float(p_c[j]), float(R_c[j]), float(h_c[j])
+        q = pa * ra
+        cont = gamma * (1.0 - ha)
+        if cont > 1e-9:
+            leaf = 0.0
+            for y in (0, 1):
+                py = pa if y == 1 else 1.0 - pa
+                if py < 1e-9:
+                    continue
+                s2 = wm.transition(st, int(a), y == 1)
+                rbar2 = wm.p_items(s2, cands) * wm.R_items(s2, cands)
+                leaf += py * float(rbar2.max())
+            q += cont * leaf
+        if q > best_v:
+            best_v, best_a = q, int(a)
+    return best_a
 
 
 def init_worker_wm(env_cfg_dict, kind, kwargs, wm_nocat, ials_A0):
@@ -52,6 +134,11 @@ def init_worker_wm(env_cfg_dict, kind, kwargs, wm_nocat, ials_A0):
     wm.q = env.q
     wm.cat = env.cat
     wm._gpu_mm_fn = _make_gpu_mm(wm)
+    torch = _gpu_env()
+    if torch is not None:
+        wm._gpu_E = torch.from_numpy(np.ascontiguousarray(wm.fmap.E32)).to("cuda")
+        wm._gpu_q = torch.from_numpy(np.ascontiguousarray(wm.q.astype(np.float32))).to("cuda")
+        wm._gpu_cat = torch.from_numpy(np.ascontiguousarray(wm.cat)).cuda().long()
     WORKER.clear()
     WORKER.update({"env": env, "kind": kind, "kwargs": kwargs,
                    "ials_A0": ials_A0, "wm": wm})
@@ -203,18 +290,27 @@ def run_learned_chunk_batched(args) -> list[float]:
                 idx = np.flatnonzero(alive)
                 if idx.size == 0:
                     break
-                S = _batched_triple_scan(wm, states, idx)  # (N, 3B')
-                S3 = S.reshape(S.shape[0], idx.size, 3)
-                p_all = _sig(S3[..., 0])
-                R_all = S3[..., 1]
-                h_all = _sig(S3[..., 2])
-                if kind == "greedy":
-                    acts = np.argmax(p_all * R_all, axis=0)
+                if getattr(wm, "_gpu_E", None) is not None:
+                    acts, p1 = _gpu_step(wm, states, idx, kind, l)
+                    if kind == "plan1":
+                        acts = np.array([
+                            _plan1_user_cands(wm, states[int(idx[j])],
+                                              p1[0][:, j], p1[1][:, j],
+                                              p1[2][:, j], p1[3][:, j], gamma)
+                            for j in range(idx.size)])
                 else:
-                    acts = np.array([
-                        _plan1_user(wm, states[idx[j]], p_all[:, j], R_all[:, j],
-                                    h_all[:, j], l, gamma)
-                        for j in range(idx.size)])
+                    S = _batched_triple_scan(wm, states, idx)  # (N, 3B')
+                    S3 = S.reshape(S.shape[0], idx.size, 3)
+                    p_all = _sig(S3[..., 0])
+                    R_all = S3[..., 1]
+                    h_all = _sig(S3[..., 2])
+                    if kind == "greedy":
+                        acts = np.argmax(p_all * R_all, axis=0)
+                    else:
+                        acts = np.array([
+                            _plan1_user(wm, states[idx[j]], p_all[:, j], R_all[:, j],
+                                        h_all[:, j], l, gamma)
+                            for j in range(idx.size)])
                 for jj in range(idx.size):
                     j = int(idx[jj])
                     a = int(acts[jj])
