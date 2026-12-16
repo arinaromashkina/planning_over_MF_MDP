@@ -1,0 +1,1802 @@
+{
+  "outputs/ml1m_batch_20261216/archive_gts_seed0": {
+    "manifest_sha256": "882dcfd87f0cb4bf0f130e3a0691a45a2cb946d02da79935e963fb6ef8296dcd",
+    "verification": {
+      "rows_checked": 21520,
+      "hashes_checked": 8,
+      "max_error": 4.440892098500626e-16
+    },
+    "config": {
+      "arguments": {
+        "ratings": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+        "output": "outputs/ml1m_batch_20261216/archive_gts_seed0",
+        "protocol": "gts",
+        "n": 5,
+        "profile": "archive",
+        "seed": 0,
+        "limit_users": 0
+      },
+      "mf": {
+        "dim": 48,
+        "alpha": 40.0,
+        "lam": 0.1,
+        "n_iter": 10,
+        "init_scale": 0.01
+      },
+      "data_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+      "sources": {
+        "experiments/paper_reproduction/run.py": "bbed46a11d2d3804e6f35ce1c772975afa1c2268b557cd0618d0b50e363776e4",
+        "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5",
+        "src/mf_mdp/mf.py": "526b4f40b7c9ff1c6cbc92bff579326b9137187fa968dc41d3695a3798fb659f",
+        "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+        "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+      },
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "numpy": "2.5.4",
+      "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+      "n_users": 6040,
+      "n_items": 3706,
+      "n_active_items": 3468,
+      "train_positives": 460226,
+      "n_valid": 488,
+      "n_test": 980,
+      "split": {
+        "protocol": "gts",
+        "n": null,
+        "train_cutoff": 975700915,
+        "valid_cutoff": 977938855
+      },
+      "train_pairs_sha256": "4dc806cc61cca86c84b9914b11d4d02916b30c62501de7dab90f1b6eee658363",
+      "test_root_includes_validation": true,
+      "candidate_pool": "all nonzero native-catalog factors"
+    }
+  },
+  "outputs/ml1m_batch_20261216/archive_gts_seed1": {
+    "manifest_sha256": "bd7ce4a9a3ab80e2807a23f7859851d22ff6b34d7cd11696ca4965c86c700564",
+    "verification": {
+      "rows_checked": 21520,
+      "hashes_checked": 8,
+      "max_error": 4.440892098500626e-16
+    },
+    "config": {
+      "arguments": {
+        "ratings": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+        "output": "outputs/ml1m_batch_20261216/archive_gts_seed1",
+        "protocol": "gts",
+        "n": 5,
+        "profile": "archive",
+        "seed": 1,
+        "limit_users": 0
+      },
+      "mf": {
+        "dim": 48,
+        "alpha": 40.0,
+        "lam": 0.1,
+        "n_iter": 10,
+        "init_scale": 0.01
+      },
+      "data_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+      "sources": {
+        "experiments/paper_reproduction/run.py": "bbed46a11d2d3804e6f35ce1c772975afa1c2268b557cd0618d0b50e363776e4",
+        "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5",
+        "src/mf_mdp/mf.py": "526b4f40b7c9ff1c6cbc92bff579326b9137187fa968dc41d3695a3798fb659f",
+        "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+        "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+      },
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "numpy": "2.5.4",
+      "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+      "n_users": 6040,
+      "n_items": 3706,
+      "n_active_items": 3468,
+      "train_positives": 460226,
+      "n_valid": 488,
+      "n_test": 980,
+      "split": {
+        "protocol": "gts",
+        "n": null,
+        "train_cutoff": 975700915,
+        "valid_cutoff": 977938855
+      },
+      "train_pairs_sha256": "4dc806cc61cca86c84b9914b11d4d02916b30c62501de7dab90f1b6eee658363",
+      "test_root_includes_validation": true,
+      "candidate_pool": "all nonzero native-catalog factors"
+    }
+  },
+  "outputs/ml1m_batch_20261216/archive_gts_seed2": {
+    "manifest_sha256": "75a79de19a4473c3c55910c37a6ea86ba55fbf715ca466b2d4302ae990114484",
+    "verification": {
+      "rows_checked": 21520,
+      "hashes_checked": 8,
+      "max_error": 4.440892098500626e-16
+    },
+    "config": {
+      "arguments": {
+        "ratings": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+        "output": "outputs/ml1m_batch_20261216/archive_gts_seed2",
+        "protocol": "gts",
+        "n": 5,
+        "profile": "archive",
+        "seed": 2,
+        "limit_users": 0
+      },
+      "mf": {
+        "dim": 48,
+        "alpha": 40.0,
+        "lam": 0.1,
+        "n_iter": 10,
+        "init_scale": 0.01
+      },
+      "data_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+      "sources": {
+        "experiments/paper_reproduction/run.py": "bbed46a11d2d3804e6f35ce1c772975afa1c2268b557cd0618d0b50e363776e4",
+        "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5",
+        "src/mf_mdp/mf.py": "526b4f40b7c9ff1c6cbc92bff579326b9137187fa968dc41d3695a3798fb659f",
+        "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+        "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+      },
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "numpy": "2.5.4",
+      "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+      "n_users": 6040,
+      "n_items": 3706,
+      "n_active_items": 3468,
+      "train_positives": 460226,
+      "n_valid": 488,
+      "n_test": 980,
+      "split": {
+        "protocol": "gts",
+        "n": null,
+        "train_cutoff": 975700915,
+        "valid_cutoff": 977938855
+      },
+      "train_pairs_sha256": "4dc806cc61cca86c84b9914b11d4d02916b30c62501de7dab90f1b6eee658363",
+      "test_root_includes_validation": true,
+      "candidate_pool": "all nonzero native-catalog factors"
+    }
+  },
+  "outputs/ml1m_batch_20261216/archive_lln1_seed0": {
+    "manifest_sha256": "92212c8385eaaf3cfa4ac4515b5126406c774743de910749c814707ed09cfd0d",
+    "verification": {
+      "rows_checked": 193088,
+      "hashes_checked": 8,
+      "max_error": 0.0
+    },
+    "config": {
+      "arguments": {
+        "ratings": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+        "output": "outputs/ml1m_batch_20261216/archive_lln1_seed0",
+        "protocol": "lln",
+        "n": 1,
+        "profile": "archive",
+        "seed": 0,
+        "limit_users": 0
+      },
+      "mf": {
+        "dim": 48,
+        "alpha": 40.0,
+        "lam": 0.1,
+        "n_iter": 10,
+        "init_scale": 0.01
+      },
+      "data_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+      "sources": {
+        "experiments/paper_reproduction/run.py": "bbed46a11d2d3804e6f35ce1c772975afa1c2268b557cd0618d0b50e363776e4",
+        "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5",
+        "src/mf_mdp/mf.py": "526b4f40b7c9ff1c6cbc92bff579326b9137187fa968dc41d3695a3798fb659f",
+        "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+        "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+      },
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "numpy": "2.5.4",
+      "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+      "n_users": 6040,
+      "n_items": 3706,
+      "n_active_items": 3525,
+      "train_positives": 563206,
+      "n_valid": 6034,
+      "n_test": 6034,
+      "split": {
+        "protocol": "lln",
+        "n": 1
+      },
+      "train_pairs_sha256": "720e3f7fdd25cc6bba9ab6f919b0365fd5032510302b9b9ef84f989ca1f09546",
+      "test_root_includes_validation": true,
+      "candidate_pool": "all nonzero native-catalog factors"
+    }
+  },
+  "outputs/ml1m_batch_20261216/archive_lln1_seed1": {
+    "manifest_sha256": "c7b4a06546db5e7d8c47c3efc69a35e4f9934330a53e618de093389752150f62",
+    "verification": {
+      "rows_checked": 193088,
+      "hashes_checked": 8,
+      "max_error": 0.0
+    },
+    "config": {
+      "arguments": {
+        "ratings": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+        "output": "outputs/ml1m_batch_20261216/archive_lln1_seed1",
+        "protocol": "lln",
+        "n": 1,
+        "profile": "archive",
+        "seed": 1,
+        "limit_users": 0
+      },
+      "mf": {
+        "dim": 48,
+        "alpha": 40.0,
+        "lam": 0.1,
+        "n_iter": 10,
+        "init_scale": 0.01
+      },
+      "data_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+      "sources": {
+        "experiments/paper_reproduction/run.py": "bbed46a11d2d3804e6f35ce1c772975afa1c2268b557cd0618d0b50e363776e4",
+        "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5",
+        "src/mf_mdp/mf.py": "526b4f40b7c9ff1c6cbc92bff579326b9137187fa968dc41d3695a3798fb659f",
+        "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+        "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+      },
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "numpy": "2.5.4",
+      "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+      "n_users": 6040,
+      "n_items": 3706,
+      "n_active_items": 3525,
+      "train_positives": 563206,
+      "n_valid": 6034,
+      "n_test": 6034,
+      "split": {
+        "protocol": "lln",
+        "n": 1
+      },
+      "train_pairs_sha256": "720e3f7fdd25cc6bba9ab6f919b0365fd5032510302b9b9ef84f989ca1f09546",
+      "test_root_includes_validation": true,
+      "candidate_pool": "all nonzero native-catalog factors"
+    }
+  },
+  "outputs/ml1m_batch_20261216/archive_lln1_seed2": {
+    "manifest_sha256": "2a4fd1663ff61c8def5df68064305b45f878b466dcf2db5b825f0fd6ff7e21a6",
+    "verification": {
+      "rows_checked": 193088,
+      "hashes_checked": 8,
+      "max_error": 0.0
+    },
+    "config": {
+      "arguments": {
+        "ratings": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+        "output": "outputs/ml1m_batch_20261216/archive_lln1_seed2",
+        "protocol": "lln",
+        "n": 1,
+        "profile": "archive",
+        "seed": 2,
+        "limit_users": 0
+      },
+      "mf": {
+        "dim": 48,
+        "alpha": 40.0,
+        "lam": 0.1,
+        "n_iter": 10,
+        "init_scale": 0.01
+      },
+      "data_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+      "sources": {
+        "experiments/paper_reproduction/run.py": "bbed46a11d2d3804e6f35ce1c772975afa1c2268b557cd0618d0b50e363776e4",
+        "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5",
+        "src/mf_mdp/mf.py": "526b4f40b7c9ff1c6cbc92bff579326b9137187fa968dc41d3695a3798fb659f",
+        "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+        "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+      },
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "numpy": "2.5.4",
+      "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+      "n_users": 6040,
+      "n_items": 3706,
+      "n_active_items": 3525,
+      "train_positives": 563206,
+      "n_valid": 6034,
+      "n_test": 6034,
+      "split": {
+        "protocol": "lln",
+        "n": 1
+      },
+      "train_pairs_sha256": "720e3f7fdd25cc6bba9ab6f919b0365fd5032510302b9b9ef84f989ca1f09546",
+      "test_root_includes_validation": true,
+      "candidate_pool": "all nonzero native-catalog factors"
+    }
+  },
+  "outputs/ml1m_batch_20261216/archive_lln5_seed0": {
+    "manifest_sha256": "38582358b7a3ec34cb974d1b8ddd723cc02d49efa6041542177d20f669181e64",
+    "verification": {
+      "rows_checked": 185728,
+      "hashes_checked": 8,
+      "max_error": 2.220446049250313e-16
+    },
+    "config": {
+      "arguments": {
+        "ratings": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+        "output": "outputs/ml1m_batch_20261216/archive_lln5_seed0",
+        "protocol": "lln",
+        "n": 5,
+        "profile": "archive",
+        "seed": 0,
+        "limit_users": 0
+      },
+      "mf": {
+        "dim": 48,
+        "alpha": 40.0,
+        "lam": 0.1,
+        "n_iter": 10,
+        "init_scale": 0.01
+      },
+      "data_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+      "sources": {
+        "experiments/paper_reproduction/run.py": "bbed46a11d2d3804e6f35ce1c772975afa1c2268b557cd0618d0b50e363776e4",
+        "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5",
+        "src/mf_mdp/mf.py": "526b4f40b7c9ff1c6cbc92bff579326b9137187fa968dc41d3695a3798fb659f",
+        "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+        "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+      },
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "numpy": "2.5.4",
+      "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+      "n_users": 6040,
+      "n_items": 3706,
+      "n_active_items": 3502,
+      "train_positives": 515119,
+      "n_valid": 5804,
+      "n_test": 5804,
+      "split": {
+        "protocol": "lln",
+        "n": 5
+      },
+      "train_pairs_sha256": "b7d77ffb369de3153ac15cfb7c95ab44dc0cd7a6cc1658ea4fe12c4ba5c54833",
+      "test_root_includes_validation": true,
+      "candidate_pool": "all nonzero native-catalog factors"
+    }
+  },
+  "outputs/ml1m_batch_20261216/archive_lln5_seed1": {
+    "manifest_sha256": "605ba6b7b38454fad2d3dfa054d6df2f57f65253f5396349bc70ff2ab28251e6",
+    "verification": {
+      "rows_checked": 185728,
+      "hashes_checked": 8,
+      "max_error": 2.220446049250313e-16
+    },
+    "config": {
+      "arguments": {
+        "ratings": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+        "output": "outputs/ml1m_batch_20261216/archive_lln5_seed1",
+        "protocol": "lln",
+        "n": 5,
+        "profile": "archive",
+        "seed": 1,
+        "limit_users": 0
+      },
+      "mf": {
+        "dim": 48,
+        "alpha": 40.0,
+        "lam": 0.1,
+        "n_iter": 10,
+        "init_scale": 0.01
+      },
+      "data_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+      "sources": {
+        "experiments/paper_reproduction/run.py": "bbed46a11d2d3804e6f35ce1c772975afa1c2268b557cd0618d0b50e363776e4",
+        "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5",
+        "src/mf_mdp/mf.py": "526b4f40b7c9ff1c6cbc92bff579326b9137187fa968dc41d3695a3798fb659f",
+        "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+        "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+      },
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "numpy": "2.5.4",
+      "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+      "n_users": 6040,
+      "n_items": 3706,
+      "n_active_items": 3502,
+      "train_positives": 515119,
+      "n_valid": 5804,
+      "n_test": 5804,
+      "split": {
+        "protocol": "lln",
+        "n": 5
+      },
+      "train_pairs_sha256": "b7d77ffb369de3153ac15cfb7c95ab44dc0cd7a6cc1658ea4fe12c4ba5c54833",
+      "test_root_includes_validation": true,
+      "candidate_pool": "all nonzero native-catalog factors"
+    }
+  },
+  "outputs/ml1m_batch_20261216/archive_lln5_seed2": {
+    "manifest_sha256": "a8070cc4be7ea23bb07f75541370dde3a32d7f188ab788226d6925520c537a64",
+    "verification": {
+      "rows_checked": 185728,
+      "hashes_checked": 8,
+      "max_error": 2.220446049250313e-16
+    },
+    "config": {
+      "arguments": {
+        "ratings": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+        "output": "outputs/ml1m_batch_20261216/archive_lln5_seed2",
+        "protocol": "lln",
+        "n": 5,
+        "profile": "archive",
+        "seed": 2,
+        "limit_users": 0
+      },
+      "mf": {
+        "dim": 48,
+        "alpha": 40.0,
+        "lam": 0.1,
+        "n_iter": 10,
+        "init_scale": 0.01
+      },
+      "data_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+      "sources": {
+        "experiments/paper_reproduction/run.py": "bbed46a11d2d3804e6f35ce1c772975afa1c2268b557cd0618d0b50e363776e4",
+        "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5",
+        "src/mf_mdp/mf.py": "526b4f40b7c9ff1c6cbc92bff579326b9137187fa968dc41d3695a3798fb659f",
+        "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+        "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+      },
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "numpy": "2.5.4",
+      "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+      "n_users": 6040,
+      "n_items": 3706,
+      "n_active_items": 3502,
+      "train_positives": 515119,
+      "n_valid": 5804,
+      "n_test": 5804,
+      "split": {
+        "protocol": "lln",
+        "n": 5
+      },
+      "train_pairs_sha256": "b7d77ffb369de3153ac15cfb7c95ab44dc0cd7a6cc1658ea4fe12c4ba5c54833",
+      "test_root_includes_validation": true,
+      "candidate_pool": "all nonzero native-catalog factors"
+    }
+  },
+  "outputs/ml1m_batch_20261216/legacy_gts_seed0": {
+    "manifest_sha256": "01d0eca90cd2b8f0ccbc25ed8e808ddf9fbfad700b8a9f53fa909089796ed151",
+    "verification": {
+      "rows_checked": 21520,
+      "hashes_checked": 8,
+      "max_error": 4.440892098500626e-16
+    },
+    "config": {
+      "arguments": {
+        "ratings": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+        "output": "outputs/ml1m_batch_20261216/legacy_gts_seed0",
+        "protocol": "gts",
+        "n": 5,
+        "profile": "legacy",
+        "seed": 0,
+        "limit_users": 0
+      },
+      "mf": {
+        "dim": 64,
+        "alpha": 40.0,
+        "lam": 1.0,
+        "n_iter": 20,
+        "init_scale": 0.05
+      },
+      "data_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+      "sources": {
+        "experiments/paper_reproduction/run.py": "bbed46a11d2d3804e6f35ce1c772975afa1c2268b557cd0618d0b50e363776e4",
+        "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5",
+        "src/mf_mdp/mf.py": "526b4f40b7c9ff1c6cbc92bff579326b9137187fa968dc41d3695a3798fb659f",
+        "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+        "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+      },
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "numpy": "2.5.4",
+      "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+      "n_users": 6040,
+      "n_items": 3706,
+      "n_active_items": 3468,
+      "train_positives": 460226,
+      "n_valid": 488,
+      "n_test": 980,
+      "split": {
+        "protocol": "gts",
+        "n": null,
+        "train_cutoff": 975700915,
+        "valid_cutoff": 977938855
+      },
+      "train_pairs_sha256": "4dc806cc61cca86c84b9914b11d4d02916b30c62501de7dab90f1b6eee658363",
+      "test_root_includes_validation": true,
+      "candidate_pool": "all nonzero native-catalog factors"
+    }
+  },
+  "outputs/ml1m_batch_20261216/legacy_gts_seed1": {
+    "manifest_sha256": "1a143096bcbc8b16b186adec87d0ee889c6ae64c989631584b25af33738c19fe",
+    "verification": {
+      "rows_checked": 21520,
+      "hashes_checked": 8,
+      "max_error": 4.440892098500626e-16
+    },
+    "config": {
+      "arguments": {
+        "ratings": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+        "output": "outputs/ml1m_batch_20261216/legacy_gts_seed1",
+        "protocol": "gts",
+        "n": 5,
+        "profile": "legacy",
+        "seed": 1,
+        "limit_users": 0
+      },
+      "mf": {
+        "dim": 64,
+        "alpha": 40.0,
+        "lam": 1.0,
+        "n_iter": 20,
+        "init_scale": 0.05
+      },
+      "data_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+      "sources": {
+        "experiments/paper_reproduction/run.py": "bbed46a11d2d3804e6f35ce1c772975afa1c2268b557cd0618d0b50e363776e4",
+        "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5",
+        "src/mf_mdp/mf.py": "526b4f40b7c9ff1c6cbc92bff579326b9137187fa968dc41d3695a3798fb659f",
+        "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+        "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+      },
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "numpy": "2.5.4",
+      "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+      "n_users": 6040,
+      "n_items": 3706,
+      "n_active_items": 3468,
+      "train_positives": 460226,
+      "n_valid": 488,
+      "n_test": 980,
+      "split": {
+        "protocol": "gts",
+        "n": null,
+        "train_cutoff": 975700915,
+        "valid_cutoff": 977938855
+      },
+      "train_pairs_sha256": "4dc806cc61cca86c84b9914b11d4d02916b30c62501de7dab90f1b6eee658363",
+      "test_root_includes_validation": true,
+      "candidate_pool": "all nonzero native-catalog factors"
+    }
+  },
+  "outputs/ml1m_batch_20261216/legacy_gts_seed2": {
+    "manifest_sha256": "d37a0092ec543a426821765f18f446e38d24e1dbad653a4e8fa68f53f4483403",
+    "verification": {
+      "rows_checked": 21520,
+      "hashes_checked": 8,
+      "max_error": 4.440892098500626e-16
+    },
+    "config": {
+      "arguments": {
+        "ratings": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+        "output": "outputs/ml1m_batch_20261216/legacy_gts_seed2",
+        "protocol": "gts",
+        "n": 5,
+        "profile": "legacy",
+        "seed": 2,
+        "limit_users": 0
+      },
+      "mf": {
+        "dim": 64,
+        "alpha": 40.0,
+        "lam": 1.0,
+        "n_iter": 20,
+        "init_scale": 0.05
+      },
+      "data_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+      "sources": {
+        "experiments/paper_reproduction/run.py": "bbed46a11d2d3804e6f35ce1c772975afa1c2268b557cd0618d0b50e363776e4",
+        "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5",
+        "src/mf_mdp/mf.py": "526b4f40b7c9ff1c6cbc92bff579326b9137187fa968dc41d3695a3798fb659f",
+        "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+        "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+      },
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "numpy": "2.5.4",
+      "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+      "n_users": 6040,
+      "n_items": 3706,
+      "n_active_items": 3468,
+      "train_positives": 460226,
+      "n_valid": 488,
+      "n_test": 980,
+      "split": {
+        "protocol": "gts",
+        "n": null,
+        "train_cutoff": 975700915,
+        "valid_cutoff": 977938855
+      },
+      "train_pairs_sha256": "4dc806cc61cca86c84b9914b11d4d02916b30c62501de7dab90f1b6eee658363",
+      "test_root_includes_validation": true,
+      "candidate_pool": "all nonzero native-catalog factors"
+    }
+  },
+  "outputs/ml1m_batch_20261216/legacy_lln1_seed0": {
+    "manifest_sha256": "bc3551abb63b59d5a62171a17e0ccef1050a18b6529cf4c29b8adda09894edfc",
+    "verification": {
+      "rows_checked": 193088,
+      "hashes_checked": 8,
+      "max_error": 0.0
+    },
+    "config": {
+      "arguments": {
+        "ratings": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+        "output": "outputs/ml1m_batch_20261216/legacy_lln1_seed0",
+        "protocol": "lln",
+        "n": 1,
+        "profile": "legacy",
+        "seed": 0,
+        "limit_users": 0
+      },
+      "mf": {
+        "dim": 64,
+        "alpha": 40.0,
+        "lam": 1.0,
+        "n_iter": 20,
+        "init_scale": 0.05
+      },
+      "data_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+      "sources": {
+        "experiments/paper_reproduction/run.py": "bbed46a11d2d3804e6f35ce1c772975afa1c2268b557cd0618d0b50e363776e4",
+        "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5",
+        "src/mf_mdp/mf.py": "526b4f40b7c9ff1c6cbc92bff579326b9137187fa968dc41d3695a3798fb659f",
+        "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+        "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+      },
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "numpy": "2.5.4",
+      "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+      "n_users": 6040,
+      "n_items": 3706,
+      "n_active_items": 3525,
+      "train_positives": 563206,
+      "n_valid": 6034,
+      "n_test": 6034,
+      "split": {
+        "protocol": "lln",
+        "n": 1
+      },
+      "train_pairs_sha256": "720e3f7fdd25cc6bba9ab6f919b0365fd5032510302b9b9ef84f989ca1f09546",
+      "test_root_includes_validation": true,
+      "candidate_pool": "all nonzero native-catalog factors"
+    }
+  },
+  "outputs/ml1m_batch_20261216/legacy_lln1_seed1": {
+    "manifest_sha256": "519d041068fb173f299efeb27d252edc5782bba0e2fa67c77ed6b8efb6a07da2",
+    "verification": {
+      "rows_checked": 193088,
+      "hashes_checked": 8,
+      "max_error": 0.0
+    },
+    "config": {
+      "arguments": {
+        "ratings": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+        "output": "outputs/ml1m_batch_20261216/legacy_lln1_seed1",
+        "protocol": "lln",
+        "n": 1,
+        "profile": "legacy",
+        "seed": 1,
+        "limit_users": 0
+      },
+      "mf": {
+        "dim": 64,
+        "alpha": 40.0,
+        "lam": 1.0,
+        "n_iter": 20,
+        "init_scale": 0.05
+      },
+      "data_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+      "sources": {
+        "experiments/paper_reproduction/run.py": "bbed46a11d2d3804e6f35ce1c772975afa1c2268b557cd0618d0b50e363776e4",
+        "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5",
+        "src/mf_mdp/mf.py": "526b4f40b7c9ff1c6cbc92bff579326b9137187fa968dc41d3695a3798fb659f",
+        "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+        "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+      },
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "numpy": "2.5.4",
+      "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+      "n_users": 6040,
+      "n_items": 3706,
+      "n_active_items": 3525,
+      "train_positives": 563206,
+      "n_valid": 6034,
+      "n_test": 6034,
+      "split": {
+        "protocol": "lln",
+        "n": 1
+      },
+      "train_pairs_sha256": "720e3f7fdd25cc6bba9ab6f919b0365fd5032510302b9b9ef84f989ca1f09546",
+      "test_root_includes_validation": true,
+      "candidate_pool": "all nonzero native-catalog factors"
+    }
+  },
+  "outputs/ml1m_batch_20261216/legacy_lln1_seed2": {
+    "manifest_sha256": "dc56a5fd882dee9889a8bc7e5c097c097976d1515a184d9b519121b317d892c6",
+    "verification": {
+      "rows_checked": 193088,
+      "hashes_checked": 8,
+      "max_error": 0.0
+    },
+    "config": {
+      "arguments": {
+        "ratings": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+        "output": "outputs/ml1m_batch_20261216/legacy_lln1_seed2",
+        "protocol": "lln",
+        "n": 1,
+        "profile": "legacy",
+        "seed": 2,
+        "limit_users": 0
+      },
+      "mf": {
+        "dim": 64,
+        "alpha": 40.0,
+        "lam": 1.0,
+        "n_iter": 20,
+        "init_scale": 0.05
+      },
+      "data_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+      "sources": {
+        "experiments/paper_reproduction/run.py": "bbed46a11d2d3804e6f35ce1c772975afa1c2268b557cd0618d0b50e363776e4",
+        "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5",
+        "src/mf_mdp/mf.py": "526b4f40b7c9ff1c6cbc92bff579326b9137187fa968dc41d3695a3798fb659f",
+        "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+        "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+      },
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "numpy": "2.5.4",
+      "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+      "n_users": 6040,
+      "n_items": 3706,
+      "n_active_items": 3525,
+      "train_positives": 563206,
+      "n_valid": 6034,
+      "n_test": 6034,
+      "split": {
+        "protocol": "lln",
+        "n": 1
+      },
+      "train_pairs_sha256": "720e3f7fdd25cc6bba9ab6f919b0365fd5032510302b9b9ef84f989ca1f09546",
+      "test_root_includes_validation": true,
+      "candidate_pool": "all nonzero native-catalog factors"
+    }
+  },
+  "outputs/ml1m_batch_20261216/legacy_lln5_seed0": {
+    "manifest_sha256": "e9e832f93a381a378302fffb9da9e7f051d5bc976f39cab1eb5343087cbce89b",
+    "verification": {
+      "rows_checked": 185728,
+      "hashes_checked": 8,
+      "max_error": 2.220446049250313e-16
+    },
+    "config": {
+      "arguments": {
+        "ratings": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+        "output": "outputs/ml1m_batch_20261216/legacy_lln5_seed0",
+        "protocol": "lln",
+        "n": 5,
+        "profile": "legacy",
+        "seed": 0,
+        "limit_users": 0
+      },
+      "mf": {
+        "dim": 64,
+        "alpha": 40.0,
+        "lam": 1.0,
+        "n_iter": 20,
+        "init_scale": 0.05
+      },
+      "data_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+      "sources": {
+        "experiments/paper_reproduction/run.py": "bbed46a11d2d3804e6f35ce1c772975afa1c2268b557cd0618d0b50e363776e4",
+        "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5",
+        "src/mf_mdp/mf.py": "526b4f40b7c9ff1c6cbc92bff579326b9137187fa968dc41d3695a3798fb659f",
+        "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+        "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+      },
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "numpy": "2.5.4",
+      "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+      "n_users": 6040,
+      "n_items": 3706,
+      "n_active_items": 3502,
+      "train_positives": 515119,
+      "n_valid": 5804,
+      "n_test": 5804,
+      "split": {
+        "protocol": "lln",
+        "n": 5
+      },
+      "train_pairs_sha256": "b7d77ffb369de3153ac15cfb7c95ab44dc0cd7a6cc1658ea4fe12c4ba5c54833",
+      "test_root_includes_validation": true,
+      "candidate_pool": "all nonzero native-catalog factors"
+    }
+  },
+  "outputs/ml1m_batch_20261216/legacy_lln5_seed1": {
+    "manifest_sha256": "b5fcdc38e553086fbb9df604f71dfec82f699f7ca1be57d91302ccf0e69a3bbd",
+    "verification": {
+      "rows_checked": 185728,
+      "hashes_checked": 8,
+      "max_error": 2.220446049250313e-16
+    },
+    "config": {
+      "arguments": {
+        "ratings": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+        "output": "outputs/ml1m_batch_20261216/legacy_lln5_seed1",
+        "protocol": "lln",
+        "n": 5,
+        "profile": "legacy",
+        "seed": 1,
+        "limit_users": 0
+      },
+      "mf": {
+        "dim": 64,
+        "alpha": 40.0,
+        "lam": 1.0,
+        "n_iter": 20,
+        "init_scale": 0.05
+      },
+      "data_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+      "sources": {
+        "experiments/paper_reproduction/run.py": "bbed46a11d2d3804e6f35ce1c772975afa1c2268b557cd0618d0b50e363776e4",
+        "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5",
+        "src/mf_mdp/mf.py": "526b4f40b7c9ff1c6cbc92bff579326b9137187fa968dc41d3695a3798fb659f",
+        "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+        "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+      },
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "numpy": "2.5.4",
+      "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+      "n_users": 6040,
+      "n_items": 3706,
+      "n_active_items": 3502,
+      "train_positives": 515119,
+      "n_valid": 5804,
+      "n_test": 5804,
+      "split": {
+        "protocol": "lln",
+        "n": 5
+      },
+      "train_pairs_sha256": "b7d77ffb369de3153ac15cfb7c95ab44dc0cd7a6cc1658ea4fe12c4ba5c54833",
+      "test_root_includes_validation": true,
+      "candidate_pool": "all nonzero native-catalog factors"
+    }
+  },
+  "outputs/ml1m_batch_20261216/legacy_lln5_seed2": {
+    "manifest_sha256": "b860cc0c00c43bb75e88003b7593e9e2d26e053afa002b9fdb2c68ddc375ec62",
+    "verification": {
+      "rows_checked": 185728,
+      "hashes_checked": 8,
+      "max_error": 2.220446049250313e-16
+    },
+    "config": {
+      "arguments": {
+        "ratings": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+        "output": "outputs/ml1m_batch_20261216/legacy_lln5_seed2",
+        "protocol": "lln",
+        "n": 5,
+        "profile": "legacy",
+        "seed": 2,
+        "limit_users": 0
+      },
+      "mf": {
+        "dim": 64,
+        "alpha": 40.0,
+        "lam": 1.0,
+        "n_iter": 20,
+        "init_scale": 0.05
+      },
+      "data_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+      "sources": {
+        "experiments/paper_reproduction/run.py": "bbed46a11d2d3804e6f35ce1c772975afa1c2268b557cd0618d0b50e363776e4",
+        "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5",
+        "src/mf_mdp/mf.py": "526b4f40b7c9ff1c6cbc92bff579326b9137187fa968dc41d3695a3798fb659f",
+        "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+        "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+      },
+      "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+      "numpy": "2.5.4",
+      "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+      "n_users": 6040,
+      "n_items": 3706,
+      "n_active_items": 3502,
+      "train_positives": 515119,
+      "n_valid": 5804,
+      "n_test": 5804,
+      "split": {
+        "protocol": "lln",
+        "n": 5
+      },
+      "train_pairs_sha256": "b7d77ffb369de3153ac15cfb7c95ab44dc0cd7a6cc1658ea4fe12c4ba5c54833",
+      "test_root_includes_validation": true,
+      "candidate_pool": "all nonzero native-catalog factors"
+    }
+  },
+  "outputs/ml1m_tree_20261216/archive_gts_seed0": {
+    "manifest_sha256": "3f4d253311415091f3c3fb01426b583a2a808daef163945b3e89581481bbc478",
+    "verification": {
+      "rows_checked": 9216,
+      "hashes_checked": 7,
+      "max_error": 4.440892098500626e-16
+    },
+    "config": {
+      "arguments": {
+        "base": "outputs/ml1m_batch_20261216/archive_gts_seed0",
+        "output": "outputs/ml1m_tree_20261216/archive_gts_seed0",
+        "limit_users": 256,
+        "simulations": 128
+      },
+      "base_config_sha256": "db0a382c9f379ac790b021d77165ac28eb2710f48dc7f59db7d74aac288ac865",
+      "factor_sha256": "64d1d7d2daf4ab789db78cf7a61f2aee3ab2c3ae8c2d1e9f59d792ca44aeab67",
+      "baseline": {
+        "arguments": {
+          "ratings": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+          "output": "outputs/ml1m_batch_20261216/archive_gts_seed0",
+          "protocol": "gts",
+          "n": 5,
+          "profile": "archive",
+          "seed": 0,
+          "limit_users": 0
+        },
+        "mf": {
+          "dim": 48,
+          "alpha": 40.0,
+          "lam": 0.1,
+          "n_iter": 10,
+          "init_scale": 0.01
+        },
+        "data_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+        "sources": {
+          "experiments/paper_reproduction/run.py": "bbed46a11d2d3804e6f35ce1c772975afa1c2268b557cd0618d0b50e363776e4",
+          "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5",
+          "src/mf_mdp/mf.py": "526b4f40b7c9ff1c6cbc92bff579326b9137187fa968dc41d3695a3798fb659f",
+          "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+          "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+        },
+        "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+        "numpy": "2.5.4",
+        "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+        "n_users": 6040,
+        "n_items": 3706,
+        "n_active_items": 3468,
+        "train_positives": 460226,
+        "n_valid": 488,
+        "n_test": 980,
+        "split": {
+          "protocol": "gts",
+          "n": null,
+          "train_cutoff": 975700915,
+          "valid_cutoff": 977938855
+        },
+        "train_pairs_sha256": "4dc806cc61cca86c84b9914b11d4d02916b30c62501de7dab90f1b6eee658363",
+        "test_root_includes_validation": true,
+        "candidate_pool": "all nonzero native-catalog factors"
+      },
+      "sources": {
+        "experiments/paper_reproduction/tree.py": "801e9b54e9ca1261e8a89ed286deb2bfa2917a5c59a0575baccf09ebf73dbb61",
+        "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5"
+      },
+      "search": {
+        "width": 20,
+        "horizon": 10,
+        "gamma": 0.95,
+        "c_uct": 0.3,
+        "simulations": 128,
+        "eta": "pre-cos Plan1 validation choice"
+      },
+      "selection": "fixed diagnostic tree budget; not selected on test"
+    }
+  },
+  "outputs/ml1m_tree_20261216/archive_gts_seed1": {
+    "manifest_sha256": "c71ef6e2c9a036d18eccdfae0aeddf08da13e53b9708657b31fe32d22d4816d8",
+    "verification": {
+      "rows_checked": 9216,
+      "hashes_checked": 7,
+      "max_error": 4.440892098500626e-16
+    },
+    "config": {
+      "arguments": {
+        "base": "outputs/ml1m_batch_20261216/archive_gts_seed1",
+        "output": "outputs/ml1m_tree_20261216/archive_gts_seed1",
+        "limit_users": 256,
+        "simulations": 128
+      },
+      "base_config_sha256": "0de8f5e0ee8b52da0865f0a3dd60b6666689e0b173fd791eaf62013b111d5d57",
+      "factor_sha256": "80ae277491f23f6d53170d0a3038e1ba1a5eae2aef1bb4da46b1064337102b49",
+      "baseline": {
+        "arguments": {
+          "ratings": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+          "output": "outputs/ml1m_batch_20261216/archive_gts_seed1",
+          "protocol": "gts",
+          "n": 5,
+          "profile": "archive",
+          "seed": 1,
+          "limit_users": 0
+        },
+        "mf": {
+          "dim": 48,
+          "alpha": 40.0,
+          "lam": 0.1,
+          "n_iter": 10,
+          "init_scale": 0.01
+        },
+        "data_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+        "sources": {
+          "experiments/paper_reproduction/run.py": "bbed46a11d2d3804e6f35ce1c772975afa1c2268b557cd0618d0b50e363776e4",
+          "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5",
+          "src/mf_mdp/mf.py": "526b4f40b7c9ff1c6cbc92bff579326b9137187fa968dc41d3695a3798fb659f",
+          "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+          "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+        },
+        "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+        "numpy": "2.5.4",
+        "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+        "n_users": 6040,
+        "n_items": 3706,
+        "n_active_items": 3468,
+        "train_positives": 460226,
+        "n_valid": 488,
+        "n_test": 980,
+        "split": {
+          "protocol": "gts",
+          "n": null,
+          "train_cutoff": 975700915,
+          "valid_cutoff": 977938855
+        },
+        "train_pairs_sha256": "4dc806cc61cca86c84b9914b11d4d02916b30c62501de7dab90f1b6eee658363",
+        "test_root_includes_validation": true,
+        "candidate_pool": "all nonzero native-catalog factors"
+      },
+      "sources": {
+        "experiments/paper_reproduction/tree.py": "801e9b54e9ca1261e8a89ed286deb2bfa2917a5c59a0575baccf09ebf73dbb61",
+        "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5"
+      },
+      "search": {
+        "width": 20,
+        "horizon": 10,
+        "gamma": 0.95,
+        "c_uct": 0.3,
+        "simulations": 128,
+        "eta": "pre-cos Plan1 validation choice"
+      },
+      "selection": "fixed diagnostic tree budget; not selected on test"
+    }
+  },
+  "outputs/ml1m_tree_20261216/archive_gts_seed2": {
+    "manifest_sha256": "359cf9291645d0d34e5734e169e424fc3b0e2e2eda37312f60e1296ca9a2ffe1",
+    "verification": {
+      "rows_checked": 9216,
+      "hashes_checked": 7,
+      "max_error": 4.440892098500626e-16
+    },
+    "config": {
+      "arguments": {
+        "base": "outputs/ml1m_batch_20261216/archive_gts_seed2",
+        "output": "outputs/ml1m_tree_20261216/archive_gts_seed2",
+        "limit_users": 256,
+        "simulations": 128
+      },
+      "base_config_sha256": "268545456263c23b2c17d583845081eecee8ccf2f5c9a0e0f1149d2af96e71b9",
+      "factor_sha256": "fa600f9f6a70823f56ce6215731622f39e136cb8f60ce21623b9d44cb62143ab",
+      "baseline": {
+        "arguments": {
+          "ratings": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+          "output": "outputs/ml1m_batch_20261216/archive_gts_seed2",
+          "protocol": "gts",
+          "n": 5,
+          "profile": "archive",
+          "seed": 2,
+          "limit_users": 0
+        },
+        "mf": {
+          "dim": 48,
+          "alpha": 40.0,
+          "lam": 0.1,
+          "n_iter": 10,
+          "init_scale": 0.01
+        },
+        "data_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+        "sources": {
+          "experiments/paper_reproduction/run.py": "bbed46a11d2d3804e6f35ce1c772975afa1c2268b557cd0618d0b50e363776e4",
+          "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5",
+          "src/mf_mdp/mf.py": "526b4f40b7c9ff1c6cbc92bff579326b9137187fa968dc41d3695a3798fb659f",
+          "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+          "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+        },
+        "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+        "numpy": "2.5.4",
+        "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+        "n_users": 6040,
+        "n_items": 3706,
+        "n_active_items": 3468,
+        "train_positives": 460226,
+        "n_valid": 488,
+        "n_test": 980,
+        "split": {
+          "protocol": "gts",
+          "n": null,
+          "train_cutoff": 975700915,
+          "valid_cutoff": 977938855
+        },
+        "train_pairs_sha256": "4dc806cc61cca86c84b9914b11d4d02916b30c62501de7dab90f1b6eee658363",
+        "test_root_includes_validation": true,
+        "candidate_pool": "all nonzero native-catalog factors"
+      },
+      "sources": {
+        "experiments/paper_reproduction/tree.py": "801e9b54e9ca1261e8a89ed286deb2bfa2917a5c59a0575baccf09ebf73dbb61",
+        "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5"
+      },
+      "search": {
+        "width": 20,
+        "horizon": 10,
+        "gamma": 0.95,
+        "c_uct": 0.3,
+        "simulations": 128,
+        "eta": "pre-cos Plan1 validation choice"
+      },
+      "selection": "fixed diagnostic tree budget; not selected on test"
+    }
+  },
+  "outputs/ml1m_tree_20261216/archive_lln5_seed0": {
+    "manifest_sha256": "7ffb356b7cfb81a99b7b22ce08af75f3bf654a1fda0692a4e98da98c3b50ff3c",
+    "verification": {
+      "rows_checked": 9216,
+      "hashes_checked": 7,
+      "max_error": 2.220446049250313e-16
+    },
+    "config": {
+      "arguments": {
+        "base": "outputs/ml1m_batch_20261216/archive_lln5_seed0",
+        "output": "outputs/ml1m_tree_20261216/archive_lln5_seed0",
+        "limit_users": 256,
+        "simulations": 128
+      },
+      "base_config_sha256": "e88d6b4d869fc99c49995286370fd07b4b2c5919c33ef136e0d26ab99e8f4dc2",
+      "factor_sha256": "280a88a9e44d96ef0022ec9455c7cf8eb2a2c77bc6738e84d79609989dde2aa9",
+      "baseline": {
+        "arguments": {
+          "ratings": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+          "output": "outputs/ml1m_batch_20261216/archive_lln5_seed0",
+          "protocol": "lln",
+          "n": 5,
+          "profile": "archive",
+          "seed": 0,
+          "limit_users": 0
+        },
+        "mf": {
+          "dim": 48,
+          "alpha": 40.0,
+          "lam": 0.1,
+          "n_iter": 10,
+          "init_scale": 0.01
+        },
+        "data_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+        "sources": {
+          "experiments/paper_reproduction/run.py": "bbed46a11d2d3804e6f35ce1c772975afa1c2268b557cd0618d0b50e363776e4",
+          "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5",
+          "src/mf_mdp/mf.py": "526b4f40b7c9ff1c6cbc92bff579326b9137187fa968dc41d3695a3798fb659f",
+          "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+          "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+        },
+        "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+        "numpy": "2.5.4",
+        "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+        "n_users": 6040,
+        "n_items": 3706,
+        "n_active_items": 3502,
+        "train_positives": 515119,
+        "n_valid": 5804,
+        "n_test": 5804,
+        "split": {
+          "protocol": "lln",
+          "n": 5
+        },
+        "train_pairs_sha256": "b7d77ffb369de3153ac15cfb7c95ab44dc0cd7a6cc1658ea4fe12c4ba5c54833",
+        "test_root_includes_validation": true,
+        "candidate_pool": "all nonzero native-catalog factors"
+      },
+      "sources": {
+        "experiments/paper_reproduction/tree.py": "801e9b54e9ca1261e8a89ed286deb2bfa2917a5c59a0575baccf09ebf73dbb61",
+        "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5"
+      },
+      "search": {
+        "width": 20,
+        "horizon": 10,
+        "gamma": 0.95,
+        "c_uct": 0.3,
+        "simulations": 128,
+        "eta": "pre-cos Plan1 validation choice"
+      },
+      "selection": "fixed diagnostic tree budget; not selected on test"
+    }
+  },
+  "outputs/ml1m_tree_20261216/archive_lln5_seed1": {
+    "manifest_sha256": "78e3b3916774554f646acc291288991cc578f089f0de458d1a4b3fbc15b9f43d",
+    "verification": {
+      "rows_checked": 9216,
+      "hashes_checked": 7,
+      "max_error": 1.1102230246251565e-16
+    },
+    "config": {
+      "arguments": {
+        "base": "outputs/ml1m_batch_20261216/archive_lln5_seed1",
+        "output": "outputs/ml1m_tree_20261216/archive_lln5_seed1",
+        "limit_users": 256,
+        "simulations": 128
+      },
+      "base_config_sha256": "8163985416d094fd8db532787f4fbbd356e45440de5afffa1cdda54abd3cf144",
+      "factor_sha256": "ee4c5502efd1b9723435a4a370ffaf2516aa859077558aa32a8eaa6e58c5ea94",
+      "baseline": {
+        "arguments": {
+          "ratings": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+          "output": "outputs/ml1m_batch_20261216/archive_lln5_seed1",
+          "protocol": "lln",
+          "n": 5,
+          "profile": "archive",
+          "seed": 1,
+          "limit_users": 0
+        },
+        "mf": {
+          "dim": 48,
+          "alpha": 40.0,
+          "lam": 0.1,
+          "n_iter": 10,
+          "init_scale": 0.01
+        },
+        "data_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+        "sources": {
+          "experiments/paper_reproduction/run.py": "bbed46a11d2d3804e6f35ce1c772975afa1c2268b557cd0618d0b50e363776e4",
+          "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5",
+          "src/mf_mdp/mf.py": "526b4f40b7c9ff1c6cbc92bff579326b9137187fa968dc41d3695a3798fb659f",
+          "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+          "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+        },
+        "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+        "numpy": "2.5.4",
+        "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+        "n_users": 6040,
+        "n_items": 3706,
+        "n_active_items": 3502,
+        "train_positives": 515119,
+        "n_valid": 5804,
+        "n_test": 5804,
+        "split": {
+          "protocol": "lln",
+          "n": 5
+        },
+        "train_pairs_sha256": "b7d77ffb369de3153ac15cfb7c95ab44dc0cd7a6cc1658ea4fe12c4ba5c54833",
+        "test_root_includes_validation": true,
+        "candidate_pool": "all nonzero native-catalog factors"
+      },
+      "sources": {
+        "experiments/paper_reproduction/tree.py": "801e9b54e9ca1261e8a89ed286deb2bfa2917a5c59a0575baccf09ebf73dbb61",
+        "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5"
+      },
+      "search": {
+        "width": 20,
+        "horizon": 10,
+        "gamma": 0.95,
+        "c_uct": 0.3,
+        "simulations": 128,
+        "eta": "pre-cos Plan1 validation choice"
+      },
+      "selection": "fixed diagnostic tree budget; not selected on test"
+    }
+  },
+  "outputs/ml1m_tree_20261216/archive_lln5_seed2": {
+    "manifest_sha256": "9dd949d15547f972113145e26b77474c6dc3e6279557c63a92ace86392a6fc6e",
+    "verification": {
+      "rows_checked": 9216,
+      "hashes_checked": 7,
+      "max_error": 1.1102230246251565e-16
+    },
+    "config": {
+      "arguments": {
+        "base": "outputs/ml1m_batch_20261216/archive_lln5_seed2",
+        "output": "outputs/ml1m_tree_20261216/archive_lln5_seed2",
+        "limit_users": 256,
+        "simulations": 128
+      },
+      "base_config_sha256": "5a7165209ece45c15216e336914f9fc38782ed4707c070b2b6e565c45954200c",
+      "factor_sha256": "5bf26454d4b1c786ceba6b385282907a174ea0f220dc420c6bf97de6e85ffb41",
+      "baseline": {
+        "arguments": {
+          "ratings": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+          "output": "outputs/ml1m_batch_20261216/archive_lln5_seed2",
+          "protocol": "lln",
+          "n": 5,
+          "profile": "archive",
+          "seed": 2,
+          "limit_users": 0
+        },
+        "mf": {
+          "dim": 48,
+          "alpha": 40.0,
+          "lam": 0.1,
+          "n_iter": 10,
+          "init_scale": 0.01
+        },
+        "data_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+        "sources": {
+          "experiments/paper_reproduction/run.py": "bbed46a11d2d3804e6f35ce1c772975afa1c2268b557cd0618d0b50e363776e4",
+          "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5",
+          "src/mf_mdp/mf.py": "526b4f40b7c9ff1c6cbc92bff579326b9137187fa968dc41d3695a3798fb659f",
+          "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+          "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+        },
+        "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+        "numpy": "2.5.4",
+        "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+        "n_users": 6040,
+        "n_items": 3706,
+        "n_active_items": 3502,
+        "train_positives": 515119,
+        "n_valid": 5804,
+        "n_test": 5804,
+        "split": {
+          "protocol": "lln",
+          "n": 5
+        },
+        "train_pairs_sha256": "b7d77ffb369de3153ac15cfb7c95ab44dc0cd7a6cc1658ea4fe12c4ba5c54833",
+        "test_root_includes_validation": true,
+        "candidate_pool": "all nonzero native-catalog factors"
+      },
+      "sources": {
+        "experiments/paper_reproduction/tree.py": "801e9b54e9ca1261e8a89ed286deb2bfa2917a5c59a0575baccf09ebf73dbb61",
+        "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5"
+      },
+      "search": {
+        "width": 20,
+        "horizon": 10,
+        "gamma": 0.95,
+        "c_uct": 0.3,
+        "simulations": 128,
+        "eta": "pre-cos Plan1 validation choice"
+      },
+      "selection": "fixed diagnostic tree budget; not selected on test"
+    }
+  },
+  "outputs/ml1m_tree_20261216/legacy_gts_seed0": {
+    "manifest_sha256": "0aaf76e9f57338600a6bed7d476facc541c8d6e29edf93af7958ffbb52f71cf3",
+    "verification": {
+      "rows_checked": 9216,
+      "hashes_checked": 7,
+      "max_error": 4.440892098500626e-16
+    },
+    "config": {
+      "arguments": {
+        "base": "outputs/ml1m_batch_20261216/legacy_gts_seed0",
+        "output": "outputs/ml1m_tree_20261216/legacy_gts_seed0",
+        "limit_users": 256,
+        "simulations": 128
+      },
+      "base_config_sha256": "68a4a131b4674f81d7da27804d2ec35f0262f4ab1c5476d66d531403b19fd963",
+      "factor_sha256": "57f2f1eb343ed7f438823e055cc7724a706de476e9afa4dfb5f4301854d6c87e",
+      "baseline": {
+        "arguments": {
+          "ratings": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+          "output": "outputs/ml1m_batch_20261216/legacy_gts_seed0",
+          "protocol": "gts",
+          "n": 5,
+          "profile": "legacy",
+          "seed": 0,
+          "limit_users": 0
+        },
+        "mf": {
+          "dim": 64,
+          "alpha": 40.0,
+          "lam": 1.0,
+          "n_iter": 20,
+          "init_scale": 0.05
+        },
+        "data_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+        "sources": {
+          "experiments/paper_reproduction/run.py": "bbed46a11d2d3804e6f35ce1c772975afa1c2268b557cd0618d0b50e363776e4",
+          "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5",
+          "src/mf_mdp/mf.py": "526b4f40b7c9ff1c6cbc92bff579326b9137187fa968dc41d3695a3798fb659f",
+          "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+          "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+        },
+        "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+        "numpy": "2.5.4",
+        "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+        "n_users": 6040,
+        "n_items": 3706,
+        "n_active_items": 3468,
+        "train_positives": 460226,
+        "n_valid": 488,
+        "n_test": 980,
+        "split": {
+          "protocol": "gts",
+          "n": null,
+          "train_cutoff": 975700915,
+          "valid_cutoff": 977938855
+        },
+        "train_pairs_sha256": "4dc806cc61cca86c84b9914b11d4d02916b30c62501de7dab90f1b6eee658363",
+        "test_root_includes_validation": true,
+        "candidate_pool": "all nonzero native-catalog factors"
+      },
+      "sources": {
+        "experiments/paper_reproduction/tree.py": "801e9b54e9ca1261e8a89ed286deb2bfa2917a5c59a0575baccf09ebf73dbb61",
+        "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5"
+      },
+      "search": {
+        "width": 20,
+        "horizon": 10,
+        "gamma": 0.95,
+        "c_uct": 0.3,
+        "simulations": 128,
+        "eta": "pre-cos Plan1 validation choice"
+      },
+      "selection": "fixed diagnostic tree budget; not selected on test"
+    }
+  },
+  "outputs/ml1m_tree_20261216/legacy_gts_seed1": {
+    "manifest_sha256": "b9f44daae145dc07b6b1966fd9272548c9c5732bcd23af41c6e67174490da64c",
+    "verification": {
+      "rows_checked": 9216,
+      "hashes_checked": 7,
+      "max_error": 4.440892098500626e-16
+    },
+    "config": {
+      "arguments": {
+        "base": "outputs/ml1m_batch_20261216/legacy_gts_seed1",
+        "output": "outputs/ml1m_tree_20261216/legacy_gts_seed1",
+        "limit_users": 256,
+        "simulations": 128
+      },
+      "base_config_sha256": "4a05b3e3eb0734ff571bd3d6b790a406eccdd441b9f3254ec832bb5c2566712e",
+      "factor_sha256": "38e0791bda3ed2a906512bd0f81690dd6d58fe47d39a69cf9a5a04fbddc5ae0b",
+      "baseline": {
+        "arguments": {
+          "ratings": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+          "output": "outputs/ml1m_batch_20261216/legacy_gts_seed1",
+          "protocol": "gts",
+          "n": 5,
+          "profile": "legacy",
+          "seed": 1,
+          "limit_users": 0
+        },
+        "mf": {
+          "dim": 64,
+          "alpha": 40.0,
+          "lam": 1.0,
+          "n_iter": 20,
+          "init_scale": 0.05
+        },
+        "data_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+        "sources": {
+          "experiments/paper_reproduction/run.py": "bbed46a11d2d3804e6f35ce1c772975afa1c2268b557cd0618d0b50e363776e4",
+          "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5",
+          "src/mf_mdp/mf.py": "526b4f40b7c9ff1c6cbc92bff579326b9137187fa968dc41d3695a3798fb659f",
+          "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+          "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+        },
+        "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+        "numpy": "2.5.4",
+        "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+        "n_users": 6040,
+        "n_items": 3706,
+        "n_active_items": 3468,
+        "train_positives": 460226,
+        "n_valid": 488,
+        "n_test": 980,
+        "split": {
+          "protocol": "gts",
+          "n": null,
+          "train_cutoff": 975700915,
+          "valid_cutoff": 977938855
+        },
+        "train_pairs_sha256": "4dc806cc61cca86c84b9914b11d4d02916b30c62501de7dab90f1b6eee658363",
+        "test_root_includes_validation": true,
+        "candidate_pool": "all nonzero native-catalog factors"
+      },
+      "sources": {
+        "experiments/paper_reproduction/tree.py": "801e9b54e9ca1261e8a89ed286deb2bfa2917a5c59a0575baccf09ebf73dbb61",
+        "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5"
+      },
+      "search": {
+        "width": 20,
+        "horizon": 10,
+        "gamma": 0.95,
+        "c_uct": 0.3,
+        "simulations": 128,
+        "eta": "pre-cos Plan1 validation choice"
+      },
+      "selection": "fixed diagnostic tree budget; not selected on test"
+    }
+  },
+  "outputs/ml1m_tree_20261216/legacy_gts_seed2": {
+    "manifest_sha256": "36c6a268e9b7480afb1143fe3dd99e4fb5823ceca1463d33890d486788989fc3",
+    "verification": {
+      "rows_checked": 9216,
+      "hashes_checked": 7,
+      "max_error": 4.440892098500626e-16
+    },
+    "config": {
+      "arguments": {
+        "base": "outputs/ml1m_batch_20261216/legacy_gts_seed2",
+        "output": "outputs/ml1m_tree_20261216/legacy_gts_seed2",
+        "limit_users": 256,
+        "simulations": 128
+      },
+      "base_config_sha256": "e1c3761d01b6bb5ff42f1debd756842fb6d964b98d35a80a23d78bdbd16b0abf",
+      "factor_sha256": "65f52d4c37f8312a77ed827e3a51e6d5cbe36cef3d132fdc336fdd52eb42abca",
+      "baseline": {
+        "arguments": {
+          "ratings": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+          "output": "outputs/ml1m_batch_20261216/legacy_gts_seed2",
+          "protocol": "gts",
+          "n": 5,
+          "profile": "legacy",
+          "seed": 2,
+          "limit_users": 0
+        },
+        "mf": {
+          "dim": 64,
+          "alpha": 40.0,
+          "lam": 1.0,
+          "n_iter": 20,
+          "init_scale": 0.05
+        },
+        "data_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+        "sources": {
+          "experiments/paper_reproduction/run.py": "bbed46a11d2d3804e6f35ce1c772975afa1c2268b557cd0618d0b50e363776e4",
+          "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5",
+          "src/mf_mdp/mf.py": "526b4f40b7c9ff1c6cbc92bff579326b9137187fa968dc41d3695a3798fb659f",
+          "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+          "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+        },
+        "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+        "numpy": "2.5.4",
+        "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+        "n_users": 6040,
+        "n_items": 3706,
+        "n_active_items": 3468,
+        "train_positives": 460226,
+        "n_valid": 488,
+        "n_test": 980,
+        "split": {
+          "protocol": "gts",
+          "n": null,
+          "train_cutoff": 975700915,
+          "valid_cutoff": 977938855
+        },
+        "train_pairs_sha256": "4dc806cc61cca86c84b9914b11d4d02916b30c62501de7dab90f1b6eee658363",
+        "test_root_includes_validation": true,
+        "candidate_pool": "all nonzero native-catalog factors"
+      },
+      "sources": {
+        "experiments/paper_reproduction/tree.py": "801e9b54e9ca1261e8a89ed286deb2bfa2917a5c59a0575baccf09ebf73dbb61",
+        "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5"
+      },
+      "search": {
+        "width": 20,
+        "horizon": 10,
+        "gamma": 0.95,
+        "c_uct": 0.3,
+        "simulations": 128,
+        "eta": "pre-cos Plan1 validation choice"
+      },
+      "selection": "fixed diagnostic tree budget; not selected on test"
+    }
+  },
+  "outputs/ml1m_tree_20261216/legacy_lln5_seed0": {
+    "manifest_sha256": "19b15e9f27d7a2d0934fd56976e3fcc93453439522e02201fc2a2fe06af79a54",
+    "verification": {
+      "rows_checked": 9216,
+      "hashes_checked": 7,
+      "max_error": 1.1102230246251565e-16
+    },
+    "config": {
+      "arguments": {
+        "base": "outputs/ml1m_batch_20261216/legacy_lln5_seed0",
+        "output": "outputs/ml1m_tree_20261216/legacy_lln5_seed0",
+        "limit_users": 256,
+        "simulations": 128
+      },
+      "base_config_sha256": "38f5cfa306b1cf9b372d606ce5d6482616c3a6cfaff5b36590cb70be6e65ec68",
+      "factor_sha256": "af558b7f42b35524a48acf3efc2e68a3b6865ec865a68d254f2f6c9bb95c906e",
+      "baseline": {
+        "arguments": {
+          "ratings": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+          "output": "outputs/ml1m_batch_20261216/legacy_lln5_seed0",
+          "protocol": "lln",
+          "n": 5,
+          "profile": "legacy",
+          "seed": 0,
+          "limit_users": 0
+        },
+        "mf": {
+          "dim": 64,
+          "alpha": 40.0,
+          "lam": 1.0,
+          "n_iter": 20,
+          "init_scale": 0.05
+        },
+        "data_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+        "sources": {
+          "experiments/paper_reproduction/run.py": "bbed46a11d2d3804e6f35ce1c772975afa1c2268b557cd0618d0b50e363776e4",
+          "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5",
+          "src/mf_mdp/mf.py": "526b4f40b7c9ff1c6cbc92bff579326b9137187fa968dc41d3695a3798fb659f",
+          "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+          "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+        },
+        "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+        "numpy": "2.5.4",
+        "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+        "n_users": 6040,
+        "n_items": 3706,
+        "n_active_items": 3502,
+        "train_positives": 515119,
+        "n_valid": 5804,
+        "n_test": 5804,
+        "split": {
+          "protocol": "lln",
+          "n": 5
+        },
+        "train_pairs_sha256": "b7d77ffb369de3153ac15cfb7c95ab44dc0cd7a6cc1658ea4fe12c4ba5c54833",
+        "test_root_includes_validation": true,
+        "candidate_pool": "all nonzero native-catalog factors"
+      },
+      "sources": {
+        "experiments/paper_reproduction/tree.py": "801e9b54e9ca1261e8a89ed286deb2bfa2917a5c59a0575baccf09ebf73dbb61",
+        "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5"
+      },
+      "search": {
+        "width": 20,
+        "horizon": 10,
+        "gamma": 0.95,
+        "c_uct": 0.3,
+        "simulations": 128,
+        "eta": "pre-cos Plan1 validation choice"
+      },
+      "selection": "fixed diagnostic tree budget; not selected on test"
+    }
+  },
+  "outputs/ml1m_tree_20261216/legacy_lln5_seed1": {
+    "manifest_sha256": "1fccee5722e7cac54d3325bf492a3888d7a7375a77c2bc1a5efcf57ee7eac427",
+    "verification": {
+      "rows_checked": 9216,
+      "hashes_checked": 7,
+      "max_error": 1.1102230246251565e-16
+    },
+    "config": {
+      "arguments": {
+        "base": "outputs/ml1m_batch_20261216/legacy_lln5_seed1",
+        "output": "outputs/ml1m_tree_20261216/legacy_lln5_seed1",
+        "limit_users": 256,
+        "simulations": 128
+      },
+      "base_config_sha256": "97baffa30dd53ad660ad8433b403117d1362233a92c1bb3ef158f106f40a33d6",
+      "factor_sha256": "d5f57b71d10a70bf1e4db8de809b63ae3f340c57345272fb4e2513a04b120614",
+      "baseline": {
+        "arguments": {
+          "ratings": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+          "output": "outputs/ml1m_batch_20261216/legacy_lln5_seed1",
+          "protocol": "lln",
+          "n": 5,
+          "profile": "legacy",
+          "seed": 1,
+          "limit_users": 0
+        },
+        "mf": {
+          "dim": 64,
+          "alpha": 40.0,
+          "lam": 1.0,
+          "n_iter": 20,
+          "init_scale": 0.05
+        },
+        "data_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+        "sources": {
+          "experiments/paper_reproduction/run.py": "bbed46a11d2d3804e6f35ce1c772975afa1c2268b557cd0618d0b50e363776e4",
+          "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5",
+          "src/mf_mdp/mf.py": "526b4f40b7c9ff1c6cbc92bff579326b9137187fa968dc41d3695a3798fb659f",
+          "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+          "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+        },
+        "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+        "numpy": "2.5.4",
+        "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+        "n_users": 6040,
+        "n_items": 3706,
+        "n_active_items": 3502,
+        "train_positives": 515119,
+        "n_valid": 5804,
+        "n_test": 5804,
+        "split": {
+          "protocol": "lln",
+          "n": 5
+        },
+        "train_pairs_sha256": "b7d77ffb369de3153ac15cfb7c95ab44dc0cd7a6cc1658ea4fe12c4ba5c54833",
+        "test_root_includes_validation": true,
+        "candidate_pool": "all nonzero native-catalog factors"
+      },
+      "sources": {
+        "experiments/paper_reproduction/tree.py": "801e9b54e9ca1261e8a89ed286deb2bfa2917a5c59a0575baccf09ebf73dbb61",
+        "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5"
+      },
+      "search": {
+        "width": 20,
+        "horizon": 10,
+        "gamma": 0.95,
+        "c_uct": 0.3,
+        "simulations": 128,
+        "eta": "pre-cos Plan1 validation choice"
+      },
+      "selection": "fixed diagnostic tree budget; not selected on test"
+    }
+  },
+  "outputs/ml1m_tree_20261216/legacy_lln5_seed2": {
+    "manifest_sha256": "baa80d5ffd522cd31e65c45b0ab7e3f6b115bd6164e8582b4c3841ed4bdd7268",
+    "verification": {
+      "rows_checked": 9216,
+      "hashes_checked": 7,
+      "max_error": 1.1102230246251565e-16
+    },
+    "config": {
+      "arguments": {
+        "base": "outputs/ml1m_batch_20261216/legacy_lln5_seed2",
+        "output": "outputs/ml1m_tree_20261216/legacy_lln5_seed2",
+        "limit_users": 256,
+        "simulations": 128
+      },
+      "base_config_sha256": "1d41411ff60f760bc3183b55b7febf0530a91f3d1a07ff7e78e1dcac23070631",
+      "factor_sha256": "6815f15b7e1cc9a2e76d16253ac33e069cbd23b069bca6aaf5097250012fe0e7",
+      "baseline": {
+        "arguments": {
+          "ratings": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+          "output": "outputs/ml1m_batch_20261216/legacy_lln5_seed2",
+          "protocol": "lln",
+          "n": 5,
+          "profile": "legacy",
+          "seed": 2,
+          "limit_users": 0
+        },
+        "mf": {
+          "dim": 64,
+          "alpha": 40.0,
+          "lam": 1.0,
+          "n_iter": 20,
+          "init_scale": 0.05
+        },
+        "data_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+        "sources": {
+          "experiments/paper_reproduction/run.py": "bbed46a11d2d3804e6f35ce1c772975afa1c2268b557cd0618d0b50e363776e4",
+          "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5",
+          "src/mf_mdp/mf.py": "526b4f40b7c9ff1c6cbc92bff579326b9137187fa968dc41d3695a3798fb659f",
+          "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+          "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+        },
+        "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+        "numpy": "2.5.4",
+        "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+        "n_users": 6040,
+        "n_items": 3706,
+        "n_active_items": 3502,
+        "train_positives": 515119,
+        "n_valid": 5804,
+        "n_test": 5804,
+        "split": {
+          "protocol": "lln",
+          "n": 5
+        },
+        "train_pairs_sha256": "b7d77ffb369de3153ac15cfb7c95ab44dc0cd7a6cc1658ea4fe12c4ba5c54833",
+        "test_root_includes_validation": true,
+        "candidate_pool": "all nonzero native-catalog factors"
+      },
+      "sources": {
+        "experiments/paper_reproduction/tree.py": "801e9b54e9ca1261e8a89ed286deb2bfa2917a5c59a0575baccf09ebf73dbb61",
+        "src/mf_mdp/reproduction.py": "db411dbaab5833a12e927323966b8c072419f9093fc0f929cbc16d203eaef4d5"
+      },
+      "search": {
+        "width": 20,
+        "horizon": 10,
+        "gamma": 0.95,
+        "c_uct": 0.3,
+        "simulations": 128,
+        "eta": "pre-cos Plan1 validation choice"
+      },
+      "selection": "fixed diagnostic tree budget; not selected on test"
+    }
+  }
+}

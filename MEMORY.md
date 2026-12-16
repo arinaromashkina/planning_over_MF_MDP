@@ -1,3 +1,68 @@
+## Article source audit and ML-1M diagnostics completed — 2026-12-16
+
+Owner supplied PlanMCTSALS 9.zip and asked to reproduce the original paper.
+Explicit clarification: target is arXiv:2607.02115v2 Tables 1/2, not the archive's
+38-page ALSPlanningTS.pdf. Downloaded and read the exact six-page PDF and its
+public TeX source. No experiment configs/code in the arXiv source. Verified all
+200 numerical table cells against research/reproduction/paper_targets.csv.
+Archive official provenance is unconfirmed; its ML example is ML-100k, not1M.
+
+Archive differs in history-only unit ridge state (article eq2 is all catalog),
+posterior-dot reward, mean-score backprop and blended root readout; LLN5 only,
+150 sampled users, YAMBDA likes, Kuai watch>=2, one VK slice. CatBoost branch
+trains on full interactions, including heldout. Do not silently adopt as article.
+Original150MB archive and extracted data/code stay ignored under outputs/.
+
+Completed30 new jobs, both queues exit0, no research jobs left running:
+- /root/work/mf-mdp-paper-reproduction, Python /root/work/mf-mdp/.venv/bin/python.
+- outputs/ml1m_batch_20261216:18 jobs, two frozen factor profiles x LLN1/LLN5/GTS
+  x seeds0/1/2. Every job compares article vs archive-history state, Static dot/
+  cosine and Plan1 pre/post dot/cosine. Eta {.1,1} selected on validation nDCG.
+- outputs/ml1m_tree_20261216:12 matched256-user jobs, two profiles x LLN5/GTS
+  x3seeds.128 simulations,width20,horizon10,gamma.95,c_uct.3,Q trajectory;
+  article unit transition, pre-cos reward, cosine-prior UCT, return-to-go.
+  One-step leaf is an explicit assumption; terminal leaf zero. Typical searched
+  path for primary legacy-profile paper-state runs:7 items, then3 greedy steps.
+  Budget128 is diagnostic, not validation-optimized or recovered from article.
+- LLN5=5valid+5test; GTS global positive-event timestamp80/90% quantiles, whole
+  ties; factors train only on train, test roots include observed validation.
+  Primary factor profile d64/alpha40/lam1/20iters, alternate d48/40/.1/10iters.
+  Full native catalog of active factors; cold targets stay in Recall denominator.
+
+Independent verification:2,512,608 metric rows, all manifests;150 downloaded
+artifact hashes and272 aggregate mean/SD conditions recomputed.143 local tests
+passed,2 optional-dependency skips. Remote env lacks pytest; independent output
+verification ran there successfully. Seeds use sample SD; paired95% bootstrap
+intervals average each user over3seeds before resampling users5000times.
+
+Primary full-cohort paper-state results, Recall/nDCG:
+- LLN1 Static .07834/.03821 (6034users).
+- LLN5 Static-dot .064174/.051576; Static-cos .067781/.056668;
+  Plan1-pre-cos .067723/.056674 (5804users). Article Static .0694/.0567,
+  Plan1 .0762/.0612. Plan1-minus-cos Recall -.000057, CI[-.000207,+.000092].
+- GTS Static-dot .038658/.120270; Static-cos .039802/.136586;
+  Plan1-pre-cos .039908/.136795 (980users). Article Static .0429/.1446.
+- Matched256 LLN5 tree Recall .065365 vs Plan1 .066667;
+  GTS tree .038758 vs Plan1 .038895. These are subset comparisons, not full means.
+- Archive-profile history-state Plan1 LLN5 .069527/.056847: still below paper
+  Plan1; ordinary cosine is .069584/.056921. Do not relabel to match Static target.
+
+Report: research/reproduction/findings_ru.md; complete tables/contrasts/provenance
+in same directory, protocol PROTOCOL.md; scripts experiments/paper_reproduction.
+Core isolated in src/mf_mdp/reproduction.py. Old code/results unchanged; old
+REPRODUCTION.md incorrect 'Static reproduced' label and per-item leverage claim
+corrected. Old Recall helper caps denominator atK; new runner uses full targets.
+For same GTS Static rankings old capped value would be .124656, not .038658.
+
+Other benchmarks not run in this batch. Full public YAMBDA listens source already
+available:46,467,212 rows,369MB, study1/data/public/yambda/flat/50m/listens.parquet;
+old study pilot had86users. VK_IP approx has160items; VK_UP approx100users;
+ordinal week/row is not real timestampGTS. Details DATA_STATUS.md. Remaining exact
+replication gaps: author split/cohort/factor/search configs, leaf value; neither
+PDF, public TeX nor supplied archive resolves these. Next diagnostics should
+address actual depth/budget, factor/refit protocol and other dataset definitions;
+never tune on proximity to reported test numbers. No new GRPO/H14 jobs started.
+
 ## Direct tree/GRPO comparison completed — 2026-12-16
 
 Owner asked why the GRPO table omitted tree search. Corrected the missing

@@ -226,6 +226,7 @@ checkpoints/
 logs/
 .DS_Store
 ml-1m.zip
+/PlanMCTSALS 9.zip
 
 logs_*.txt
 
