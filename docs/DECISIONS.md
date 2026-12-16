@@ -116,3 +116,9 @@ Format: date — decision — context/assumption — consequence.
   CPU fallback intact (tests 14/14). planK remains Python-sequential MCTS, so
   its wall time is still hours (GPU accelerates scans only). Jobs after this
   switch used the GPU step; numbers are identical up to float32 rounding.
+- Server watchdog + queue order (2026-12-16): tmux sessions on adrianna were
+  repeatedly reaped without a reboot (0 MiB GPU on check). Replaced tmux with a
+  server cron watchdog (experiments/h14/watchdog.sh in /etc/cron.d/h14-watchdog,
+  every 10 min + @reboot, setsid+nohup, non-blocking flock per grid). run_grid.py
+  now runs all greedy/plan1 and oracle jobs BEFORE planK so a 4-5h sequential
+  MCTS job never blocks fast results behind it.

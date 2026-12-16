@@ -63,7 +63,17 @@ def main():
     ap.add_argument("--with-oracle", action="store_true")
     ap.add_argument("--max-parallel", type=int, default=2)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--lock", default="default", help="lock name (watchdog)")
     args = ap.parse_args()
+
+    import fcntl
+    os.makedirs(os.path.join(ROOT, "outputs", "h14"), exist_ok=True)
+    _lock = open(os.path.join(ROOT, "outputs", "h14", f".grid_{args.lock}.lock"), "w")
+    try:
+        fcntl.flock(_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        print("[grid] already running")
+        return
 
     jobs = []
     for cfg_path in args.configs:
@@ -114,6 +124,10 @@ def main():
                     jobs.append((cfg, tmp, out, "__true__", true_pol))
 
     print(f"[grid] {len(jobs)} jobs")
+    # fast jobs first, planK last: a slow 4-5h planK job must not block the
+    # fast greedy/plan1/oracle results behind it (and watchdog restarts resume
+    # with skip-existing).
+    jobs.sort(key=lambda j: 1 if j[4] == "planK" else 0)
     running: list[tuple[subprocess.Popen, str]] = []
     done = 0
     for cfg, tmp, out, rep, pol in jobs:
