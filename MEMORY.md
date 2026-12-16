@@ -1,3 +1,70 @@
+## Actual archive versus article-formula benchmark series completed — 2026-12-16
+
+Owner requested execution of the supplied archive AND article-formula code on
+all five benchmarks, compared with each other and arXiv:2607.02115v2 tables.
+Completed 43 main jobs: native13 + matched30, both queues exit0. Separate
+NumPy1.26 ML100k diagnostic also completed. No GRPO/H14 jobs started.
+
+Server project: /root/work/mf-mdp-archive-v-paper, isolated .venv Python3.11.18,
+NumPy2.2.6/SciPy1.15.3/pandas2.2.3/FAISS1.10.0, single BLAS thread per worker.
+Outputs: native_20261216 and matched_20261216 under outputs/. Original source
+and bundled data: vendor_archive/. Guard checks all11 original Python hashes.
+Small evidence downloaded to local ignored outputs/archive_comparison/server/.
+Full factors/data stay on server. Current code/report: experiments/archive_comparison
+and research/archive_comparison. Findings: research/archive_comparison/findings_ru.md.
+
+Native track calls actual mctsals.experiment.run, no source changes, original
+loaders/filtering/last5/150-user seed-dependent cohorts. Static/greedy/MCTS only;
+no CatBoost/session-rollout extension. ML100k d32 seed0 notebook control; ML1M,
+KuaiRec,YAMBDA-likes,VK-archive d48 x seeds0/1/2. alpha40,reg.1,10 ALS iterations;
+MCTS400,width40,horizon10,gamma.95,c_uct.3,posterior-dot+.1 alignment,blend_beta.4.
+KuaiRec and VK-archive seed0 exactly recover saved CSV metrics rounded4dp for
+all3 methods. YAMBDA-likes and ML100k do not recover their saved outputs.
+
+Matched track: ML1M,KuaiRec,YAMBDA,VK_IP approx,VK_UP approx x LLN/GTS x3 seeds.
+Both families share original archive counted iALS training factors, histories,
+action pools, users, targets/denominators. Article state full Gram + counted
+confidence c=1+40*count; archive state original history-only unit event weights.
+Article transition is unit additive from paper, NOT new C3 confidence replacement.
+Ten methods include original archive static/greedy/MCTS and paper static dot/cos,
+Plan1 pre/post dot/cos, paper MCTS. Archive Greedy is NOT Plan1.
+Fixed cohort seed20261216: up to50valid/150test per protocol across all methods
+and factor seeds. Validation chooses eta{.1,1} and paper c_uct{.3,1}; no test tuning.
+MCTS400/40/10,.95; one-step leaf and normalized reward are documented assumptions.
+Short Q path completed greedily; actual tree/tail saved. Equal simulation counts
+are NOT equal computation: original expands all children, paper creates lazily.
+
+Common data: ML rating>=4; Kuai watch>=.8 (unknown paper threshold), drop65874
+positive missing-time rows, retain2152850; complete official50m YAMBDA listens
+source46467212 rows ->27575850 positives at>=80%,9198users/610922items, NOT old
+86-user pilot or archive likes. All catalog factors retained; YAM/VK action pool
+top5000 by train count. LLN5valid+5test; stable ties. GTS80/90% global positive
+timestamps, whole ties; VK official weeks0-24/25/26, not wall-clock timestamps.
+Test history includes validation; factors train only. Recall uses ALL distinct
+heldout positives, including seen/out-of-pool; recommendation excludes seen.
+
+Critical scope limits: VK_IP GTS only2valid/8test users, 160catalog items;
+VK_UP100 users (GTS93test). YAM LLN fixed test cohort56.34% targets already seen,
+43.37% in pool, mean attainable Recall ceiling .14144. Kuai GTS17.67% targets
+in train pool. These conditions do not establish exact article comparability.
+
+Main ML LLN: archive static Recall .0578, MCTS .0596; paper static-dot .0600,
+static-cos/Plan1/tree all round .0684. Article tree .0764. Paper ML GTS tree
+Recall .0441 vs article .0429, but nDCG .1236 vs .1484. No MCTS-vs-static-cos
+paired95% interval excludes zero on any of10 dataset/protocol conditions for
+either metric. Mean user differences average seeds first then10000 bootstrap
+resamples. Exploratory and conditional on selected cohorts/models, not proof
+that planning never works. Exact published gains remain unreproduced.
+
+Verification:56940 ranking rows independently recomputed,275 transferred hashes
+checked; server verifies factors too. 6 integration/math tests passed remotely,
+21 relevant local math/metrics/reproduction tests passed with PYTHONPATH=src.
+Source audit412 current records and explicit preserved historical prepare.py;
+no unresolved source hashes. Isolated NP1.26 probe changes8/150 ML100k target
+sets; all exchanges share tied timestamps (archive unstable sort). MCTS
+NP2.2.6=.1210/.1040, NP1.26=.1290/.1150, saved notebook=.1380/.1150.
+Do not choose environment based on closeness to saved test. Main env unchanged.
+
 ## Article source audit and ML-1M diagnostics completed — 2026-12-16
 
 Owner supplied PlanMCTSALS 9.zip and asked to reproduce the original paper.

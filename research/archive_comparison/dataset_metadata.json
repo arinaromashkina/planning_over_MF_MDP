@@ -1,0 +1,340 @@
+{
+  "KuaiRec/GTS": {
+    "dataset": "KuaiRec",
+    "protocol": "GTS",
+    "n_users": 1411,
+    "n_items": 3321,
+    "positive_events": 2152850,
+    "train_events": 1722280,
+    "train_unique_pairs": 1722280,
+    "active_items": 2903,
+    "candidate_items": 2903,
+    "valid_events": 215286,
+    "test_events": 215284,
+    "eligible": {
+      "valid": 1411,
+      "test": 1411
+    },
+    "cutoff": {
+      "train_cutoff": 1597379479,
+      "valid_cutoff": 1597986637,
+      "order": "global timestamp quantiles .8/.9"
+    },
+    "source": {
+      "path": "/root/work/mf-mdp-h6/data/KuaiRec/data/small_matrix.csv",
+      "sha256": "6b601cd38b2600d8734b4aede309ad73d1e201fdc4bd76d4bc7d2534793d7d15",
+      "positive": "watch_ratio>=0.8; article threshold unspecified; archive-native uses2.0",
+      "positive_rows_before_time_filter": 2218724,
+      "excluded_missing_user_item_or_time": 65874
+    },
+    "feedback": "counts per user-item, c=1+40*count, binary target p=1",
+    "targets": "all distinct holdout positives, including seen and out-of-pool targets",
+    "factor_catalog": "full positive-event catalog; candidate cap does not reduce precision Gram",
+    "source_code_sha256": "d4a73b4979ab174680104c9e0e1aba035aeeaa4f23ed78b6d5a2b10083b11d7b"
+  },
+  "KuaiRec/LLN": {
+    "dataset": "KuaiRec",
+    "protocol": "LLN",
+    "n_users": 1411,
+    "n_items": 3321,
+    "positive_events": 2152850,
+    "train_events": 2138740,
+    "train_unique_pairs": 2138740,
+    "active_items": 3320,
+    "candidate_items": 3320,
+    "valid_events": 7055,
+    "test_events": 7055,
+    "eligible": {
+      "valid": 1411,
+      "test": 1411
+    },
+    "cutoff": {
+      "n_valid": 5,
+      "n_test": 5,
+      "ties": "stable source order"
+    },
+    "source": {
+      "path": "/root/work/mf-mdp-h6/data/KuaiRec/data/small_matrix.csv",
+      "sha256": "6b601cd38b2600d8734b4aede309ad73d1e201fdc4bd76d4bc7d2534793d7d15",
+      "positive": "watch_ratio>=0.8; article threshold unspecified; archive-native uses2.0",
+      "positive_rows_before_time_filter": 2218724,
+      "excluded_missing_user_item_or_time": 65874
+    },
+    "feedback": "counts per user-item, c=1+40*count, binary target p=1",
+    "targets": "all distinct holdout positives, including seen and out-of-pool targets",
+    "factor_catalog": "full positive-event catalog; candidate cap does not reduce precision Gram",
+    "source_code_sha256": "d4a73b4979ab174680104c9e0e1aba035aeeaa4f23ed78b6d5a2b10083b11d7b"
+  },
+  "ML-1M/GTS": {
+    "dataset": "ML-1M",
+    "protocol": "GTS",
+    "n_users": 6038,
+    "n_items": 3533,
+    "positive_events": 575281,
+    "train_events": 460226,
+    "train_unique_pairs": 460226,
+    "active_items": 3468,
+    "candidate_items": 3468,
+    "valid_events": 57527,
+    "test_events": 57528,
+    "eligible": {
+      "valid": 488,
+      "test": 980
+    },
+    "cutoff": {
+      "train_cutoff": 975700915,
+      "valid_cutoff": 977938855,
+      "order": "global timestamp quantiles .8/.9"
+    },
+    "source": {
+      "path": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+      "sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+      "positive": "rating>=4"
+    },
+    "feedback": "counts per user-item, c=1+40*count, binary target p=1",
+    "targets": "all distinct holdout positives, including seen and out-of-pool targets",
+    "factor_catalog": "full positive-event catalog; candidate cap does not reduce precision Gram",
+    "source_code_sha256": "aab018b53772ec532257c9cd95f530881998c42ebdab18fbeb1688ff11027440"
+  },
+  "ML-1M/LLN": {
+    "dataset": "ML-1M",
+    "protocol": "LLN",
+    "n_users": 6038,
+    "n_items": 3533,
+    "positive_events": 575281,
+    "train_events": 515119,
+    "train_unique_pairs": 515119,
+    "active_items": 3502,
+    "candidate_items": 3502,
+    "valid_events": 29983,
+    "test_events": 30179,
+    "eligible": {
+      "valid": 5804,
+      "test": 5804
+    },
+    "cutoff": {
+      "n_valid": 5,
+      "n_test": 5,
+      "ties": "stable source order"
+    },
+    "source": {
+      "path": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+      "sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+      "positive": "rating>=4"
+    },
+    "feedback": "counts per user-item, c=1+40*count, binary target p=1",
+    "targets": "all distinct holdout positives, including seen and out-of-pool targets",
+    "factor_catalog": "full positive-event catalog; candidate cap does not reduce precision Gram",
+    "source_code_sha256": "aab018b53772ec532257c9cd95f530881998c42ebdab18fbeb1688ff11027440"
+  },
+  "VK_IP/GTS": {
+    "dataset": "VK_IP",
+    "protocol": "GTS",
+    "n_users": 9997,
+    "n_items": 160,
+    "positive_events": 268714,
+    "train_events": 268704,
+    "train_unique_pairs": 268704,
+    "active_items": 160,
+    "candidate_items": 160,
+    "valid_events": 2,
+    "test_events": 8,
+    "eligible": {
+      "valid": 2,
+      "test": 8
+    },
+    "cutoff": {
+      "train_cutoff": 24999999999,
+      "valid_cutoff": 25999999999,
+      "order": "official weeks0-24/25/26, not wall-clock GTS"
+    },
+    "source": {
+      "path": "/root/work/mf-mdp-study-v1/data/public/VK_IP_approx_v2.parquet",
+      "sha256": "5c7af1a0befacb110bf60fd8f5c2418fdc82036e635d2203b3d9368918622b48",
+      "positive": "watch ratio>=.8 and no explicit dislike; pre-existing public approximation",
+      "variant": "approx top1pct within up0.001_ip0.001",
+      "ordinal_time": true,
+      "positive_rows_before_time_filter": 268714,
+      "excluded_missing_user_item_or_time": 0
+    },
+    "feedback": "counts per user-item, c=1+40*count, binary target p=1",
+    "targets": "all distinct holdout positives, including seen and out-of-pool targets",
+    "factor_catalog": "full positive-event catalog; candidate cap does not reduce precision Gram",
+    "source_code_sha256": "d4a73b4979ab174680104c9e0e1aba035aeeaa4f23ed78b6d5a2b10083b11d7b"
+  },
+  "VK_IP/LLN": {
+    "dataset": "VK_IP",
+    "protocol": "LLN",
+    "n_users": 9997,
+    "n_items": 160,
+    "positive_events": 268714,
+    "train_events": 170938,
+    "train_unique_pairs": 170938,
+    "active_items": 153,
+    "candidate_items": 153,
+    "valid_events": 48074,
+    "test_events": 49702,
+    "eligible": {
+      "valid": 8826,
+      "test": 8826
+    },
+    "cutoff": {
+      "n_valid": 5,
+      "n_test": 5,
+      "ties": "stable source order"
+    },
+    "source": {
+      "path": "/root/work/mf-mdp-study-v1/data/public/VK_IP_approx_v2.parquet",
+      "sha256": "5c7af1a0befacb110bf60fd8f5c2418fdc82036e635d2203b3d9368918622b48",
+      "positive": "watch ratio>=.8 and no explicit dislike; pre-existing public approximation",
+      "variant": "approx top1pct within up0.001_ip0.001",
+      "ordinal_time": true,
+      "positive_rows_before_time_filter": 268714,
+      "excluded_missing_user_item_or_time": 0
+    },
+    "feedback": "counts per user-item, c=1+40*count, binary target p=1",
+    "targets": "all distinct holdout positives, including seen and out-of-pool targets",
+    "factor_catalog": "full positive-event catalog; candidate cap does not reduce precision Gram",
+    "source_code_sha256": "d4a73b4979ab174680104c9e0e1aba035aeeaa4f23ed78b6d5a2b10083b11d7b"
+  },
+  "VK_UP/GTS": {
+    "dataset": "VK_UP",
+    "protocol": "GTS",
+    "n_users": 100,
+    "n_items": 18579,
+    "positive_events": 194393,
+    "train_events": 192568,
+    "train_unique_pairs": 192568,
+    "active_items": 18549,
+    "candidate_items": 5000,
+    "valid_events": 1093,
+    "test_events": 732,
+    "eligible": {
+      "valid": 95,
+      "test": 93
+    },
+    "cutoff": {
+      "train_cutoff": 24999999999,
+      "valid_cutoff": 25999999999,
+      "order": "official weeks0-24/25/26, not wall-clock GTS"
+    },
+    "source": {
+      "path": "/root/work/mf-mdp-study-v1/data/public/VK_UP_approx_v2.parquet",
+      "sha256": "173e236c9400015e6a62e718e1563c8e34817e406a71c0877d89bfa9a35f25a5",
+      "positive": "watch ratio>=.8 and no explicit dislike; pre-existing public approximation",
+      "variant": "approx top1pct within up0.001_ip0.001",
+      "ordinal_time": true,
+      "positive_rows_before_time_filter": 194393,
+      "excluded_missing_user_item_or_time": 0
+    },
+    "feedback": "counts per user-item, c=1+40*count, binary target p=1",
+    "targets": "all distinct holdout positives, including seen and out-of-pool targets",
+    "factor_catalog": "full positive-event catalog; candidate cap does not reduce precision Gram",
+    "source_code_sha256": "d4a73b4979ab174680104c9e0e1aba035aeeaa4f23ed78b6d5a2b10083b11d7b"
+  },
+  "VK_UP/LLN": {
+    "dataset": "VK_UP",
+    "protocol": "LLN",
+    "n_users": 100,
+    "n_items": 18579,
+    "positive_events": 194393,
+    "train_events": 193393,
+    "train_unique_pairs": 193393,
+    "active_items": 18566,
+    "candidate_items": 5000,
+    "valid_events": 500,
+    "test_events": 500,
+    "eligible": {
+      "valid": 100,
+      "test": 100
+    },
+    "cutoff": {
+      "n_valid": 5,
+      "n_test": 5,
+      "ties": "stable source order"
+    },
+    "source": {
+      "path": "/root/work/mf-mdp-study-v1/data/public/VK_UP_approx_v2.parquet",
+      "sha256": "173e236c9400015e6a62e718e1563c8e34817e406a71c0877d89bfa9a35f25a5",
+      "positive": "watch ratio>=.8 and no explicit dislike; pre-existing public approximation",
+      "variant": "approx top1pct within up0.001_ip0.001",
+      "ordinal_time": true,
+      "positive_rows_before_time_filter": 194393,
+      "excluded_missing_user_item_or_time": 0
+    },
+    "feedback": "counts per user-item, c=1+40*count, binary target p=1",
+    "targets": "all distinct holdout positives, including seen and out-of-pool targets",
+    "factor_catalog": "full positive-event catalog; candidate cap does not reduce precision Gram",
+    "source_code_sha256": "d4a73b4979ab174680104c9e0e1aba035aeeaa4f23ed78b6d5a2b10083b11d7b"
+  },
+  "YAMBDA/GTS": {
+    "dataset": "YAMBDA",
+    "protocol": "GTS",
+    "n_users": 9198,
+    "n_items": 610922,
+    "positive_events": 27575850,
+    "train_events": 22060686,
+    "train_unique_pairs": 7031394,
+    "active_items": 540746,
+    "candidate_items": 5000,
+    "valid_events": 2757586,
+    "test_events": 2757578,
+    "eligible": {
+      "valid": 7633,
+      "test": 8226
+    },
+    "cutoff": {
+      "train_cutoff": 22157385,
+      "valid_cutoff": 24153550,
+      "order": "global timestamp quantiles .8/.9"
+    },
+    "source": {
+      "path": "/root/work/mf-mdp-study-v1/data/public/yambda/flat/50m/listens.parquet",
+      "sha256": "eed9cbd094af1e189507d2f8132a0dc9653b90e65480125c7cdccd601e0592d1",
+      "positive": "played_ratio_pct>=80",
+      "revision": "4dcfdd370180347ac75f6ece07d76cac196e3da4",
+      "variant": "complete official50m listens source; no user subsampling",
+      "positive_rows_before_time_filter": 27575850,
+      "excluded_missing_user_item_or_time": 0
+    },
+    "feedback": "counts per user-item, c=1+40*count, binary target p=1",
+    "targets": "all distinct holdout positives, including seen and out-of-pool targets",
+    "factor_catalog": "full positive-event catalog; candidate cap does not reduce precision Gram",
+    "source_code_sha256": "d4a73b4979ab174680104c9e0e1aba035aeeaa4f23ed78b6d5a2b10083b11d7b"
+  },
+  "YAMBDA/LLN": {
+    "dataset": "YAMBDA",
+    "protocol": "LLN",
+    "n_users": 9198,
+    "n_items": 610922,
+    "positive_events": 27575850,
+    "train_events": 27484759,
+    "train_unique_pairs": 8606593,
+    "active_items": 609320,
+    "candidate_items": 5000,
+    "valid_events": 45341,
+    "test_events": 45750,
+    "eligible": {
+      "valid": 9005,
+      "test": 9005
+    },
+    "cutoff": {
+      "n_valid": 5,
+      "n_test": 5,
+      "ties": "stable source order"
+    },
+    "source": {
+      "path": "/root/work/mf-mdp-study-v1/data/public/yambda/flat/50m/listens.parquet",
+      "sha256": "eed9cbd094af1e189507d2f8132a0dc9653b90e65480125c7cdccd601e0592d1",
+      "positive": "played_ratio_pct>=80",
+      "revision": "4dcfdd370180347ac75f6ece07d76cac196e3da4",
+      "variant": "complete official50m listens source; no user subsampling",
+      "positive_rows_before_time_filter": 27575850,
+      "excluded_missing_user_item_or_time": 0
+    },
+    "feedback": "counts per user-item, c=1+40*count, binary target p=1",
+    "targets": "all distinct holdout positives, including seen and out-of-pool targets",
+    "factor_catalog": "full positive-event catalog; candidate cap does not reduce precision Gram",
+    "source_code_sha256": "d4a73b4979ab174680104c9e0e1aba035aeeaa4f23ed78b6d5a2b10083b11d7b"
+  }
+}

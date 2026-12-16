@@ -1,0 +1,15 @@
+{
+  "complete": true,
+  "completed_jobs": {
+    "native": 13,
+    "matched": 30
+  },
+  "ranking_rows_recomputed": 56940,
+  "downloaded_artifact_hashes_checked": 275,
+  "factor_hash_check": "server verification.json; factors excluded from local transfer",
+  "paper_targets_sha256": "1e3106a6970205da99d7c62ef9c60dbc014e1f5fa683af243dc305f4f439f2ce",
+  "aggregator_sha256": "6484ec42f96efe3fde677829a8ae10922270614eb53b1280a4388cd0e3b10042",
+  "archive_targets_sha256": "76178ac16a7d6d39c87802578be7d836a9e73c3f5dcd57d3bc857bc462b9ad65",
+  "fixed_roots_across_methods_and_seeds": true,
+  "paired_interval_scope": "exploratory user bootstrap; conditional on these three trained seeds and slices"
+}

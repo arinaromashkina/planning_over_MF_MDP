@@ -2,6 +2,20 @@
 
 **Arina Romashkina — Central University**
 
+## Archive versus article-formula runs (December 16, 2026)
+
+[Findings and benchmark tables (Russian)](research/archive_comparison/findings_ru.md) ·
+[Full tables](research/archive_comparison/tables_ru.md) ·
+[Protocol and reproduction commands](research/archive_comparison/README.md)
+
+Actual execution of the supplied archive, plus a matched comparison with the
+article-formula implementation on ML-1M, KuaiRec, full public YAMBDA listens and
+the authorized VK approximations. The matched track shares training factors,
+histories, targets and users across methods; archive-native runs are reported
+separately. The target remains arXiv:2607.02115v2, with unresolved author settings
+explicitly distinguished from our choices. This series evaluates test sets;
+the earlier validation-only study below is separate.
+
 ## Current study: exact iALS, outcomes and GRPO (December 16, 2026)
 
 [Paper-style benchmark report (Russian PDF)](research/paper/benchmark_report_ru.pdf) ·

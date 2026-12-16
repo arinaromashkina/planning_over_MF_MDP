@@ -1,0 +1,7 @@
+{
+  "ML-1M": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+  "KuaiRec": "/root/work/mf-mdp-h6/data/KuaiRec/data/small_matrix.csv",
+  "YAMBDA": "/root/work/mf-mdp-study-v1/data/public/yambda/flat/50m/listens.parquet",
+  "VK_IP": "/root/work/mf-mdp-study-v1/data/public/VK_IP_approx_v2.parquet",
+  "VK_UP": "/root/work/mf-mdp-study-v1/data/public/VK_UP_approx_v2.parquet"
+}

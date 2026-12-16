@@ -1,0 +1,13 @@
+dataset,method,recall,ndcg,source
+YAMBDA-likes,static,0.0231,0.0168,results/comparison.csv
+YAMBDA-likes,greedy,0.0196,0.0148,results/comparison.csv
+YAMBDA-likes,mcts,0.0218,0.0168,results/comparison.csv
+VK-archive,static,0.0668,0.0506,results/comparison.csv
+VK-archive,greedy,0.0574,0.0488,results/comparison.csv
+VK-archive,mcts,0.0662,0.0469,results/comparison.csv
+KuaiRec,static,0.0653,0.0479,results/comparison.csv
+KuaiRec,greedy,0.0733,0.052,results/comparison.csv
+KuaiRec,mcts,0.08,0.0567,results/comparison.csv
+ML-100k,static,0.1392,0.1142,ALSPlanning_MCTS.ipynb cell22
+ML-100k,greedy,0.1242,0.1044,ALSPlanning_MCTS.ipynb cell22
+ML-100k,mcts,0.138,0.115,ALSPlanning_MCTS.ipynb cell22
