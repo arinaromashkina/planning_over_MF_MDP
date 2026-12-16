@@ -14,6 +14,9 @@
 All 18 new runs completed and passed verification on December 16, 2026.
 [Expanded validation results](research/report/stage2/findings.md).
 
+[Direct tree/GRPO comparison](research/TREE_GRPO_COMPARISON.md) uses the same
+policy validation cohorts and appears in tables 15/16 of the benchmark report.
+
 Completed 30 fixed-factor confidence runs across five dataset labels, LLN/GTS and
 three seeds, plus response/hybrid/neural-world, GRPO-LIST and outcome/MCTS pilots.
 YAMBDA is a public pilot subset and VK slices are explicitly approximate. Test

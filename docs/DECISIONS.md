@@ -1,5 +1,13 @@
 # Decision log
 
+- 2026-12-16 — Add the missing direct tree/GRPO comparison after the owner
+  identified the gap in the policy table. Use saved policy root IDs, targets and
+  pools rather than the earlier 256-user planning cohort. Keep C3, factor seed
+  17 and the existing depth-3/128-path/width-20 tree budget; no tuning. Evaluate
+  deterministic controls once, and compare them to the three fitted policy
+  seeds using paired user bootstrap. This remains an exploratory validation
+  comparison of complete methods with different rewards, not GRPO-SIM.
+
 - 2026-12-16 — Start study-v1 from `ials_fold_in.pdf`, `mf_mdp_plan.pdf` and
   `new_experiment/`. Preserve legacy reproduction semantics. Exact pair
   replacement uses delta=c_new-c_old and kappa=c_new*p_new-c_old*p_old;

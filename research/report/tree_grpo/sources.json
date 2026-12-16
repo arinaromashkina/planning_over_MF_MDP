@@ -1,0 +1,31 @@
+{
+  "sources": {
+    "outputs/study/tree_grpo_matched_20261216/ML-1M/candidates.parquet": "77f01960318774f4bc282d0344dd60375fbf6bb8964e567d55f1dd88ec688614",
+    "outputs/study/tree_grpo_matched_20261216/ML-1M/checks.json": "9cfb50055400c6d9a0cdf479c4437b90b16ee869c72660f3cd273672dad6bd5e",
+    "outputs/study/tree_grpo_matched_20261216/ML-1M/contrasts.csv": "1511b53603f853b9c2f36fbd9fe50a41ad07d0ba80633f89e544787af174e7eb",
+    "outputs/study/tree_grpo_matched_20261216/ML-1M/metrics.parquet": "ab45a7e0d1c980a1fa3570f6f03ed689a9c2fbdb3e6b38bafc1d1731ed57897b",
+    "outputs/study/tree_grpo_matched_20261216/ML-1M/paired_differences.csv": "9e7cfd387be33eccdf9b265dc7e7974dd916964271439623bb3dd9b81c7b1cd0",
+    "outputs/study/tree_grpo_matched_20261216/ML-1M/rankings.parquet": "90244b5dbb3e8403cdd520d84e7d3a8fae28a24fa82296432a6bea3ddf088394",
+    "outputs/study/tree_grpo_matched_20261216/ML-1M/search_counters.csv": "b7799f55884529f9d5f8f5d54ae3f7cba1417853574f395896f6b319e42a2724",
+    "outputs/study/tree_grpo_matched_20261216/ML-1M/status.json": "34c686f027133b8d4a2a16d7df717b01efc2f39da5a95ccd25b0cd0d4e2efe62",
+    "outputs/study/tree_grpo_matched_20261216/ML-1M/summary.csv": "6b1eb393f2b874ffcdcb4f91f5deab77090820b89d7c9fc7e23e3ecc43a3d577",
+    "outputs/study/tree_grpo_matched_20261216/ML-1M/targets.parquet": "1f108d0e41462c8866b7d904353ad24749da8387133a1fa2bfb820bbc211625c",
+    "outputs/study/tree_grpo_matched_20261216/ML-1M/timings.csv": "b703ba2162b029000a4898380ed2c1db52be5304889d95e32686476989c76056",
+    "outputs/study/tree_grpo_matched_20261216/ML-1M/manifest.json": "052be9b271b51b2d69fb41d08cf74e643429c211a3c4e29659ae62827e23fdd1",
+    "outputs/study/tree_grpo_matched_20261216/ML-1M/verification.json": "56b9c5dd58cd57334c037a6b87702c7e693a94595fe718d0552aba4c0d7af3b7",
+    "outputs/study/tree_grpo_matched_20261216/KuaiRec/candidates.parquet": "ad922aac3b18b4b4635b7372f5569771273b6b3ff07fd7ff97e1af98a5720b8e",
+    "outputs/study/tree_grpo_matched_20261216/KuaiRec/checks.json": "6f8d2bccd92e42e255cfd42d8d179c4da749f6a9119a3d7dcda4a8c154c63c54",
+    "outputs/study/tree_grpo_matched_20261216/KuaiRec/contrasts.csv": "e151b5c07eda17de762318ff0c0a2cd99bd1cfbdfb5b62491bcd8797c0ac999c",
+    "outputs/study/tree_grpo_matched_20261216/KuaiRec/metrics.parquet": "aa5b2222ea22c35a2802e2b432c9e435944f58eb558f2f3d7972f559c2da9a9e",
+    "outputs/study/tree_grpo_matched_20261216/KuaiRec/paired_differences.csv": "a35c9087bcddc688a539636a8c04c36cc7444e0fea05c8bb1eecdf30ef9e0cb0",
+    "outputs/study/tree_grpo_matched_20261216/KuaiRec/rankings.parquet": "db8500fab0a21a365227b938700638452f398b76417ec6de6b7c1fa52be0404e",
+    "outputs/study/tree_grpo_matched_20261216/KuaiRec/search_counters.csv": "1f424dbe314642dfd0d5ccf045138f02d27b2e549d6c86dfb7d49b9e28fdd2d7",
+    "outputs/study/tree_grpo_matched_20261216/KuaiRec/status.json": "a213420949c88fa317f3d80a9bed09d4520529b737441b8d38868f3a015e54ae",
+    "outputs/study/tree_grpo_matched_20261216/KuaiRec/summary.csv": "14a9deb42e8a007667f549443e1e0274a111c457869bd6e98aa759b20d72147c",
+    "outputs/study/tree_grpo_matched_20261216/KuaiRec/targets.parquet": "e6b859aaf2eaaeb545559cc0af62de88c2e998260fa16b1fbdc6e47084051ac1",
+    "outputs/study/tree_grpo_matched_20261216/KuaiRec/timings.csv": "daae2379a2daa6479dec8a16f1df854c51d6f06e2ba3e047bef9dee9eeaf867c",
+    "outputs/study/tree_grpo_matched_20261216/KuaiRec/manifest.json": "38361ce6467ceecc5093fb505c33e8c859ff6dfacba38bb3cbaadd7446c5cccd",
+    "outputs/study/tree_grpo_matched_20261216/KuaiRec/verification.json": "e0d6cb5d97418645eee7926e09c8fcf66dd40a33528bcb986b42c55d03f316be"
+  },
+  "reporter_sha256": "8c089e8e1b2860bdbec2123bab013f095559c40530c122b5af7b355e2129bd0e"
+}

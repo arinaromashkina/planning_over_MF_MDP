@@ -1,0 +1,23 @@
+{
+  "verified_datasets": [
+    "ML-1M",
+    "KuaiRec"
+  ],
+  "users": {
+    "ML-1M": 481,
+    "KuaiRec": 1000
+  },
+  "full_cohorts": true,
+  "test_evaluated": false,
+  "factor_seed": 17,
+  "policy_seeds": [
+    17,
+    41,
+    97
+  ],
+  "tree_evaluations_per_user": 1,
+  "depth": 3,
+  "paths": 128,
+  "width": 20,
+  "static_rankings_match_all_policy_seeds": true
+}

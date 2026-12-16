@@ -48,6 +48,13 @@ def build_tables():
     inventory = read_csv(S1/'run_inventory.csv')
     contrasts1 = read_csv(S1/'confidence_contrasts.csv')
     contrasts2 = read_csv(S2/'contrasts.csv')
+    matched_dir = S2.parent/'tree_grpo'
+    matched_summary = read_csv(matched_dir/'summary.csv')
+    matched_coverage = read_json(matched_dir/'coverage.json')
+    assert matched_coverage['verified_datasets'] == ['ML-1M', 'KuaiRec']
+    assert matched_coverage['full_cohorts'] and not matched_coverage['test_evaluated']
+    assert matched_coverage['users'] == {'ML-1M': 481, 'KuaiRec': 1000}
+    contrasts2 += [{**row, 'kind': 'grpo'} for row in read_csv(matched_dir/'contrasts.csv')]
     assert len(inventory) == 30
     assert read_json(S2/'coverage.json')['verified'] == 18
     add_table('questions', 'С чем сравниваем каждое изменение: уже измеренные бейзлайны.',
@@ -159,6 +166,10 @@ def build_tables():
         for row in read_csv(BATCH/run['run']/'summary.csv'):
             policy_records.append({**run,**row})
     def policy_stats(kind,ds,proto,name,metric):
+        if kind == 'grpo' and name in ['Plan1-cos', 'PlanK-study']:
+            assert proto == 'GTS'
+            row = next(r for r in matched_summary if r['dataset'] == ds and r['method_id'] == name)
+            return float(row[metric]), 0.
         vals=[float(r[metric]) for r in policy_records if r['kind']==kind and r['dataset']==ds and r['protocol']==proto and r['method_id']==name]
         return mean_sd(vals)
     for key,names2,title in [
@@ -173,16 +184,16 @@ def build_tables():
             rows.append(row)
         add_table(key,title,['Метод','GTS R@10','GTS N@10','LLN R@10','LLN N@10'],rows,
             'R@10 = Recall@10 × 100; N@10 = nDCG@10 × 100. По 256 пользователей на протокол. '+('Три seed модели отклика и семплирования; 16 частиц. Это построение общего списка, а не адаптивный диалог.' if key=='outcomes' else 'Факторы фиксированы: эти три планировщика детерминированы и совпадают между повторами.'))
-    names3=[('Static-cos','iALS: cosine'),('Static-dot','iALS: dot'),('SFT','SFT: обучение по логам'),('SFT-extra','SFT: больше шагов'),('REINFORCE-R6','REINFORCE · Recall'),('GRPO-R6','GRPO · Recall'),('GRPO-R7','GRPO · nDCG')]
+    names3=[('Static-cos','iALS: cosine'),('Static-dot','iALS: dot'),('Plan1-cos','Одношаговый выбор'),('PlanK-study','Дерево MCTS'),('SFT','SFT: обучение по логам'),('SFT-extra','SFT: больше шагов'),('REINFORCE-R6','REINFORCE · Recall'),('GRPO-R6','GRPO · Recall'),('GRPO-R7','GRPO · nDCG')]
     maxima={(ds,m):max(policy_stats('grpo',ds,'GTS',name,m)[0] for name,_ in names3) for ds in ['ML-1M','KuaiRec'] for m in ['recall','ndcg']}
     add_table('grpo','Offline LIST: сравнение политик в GTS, метрики × 100 ↑.',['Метод','ML R@10','ML N@10','Kuai R@10','Kuai N@10'],
         [[label]+[cell(*policy_stats('grpo',ds,'GTS',name,m),scale=100,best=abs(policy_stats('grpo',ds,'GTS',name,m)[0]-maxima[(ds,m)])<1e-12) for ds in ['ML-1M','KuaiRec'] for m in ['recall','ndcg']] for name,label in names3],
-        'Среднее ± SD по трём seed. ML-1M: 481 пользователь; KuaiRec: 1000. Факторы seed=17, общий пул и одни и те же пользователи внутри каждого бенчмарка.')
-    TABLES['grpo']['groups']={0:'Бейзлайны',5:'GRPO — проверяемое дообучение'}
+        'ML-1M: 481 пользователь; KuaiRec: 1000. У всех строк одни пользователи, цели, пулы и факторы seed=17. Для обучаемых политик — среднее ± SD трёх seed; фиксированные методы детерминированы и вычислены один раз.')
+    TABLES['grpo']['groups']={0:'Бейзлайны: статическая выдача и поиск',4:'Бейзлайны: обучаемые политики',7:'GRPO — проверяемое дообучение'}
     TABLES['planning']['groups']={0:'Бейзлайн',1:'Добавляем планирование'}
     TABLES['outcomes']['groups']={0:'Оптимистический бейзлайн',1:'Проверяемые правила обновления'}
     add_table('grpo_effects','GRPO-Recall против контрольных методов: изменение Recall@10, п.п.',['Контроль','ML-1M','KuaiRec'],
-        [[label]+[contrast_row('grpo',ds,'GTS','GRPO-R6',name,'recall',100) for ds in ['ML-1M','KuaiRec']] for name,label in [('SFT','SFT: обучение по логам'),('REINFORCE-R6','REINFORCE · Recall'),('Static-dot','iALS: dot'),('Static-cos','iALS: cosine')]],
+        [[label]+[contrast_row('grpo',ds,'GTS','GRPO-R6',name,'recall',100) for ds in ['ML-1M','KuaiRec']] for name,label in [('SFT','SFT: обучение по логам'),('REINFORCE-R6','REINFORCE · Recall'),('Static-dot','iALS: dot'),('Static-cos','iALS: cosine'),('Plan1-cos','Одношаговый выбор'),('PlanK-study','Дерево MCTS')]],
         'Положительное значение означает преимущество GRPO. Интервалы — номинальные 95%, bootstrap по пользователям.')
     calibration=read_csv(S2/'judge_calibration.csv')
     add_table('calibration','Независимые оценщики: ECE ↓ на наблюдавшихся показах.',['Оценщик','GTS: диапазон ECE','LLN: диапазон ECE','Порог 0,05'],
@@ -280,7 +291,7 @@ def main():
     (OUT/'benchmark_report_ru.tex').write_text(preamble+'\n'+'\n'.join(body)+'\n\\end{document}\n')
     sources={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(SOURCES)}
     (OUT/'sources.json').write_text(json.dumps({'sources':sources,'generator_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-        'confidence_runs':30,'stage2_runs':18,'stage':'validation','tables':len(keys),'ranking_metrics_scale':100,
+        'confidence_runs':30,'stage2_runs':18,'matched_tree_runs':2,'stage':'validation','tables':len(keys),'ranking_metrics_scale':100,
         'table_dispersion':'sample SD of three seed means, not a confidence interval'},ensure_ascii=False,indent=2)+'\n')
     print(f'Generated {len(keys)} tables from {len(SOURCES)} source files')
 

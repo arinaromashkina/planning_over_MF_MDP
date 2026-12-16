@@ -1,3 +1,35 @@
+## Direct tree/GRPO comparison completed — 2026-12-16
+
+Owner asked why the GRPO table omitted tree search. Corrected the missing
+comparison by evaluating C3 Plan1 and PlanK-study on the exact saved GRPO GTS
+roots, pools and targets: ML-1M 481 users; KuaiRec 1,000. Fixed factor seed 17;
+existing depth 3, 128 paths, width 20, gamma .95, eta .1, root-top-K readout.
+No tuning or test evaluation. Deterministic baselines evaluated once. All static
+rankings match all three policy seeds exactly. Model rewards still differ:
+tree uses the iALS heuristic, GRPO uses logged LIST rewards; no GRPO-SIM claim.
+
+Run: outputs/study/tree_grpo_matched_20261216 (local and compute server), source
+snapshot preserved there. Both full jobs and queue exit 0, elapsed 308 seconds.
+Independent verification: 5,924 metric rows, max error 4.45e-16; 22 output hashes
+checked after download. Two ten-user smoke runs passed; 24 local kernel/planner
+tests passed. New runner and stdlib exporter are in experiments/study/.
+
+Recall x100: ML iALS-dot 5.723, tree 4.007, SFT 3.331, GRPO-Recall 4.189;
+KuaiRec iALS-dot 1.400, tree .624, SFT 2.661, GRPO-Recall 2.729.
+GRPO-Recall minus tree, paired 95% CI in raw metric units:
+- ML Recall +.001819 [-.010611, .014003]: no established advantage.
+- ML nDCG +.023575 [.011388, .036320]. iALS-dot still exceeds both methods.
+- Kuai Recall +.021047 [.020183, .021906]; nDCG +.324070 [.310649, .337963].
+Most Kuai gain over the tree is already present in SFT.
+
+Added the matched baselines to report tables 15/16; results/protocol in
+research/TREE_GRPO_COMPARISON.md and research/report/tree_grpo/. Report remains
+9 pages/18 tables; 30 source hashes and 634 numeric tokens verified, 8 new tree
+cells and 24 contrast means checked; no clipping or overfull boxes. New PDF SHA:
+802f83ceb817ac590a5d2998d6b778f269c3b105d22667b62413adc336adc3ca.
+Previous committed report: 86c9438; prior PDF retained in document_checks/
+report_before_tree_comparison. Current renders/audit: document_checks/tree_comparison.
+
 ## Repository publication preflight — 2026-12-16
 
 Owner explicitly authorized committing and pushing all project changes, and
