@@ -1,0 +1,17 @@
+{
+  "stage": "expanded_validation_v2",
+  "seeds": [17, 41, 97],
+  "factor_seed": 17,
+  "world_protocols": ["GTS", "LLN"],
+  "world_dataset": "KuaiRec",
+  "world_max_users": 256,
+  "world_max_events": 512,
+  "world_epochs": 20,
+  "grpo_datasets": ["ML-1M", "KuaiRec"],
+  "grpo_protocol": "GTS",
+  "grpo_collections": 200,
+  "grpo_max_train_roots": 2048,
+  "grpo_max_valid_roots": 1000,
+  "planning_max_roots": 256,
+  "test_access": false
+}

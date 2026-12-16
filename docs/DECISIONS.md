@@ -1,5 +1,22 @@
 # Decision log
 
+- 2026-12-16 — Start study-v1 from `ials_fold_in.pdf`, `mf_mdp_plan.pdf` and
+  `new_experiment/`. Preserve legacy reproduction semantics. Exact pair
+  replacement uses delta=c_new-c_old and kappa=c_new*p_new-c_old*p_old;
+  first standard-iALS acceptance is (alpha,1+alpha). Count duplicates before
+  forming the RHS. Study Recall divides by all eligible targets, including cold
+  and unretrieved items. Details: `research/deviations.md` and `research/EXECUTION.md`.
+- 2026-12-16 — Complete 30 validation confidence runs (five dataset labels,
+  LLN/GTS, seeds17/41/97), plus separate world-model, GRPO-LIST and outcome/MCTS
+  pilots. No test evaluation or confirmatory hypothesis verdict. Public YAMBDA
+  pilot and approximate VK slices were authorized; their scope is explicit in
+  the report. J0 failed calibration, so no simulator-transfer claim is permitted.
+- 2026-12-16 — The ill-conditioned 1,000-step audit exposed drift despite positive
+  denominators. States initialized with condition number >=1e8 use a full
+  positive-weight catalog solve for previews/commits; very large rank-one updates
+  also rebuild. Keep the failed stress audit as `kernel_v1` and the corrected
+  audit as `kernel_v2`. This is a numerical guard, not a quality-model selection.
+
 - 2026-12-02 — H10 adapts ReCache-style multi-budget REINFORCE to chance-node
   MCTS using sequential Gumbel-Top-1 action/cutoff decisions. B counts every
   simulator transition call, including revisits; unique nodes are measured

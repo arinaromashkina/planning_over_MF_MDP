@@ -1,3 +1,166 @@
+## Repository publication preflight — 2026-12-16
+
+Owner explicitly authorized committing and pushing all project changes, and
+asked where GRPO participated. Confirmed in run_grpo.py: fixed iALS factors and
+top-100 pools -> SFT list-policy initialization -> eight sampled top-10 lists per
+training root -> GRPO updates to policy weights using logged Recall/nDCG rewards.
+Only GRPO-LIST has run; no response/world model supplies these rewards, no iALS
+fold-in is simulated during list construction, and GRPO-SIM remains pending.
+The deployed policy consumes root features and the selected prefix, then selects
+greedily at evaluation. Report tables 15/16 show the expanded comparisons.
+Preflight: 132 local tests passed, 2 skipped for missing optional Torch/SciPy;
+29 changed Python files parsed, shell scripts passed syntax checks. Origin was
+fetched and the existing h9/self-loop-transitions branch had no divergence.
+
+## Paper-style benchmark report — 2026-12-16
+
+Owner requested a clear document with paper-style benchmark tables and hypotheses
+explained in simple terms. Created a separate Russian report, without changing
+the historical article: research/paper/benchmark_report_ru.pdf (9 pages, 18 tables),
+with complete Markdown/LaTeX versions. Editable prose: manuscript_ru.md; layout:
+preamble.tex; rebuild: bash research/paper/build.sh. Generator:
+experiments/study/build_benchmark_report.py (stdlib only).
+
+Tables derive from verified stage1 and stage2 CSV/JSON; means±sampleSD across3seeds,
+separate paired bootstrap CIs; ranking metrics ×100. Clearly distinguishes
+fixed-factor fold-in, factor versus model seeds, outcomes LIST versus GRPO-SIM,
+the one-user H07/LLN limitation, primary judge failure and validation-only scope.
+Owner then requested explicit baselines and simpler explanations of tables 9/11;
+confirmed that already measured baselines are enough (no new BPR/SASRec runs).
+Revised all confidence tables to include popularity within the common personal
+pool, iALS-dot and iALS-cosine; separated baseline rows in other comparisons.
+Important corrected conclusion: ordinary iALS-dot has the highest GTS Recall on
+ML-1M and KuaiRec in this confidence comparison. C1 beats C0 at fixed cosine,
+not the strongest baseline. Popularity is conditional on C3's personal top-100.
+Table 9 now explains inputs, training on logged KuaiRec shows, and the >=80%
+watch target. Table 11 explicitly shows profile before show + item + outcome
+-> profile after show, and explains third-item prediction with four branches.
+Suppressed unusable LLN dynamics numbers (2 windows, 1 user). Technical details
+are in the appendix. Narrative reduced from 2740 to 1541 words (44%).
+Report audit: 27 source hashes, 300 aggregate rows recomputed (max error 5.55e-17),
+60 baseline metric cells checked, 606 numeric tokens checked in their own PDF
+table sections, 15 embedded fonts, no clipping/missing glyphs/overfull boxes.
+All pages visually inspected, tables 3-5 and 9-12 at full resolution. Evidence in
+outputs/study/document_checks/verification.json. PDF SHA256:
+a9c17f98434c223c831400bd5d90424f4c0d4de505d9e5bc245d27c5f64d7a6f.
+Previous report preserved in document_checks/report_before_clarity_revision/;
+current renders in document_checks/clarity_revision/. No new experiments started.
+
+## Stage2 completed — inspected 2026-12-16 12:27 Moscow
+
+All18/18 stage2_20261216 jobs completed and independently verified; queue exit0
+at10:41:27 Moscow, elapsed99.5min. At12:27 there were no research Python processes;
+GPU0%,0MiB; H14 remains stopped. Local report and raw non-weight artifacts synced.
+Report: research/report/stage2/findings.md and interpretation.md. Weights stay on
+server. No further batch was started during this status check.
+
+Three model/sampling seeds at fixed factor seed17, validation only:
+- GRPO-R6 minus SFT Recall: ML+.008578 CI[.004579,.012957], n481;
+  KuaiRec+.000682 [.000456,.000907], n1000. Still below ML Static-dot by.015336.
+  GRPO has2 optimizer passes/collection versus REINFORCE1; not step-matched.
+- GTS GRU minus Set20 user-macro LogLoss -.004059 [-.006707,-.001384]; minus
+  B-shuffle -.002928 [-.004732,-.001186], n256. LLN intervals include0, n91.
+- X1 minus X0 GTS LogLoss+.004733 [.002547,.006971]: leverage did not help here.
+- Binary minus optimistic GTS Recall+.000025 [-.000068,.000124]; no clear gain.
+- J0 ECE~.073 GTS/~.10 LLN fails all6; secondary J1 passes onlyGTS. No SIM claim.
+- H07 GTS223windows/125users; LLN2windows/1user. Suppressed the degenerate
+  single-user bootstrap CI in updated reporter; raw scientific artifacts and
+  frozen source remain intact. Analytic calibrated versus neural uncalibrated
+  probabilities limit H07 interpretation; no noninferiority verdict.
+- Actual policy training roots1277 ML/834Kuai; unreachable target roots27.1%/50.4%.
+
+## Stage2 first verified result — 2026-12-16 09:05 Moscow
+
+Batch stage2_20261216 now has 1/18 verified runs; driver PID11525 moved to
+grpo_ML-1M_GTS_17 (child11757). World KuaiRec GTS17 completed in141 seconds:
+114921 prediction rows verified across models; main cohort9521 events;
+223 V third-step windows (up from19). Set20/GRU parameter ratio1.00003.
+Event LogLoss X1 .546394, GRU .520368, Set20 .525570; one seed only, use
+user-macro paired three-seed report before interpreting. J0 ECE .072947 fails
+.05; J1 ECE .039433 passes but must not replace J0 post hoc. No SIM claim.
+Server report refreshes in batch/report; local snapshot in research/report/stage2.
+
+## H14 stopped; expanded study running — 2026-12-16 09:02 Moscow
+
+Owner explicitly requested stopping H14 and continuing the new experiments.
+Stopped 14 H14 Python processes with SIGTERM and closed h14/h14_gru tmux sessions
+at 08:50:43 Moscow; no forced kills, no remaining H14 Python processes. Preserve
+old outputs. Reusing the h14 virtualenv for dependencies is still intentional.
+
+New persistent queue PID 11525, batch /root/work/mf-mdp-study-v1/outputs/study/stage2_20261216,
+started 09:02 Moscow, first child world_KuaiRec_GTS_17 PID 11526. 18 jobs: six
+world runs (KuaiRec LLN/GTS × seeds17/41/97, 256 world +128 judge users, 512 events,
+20 epochs), six GRPO runs (ML-1M/KuaiRec GTS ×3 seeds, 200 collections, max2048
+train/1000 validation roots), six dependent planning runs (256 roots).
+Fixed factor seed17; training/sampling seeds vary. This is validation only.
+Sources frozen inside batch/source; edits in the main checkout do not affect it.
+Queue heartbeat/child exits/verification failures are explicit; live report in
+batch/report/findings.md. Local monitor: bash scripts/check_study_stage2.sh.
+
+World v2 separates fit/early stopping/calibration 70/15/15 with complete time
+groups; latest L events, full prefix replay; affine positive-slope calibration.
+Independent J0 logistic and J1 small MLP, each with judge-only normalizers.
+Set20 matches GRU parameter count (width193), adds A-wide and B-shuffle.
+GRPO has same-cohort static controls and checkpoints every25 collections.
+31 relevant server tests passed. Smoke world/GRPO/planning independently verified
+16245 predictions /224 metric rows /42 metric rows. No full stage2 result yet at
+launch; check live status before making claims. Details: research/STAGE2.md.
+
+## Overnight server inspection — 2026-12-16 08:31 Moscow
+
+Read-only check requested by owner. New study v1 remains completed: 30 confidence
+runs, all launcher exits 0, no active study process and no new results since the
+last report. Earlier H14 queues started at 01:16 Moscow in tmux h14/h14_gru:
+main MF, MF-GRU, MF-fatigue PlanK are still evaluating (parents 9199/9198/9251).
+Seven hours of active worker CPU; py-spy shows catalog scoring inside MCTS.
+No intermediate progress/checkpoints, so no reliable percent or ETA.
+H14 MF-recency Plan1 failed at 01:18 Moscow: float32 category features versus
+float64 category coefficients in evaluate.py:79, g @ c3. Grid driver ignores
+child exit codes. No H14 result JSON completed overnight. No process or remote
+code was modified. See research/report/status_2026-12-16.md for evidence.
+
+## Study v1 validation — 2026-12-16
+
+User requested new exact iALS formulas, C0–C4 confidence, outcomes, A/B/C world
+models and offline GRPO, following ials_fold_in.pdf, mf_mdp_plan.pdf and all 19
+new_experiment files. Explicitly authorized public YAMBDA and approximate VK
+slices. Preserve old reproduction; new code is src/mf_mdp/study and experiments/study.
+
+- Server /root/work/mf-mdp-study-v1; read-only reuse of h14 Python3.14/torch2.14.1
+  CUDA environment plus isolated deps. Local development Python3.11.
+- Completed/independently verified 30 confidence VALIDATION runs: five dataset
+  labels × LLN/GTS × seeds17,41,97. Initial four under
+  outputs/study/pilot_20261215T210158Z; remaining26 under confidence_three_seeds_v1.
+- Additional completed pilots: world_KuaiRec_GTS_17, grpo_ML-1M_GTS_17,
+  planning_KuaiRec_GTS_17. All under outputs/study. Scientific artifact hashes
+  verified; status-only manifest ordering defect repaired with originals saved.
+- New Recall denominator is all eligible targets. Counted ALS aggregates repeats
+  before adding the RHS baseline. First positive C3 update is delta=alpha,
+  kappa=1+alpha. Old additive transitions and old metric helper remain intact.
+- Kernel audits kernel_v1/v2: 10,500 regular replacements agree with dense solves
+  to <7e-15. Ill-conditioned drift in v1 prompted full-solve fallback (cond>=1e8)
+  in v2; stress differences then zero against the reference, with 1,000 rebuilds.
+  The ill-conditioned direct solve itself has finite-precision limitations.
+- Full server suite 134 passed; local suite 130 passed/1 torch skip before the
+  added ill-conditioning regression, then all 24 targeted kernel/planner tests passed.
+- Interim report research/report/findings.md; all 230 cells retained in registry.
+  69 pilot conditions, 56 structurally unavailable, 4 blocked by J0, 101 pending.
+  No T metrics, no Holm-confirmatory claims, no H12 serving-speed claim.
+- ML GTS C1−C0 Static-cos Recall +.027531 CI[.016213,.038788], n481; KuaiRec
+  +.002401 [.002060,.002746], n1000. Three-seed descriptive validation effects.
+- GRPO−SFT +.008081 [-.001775,.025347], n128; no proven gain. GRPO−REINFORCE
+  -.000518 [-.003120,.001768]. Matched Static-dot stronger at this short budget.
+- Binary−optimistic LIST Recall -.000234 [-.000708,.000219], n64. No gain shown.
+- User-macro LOG: X1 .617037, GRU .613602, Set20 .612385. No order advantage
+  established. H07 has19 windows/11 users. J0 ECE .0884 fails .05 gate; no SIM claim.
+- YAMBDA is 86 raw users sampled by deterministic 1% user hash from official 50M.
+  VK v2 approximations: top 1% items/users on first 60% official train events inside
+  up0.001_ip0.001. VK_IP GTS has only 2 eligible validation users. Do not generalize.
+- Remaining: expanded/replicated models, confidence sensitivities/shuffled control,
+  better VK temporal coverage, calibrated judge, three-class VK, GRPO-SIM,
+  stochastic depth interaction, full-request latency, final frozen test evaluation.
+  No commit/push/publication. No persistent job is promised after this turn.
+
 ## Article author/header correction — 2026-12-10
 
 User requested removal of the running Scientific Studio/version/date banner and

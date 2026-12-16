@@ -1,0 +1,16 @@
+{
+  "cells": 230,
+  "stages": {
+    "inventory": 101,
+    "pilot": 69,
+    "blocked": 60
+  },
+  "verdicts": {
+    "pending": 101,
+    "descriptive": 61,
+    "unavailable": 56,
+    "structural_tie": 8,
+    "incomplete": 4
+  },
+  "verified_confidence_runs": 30
+}

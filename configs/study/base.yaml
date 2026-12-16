@@ -1,0 +1,21 @@
+study_version: 1
+track: study
+seeds: [17, 41, 97]
+pilot_seed: 17
+factor_dim: 64
+regularization: 0.1
+alpha: 4.0
+als_iterations: 15
+schemes: [C0, C1, C2, C3, C3-bin, C4]
+protocols: [LLN, GTS]
+lln_holdout_positive: 5
+factor_training_fraction: 0.6
+list_size: 10
+candidate_size: 100
+eta: 0.1
+pilot_max_roots: 1000
+root_selection_seed: 2026
+bootstrap_replicates: 10000
+bootstrap_seed: 2026
+primary_protocol: GTS
+initial_stage: validation

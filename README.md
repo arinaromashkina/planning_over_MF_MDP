@@ -2,6 +2,26 @@
 
 **Arina Romashkina — Central University**
 
+## Current study: exact iALS, outcomes and GRPO (December 16, 2026)
+
+[Paper-style benchmark report (Russian PDF)](research/paper/benchmark_report_ru.pdf) ·
+[Markdown version](research/paper/benchmark_report_ru.md)
+
+[Interim validation report](research/report/findings.md) ·
+[230-cell registry](research/registry.tsv) · [Reproduction commands](research/report/reproduce.md)
+
+[Expanded validation batch: plan and monitoring](research/STAGE2.md) — H14 stopped;
+All 18 new runs completed and passed verification on December 16, 2026.
+[Expanded validation results](research/report/stage2/findings.md).
+
+Completed 30 fixed-factor confidence runs across five dataset labels, LLN/GTS and
+three seeds, plus response/hybrid/neural-world, GRPO-LIST and outcome/MCTS pilots.
+YAMBDA is a public pilot subset and VK slices are explicitly approximate. Test
+evaluation remains unopened; the report preserves negative and uncertain results.
+New implementations are under `src/mf_mdp/study` and `experiments/study`.
+
+## Scientific Studio article
+
 [Read the version 3.1 article (PDF)](paper/article.pdf) · [LaTeX source](paper/article.tex) ·
 [41-source literature review](paper/literature_review.csv) · [Submission checklist](paper/SUBMISSION_CHECKLIST.txt)
 
