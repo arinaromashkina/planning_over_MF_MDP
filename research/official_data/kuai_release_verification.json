@@ -1,0 +1,17 @@
+{
+  "record": 18164998,
+  "upstream_archive_checksum": "md5:261550d472c48eff4990fb13c0e5bcf7",
+  "archive_bytes": 431964858,
+  "matrices": [
+    {
+      "file": "small_matrix.csv",
+      "sha256": "6b601cd38b2600d8734b4aede309ad73d1e201fdc4bd76d4bc7d2534793d7d15",
+      "matches_official_release": true
+    },
+    {
+      "file": "big_matrix.csv",
+      "sha256": "4ee1a72ff9ce4e86ef50525da9dfd7aefcefa717b37c9d570010f689c42f4ef9",
+      "matches_official_release": true
+    }
+  ]
+}

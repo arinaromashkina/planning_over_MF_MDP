@@ -1,0 +1,281 @@
+{
+  "repo": "deepvk/VK-LSVD",
+  "revision": "084a18386e149a454dd6dbe0123478e75c6b09ce",
+  "files": [
+    {
+      "path": "metadata/items_metadata.parquet",
+      "bytes": 155747843,
+      "sha256": "607ffd09d3fb6627f7eec07ed53583d45c47263a2e6538e4deee66cd8a22e51e"
+    },
+    {
+      "path": "subsamples/up0.01_ir0.01/test/week_26.parquet",
+      "bytes": 8330983,
+      "sha256": "e540f80917fa7e065a9905a47611955820dddb8fcd7f45385ccb53d6a961fdb7"
+    },
+    {
+      "path": "subsamples/up0.01_ir0.01/train/week_00.parquet",
+      "bytes": 5032145,
+      "sha256": "796500dfb8017c45fe65bec16df9de1d073606b99ddddc419a1f51450995ad6a"
+    },
+    {
+      "path": "subsamples/up0.01_ir0.01/train/week_01.parquet",
+      "bytes": 7515291,
+      "sha256": "4340d176105698fdf074e73c3681a000109d0d7f31b2c2fd61b53648223b2505"
+    },
+    {
+      "path": "subsamples/up0.01_ir0.01/train/week_02.parquet",
+      "bytes": 8221425,
+      "sha256": "a94c445254c98cf655492c83d2fbdf816d2d8af903eab3e24fff92a0aceb3266"
+    },
+    {
+      "path": "subsamples/up0.01_ir0.01/train/week_03.parquet",
+      "bytes": 8145657,
+      "sha256": "dcc125bb6be55ba7ba251ffbab02bda0550601643057627c1b86c2398574ccb7"
+    },
+    {
+      "path": "subsamples/up0.01_ir0.01/train/week_04.parquet",
+      "bytes": 8940256,
+      "sha256": "ba26af4d9e028b619bb04383bfe06bc1dac903726baf92b96c695ddf07ddb1d3"
+    },
+    {
+      "path": "subsamples/up0.01_ir0.01/train/week_05.parquet",
+      "bytes": 6151764,
+      "sha256": "590fb153ac6e18c5a92bb62d51db0b7885625bf5e53d243f8390f718966deff1"
+    },
+    {
+      "path": "subsamples/up0.01_ir0.01/train/week_06.parquet",
+      "bytes": 7794956,
+      "sha256": "76834d61deb725555725eb4fa8da413c178440dc081dfe27749cf259a1832096"
+    },
+    {
+      "path": "subsamples/up0.01_ir0.01/train/week_07.parquet",
+      "bytes": 10085511,
+      "sha256": "471ff3012e6145db8e1a7327acab14ca334dd99f73fa59b8cc9bb2e63ba81370"
+    },
+    {
+      "path": "subsamples/up0.01_ir0.01/train/week_08.parquet",
+      "bytes": 10733410,
+      "sha256": "e9f8836ae412023f3d6dcd5f6a0707a483ff5abf42ed64e0aa8da409e8a4c850"
+    },
+    {
+      "path": "subsamples/up0.01_ir0.01/train/week_09.parquet",
+      "bytes": 10619164,
+      "sha256": "4bf144ee25849696b3b36ee16a9362b7c4596e2ec817419ed590ab57ef9ee9b1"
+    },
+    {
+      "path": "subsamples/up0.01_ir0.01/train/week_10.parquet",
+      "bytes": 10098259,
+      "sha256": "fa1d98e1e54ecf3fa654a5fd58e304610dc91968498fba9c99c781bd1a88bf6b"
+    },
+    {
+      "path": "subsamples/up0.01_ir0.01/train/week_11.parquet",
+      "bytes": 9980270,
+      "sha256": "fd045dce780595433da0c89c083d62cc577adb4bd5452ded3d5b83cfe0ba3b8d"
+    },
+    {
+      "path": "subsamples/up0.01_ir0.01/train/week_12.parquet",
+      "bytes": 10346188,
+      "sha256": "c5d75c21e98e9f0ee2a98764121d0dfdb6a0986e8b3e5dcacb620cbecdd42b63"
+    },
+    {
+      "path": "subsamples/up0.01_ir0.01/train/week_13.parquet",
+      "bytes": 11163515,
+      "sha256": "de2acacc08000d6106ed71282404b0821616bd8df648fc7b15fd181160e95776"
+    },
+    {
+      "path": "subsamples/up0.01_ir0.01/train/week_14.parquet",
+      "bytes": 10780027,
+      "sha256": "d80be86f41bf187370b0e5737bd4e6a61b349bacbc1a9d0695bc1446a2b2c4a9"
+    },
+    {
+      "path": "subsamples/up0.01_ir0.01/train/week_15.parquet",
+      "bytes": 10545294,
+      "sha256": "a21d4b9dc4b6129846463b1cb7663e6d33460ab2f8eefcea3a03482584dfeb8d"
+    },
+    {
+      "path": "subsamples/up0.01_ir0.01/train/week_16.parquet",
+      "bytes": 9833265,
+      "sha256": "b69146156be4ff837ee8f5549805195081cf64d9f78fd3b911bab8bc4b428007"
+    },
+    {
+      "path": "subsamples/up0.01_ir0.01/train/week_17.parquet",
+      "bytes": 9952655,
+      "sha256": "1c34f1b26c19c18c3af415129b3e50aaa362e8fd109e8e419c15e3fac6aff153"
+    },
+    {
+      "path": "subsamples/up0.01_ir0.01/train/week_18.parquet",
+      "bytes": 9856733,
+      "sha256": "b61ff772adae206aff60f659076d8f47c82b0f739e8b9ce7b0404b4fe90c435d"
+    },
+    {
+      "path": "subsamples/up0.01_ir0.01/train/week_19.parquet",
+      "bytes": 9253322,
+      "sha256": "98fe5f5e03e2fdf2866574146208c6351177102595484e3dec87ea572d974a5b"
+    },
+    {
+      "path": "subsamples/up0.01_ir0.01/train/week_20.parquet",
+      "bytes": 9323002,
+      "sha256": "98e41f0e7adc04a7a2a85d750feaea62524d13690a9fc43fe4dbd5e2c7d7ce58"
+    },
+    {
+      "path": "subsamples/up0.01_ir0.01/train/week_21.parquet",
+      "bytes": 10149034,
+      "sha256": "5c3a1bc3e623d90eab7c2965eb6c6f3e9ed424068eb5ca1e42fcdf80f6456b15"
+    },
+    {
+      "path": "subsamples/up0.01_ir0.01/train/week_22.parquet",
+      "bytes": 9852895,
+      "sha256": "e7fb8dfd2cfd0c3f6e605f6cef9ff17f8fb2634fc128bfd4cbb15dabfa6347e9"
+    },
+    {
+      "path": "subsamples/up0.01_ir0.01/train/week_23.parquet",
+      "bytes": 10600864,
+      "sha256": "2b10ef2b96784fb2e4246d8b966ceed12e35a45bd3edd6a5ff24f490426cab5c"
+    },
+    {
+      "path": "subsamples/up0.01_ir0.01/train/week_24.parquet",
+      "bytes": 9485940,
+      "sha256": "2d315e0aa318e18fac4ea45323ac545eac77c1b429e831d94d1e4c4a0ffc95a5"
+    },
+    {
+      "path": "subsamples/up0.01_ir0.01/validation/week_25.parquet",
+      "bytes": 9946866,
+      "sha256": "74322f7ebc25d63a7ad6087120f72679d68d38b06ad2485205df3291c76b4081"
+    },
+    {
+      "path": "subsamples/ur0.01_ip0.01/test/week_26.parquet",
+      "bytes": 28351582,
+      "sha256": "15ae943f287637a949f743640b98bb74cd3c76bbc021343e558238e7a79512db"
+    },
+    {
+      "path": "subsamples/ur0.01_ip0.01/train/week_00.parquet",
+      "bytes": 22380132,
+      "sha256": "335d63ddeaeeee1b2f55d6db73284f025215c7054ec887a9f9d0d3efaadecdab"
+    },
+    {
+      "path": "subsamples/ur0.01_ip0.01/train/week_01.parquet",
+      "bytes": 33832123,
+      "sha256": "2bc9d81539fed8c16262dee5eaa65e96d8930fe263735c6590c0e1bfa6fc4adf"
+    },
+    {
+      "path": "subsamples/ur0.01_ip0.01/train/week_02.parquet",
+      "bytes": 34753240,
+      "sha256": "cc763018c482dfe11c9e5d1e75002c04f9f264af90ddcc465ba21753c31b7323"
+    },
+    {
+      "path": "subsamples/ur0.01_ip0.01/train/week_03.parquet",
+      "bytes": 32908463,
+      "sha256": "176e6cb57f0ddb35f2ebb8b17ac5090758c6041d9709637ffa8525a7c597cd63"
+    },
+    {
+      "path": "subsamples/ur0.01_ip0.01/train/week_04.parquet",
+      "bytes": 36291764,
+      "sha256": "44982dd2e7f5cd7ca818ea60ff86ada152045963d36f823cc1d804c5ca309e21"
+    },
+    {
+      "path": "subsamples/ur0.01_ip0.01/train/week_05.parquet",
+      "bytes": 23864671,
+      "sha256": "e8911db3e5da0473ae7f54ba084a5b82f648ed9cb493048b540832c2ee665320"
+    },
+    {
+      "path": "subsamples/ur0.01_ip0.01/train/week_06.parquet",
+      "bytes": 31709918,
+      "sha256": "e80204d87550b5fdb4a951434fab44f1fcb2377893b84eac69d3b97d5ba571e9"
+    },
+    {
+      "path": "subsamples/ur0.01_ip0.01/train/week_07.parquet",
+      "bytes": 44329232,
+      "sha256": "823d5a8495805ca299ca4dd43b21ee06f2cd02111bd6465231b8237ba98e02da"
+    },
+    {
+      "path": "subsamples/ur0.01_ip0.01/train/week_08.parquet",
+      "bytes": 46844695,
+      "sha256": "cecff536c7681d220c783b84acf4baee3729fad8dc8b9fa4ad2535b216400ea8"
+    },
+    {
+      "path": "subsamples/ur0.01_ip0.01/train/week_09.parquet",
+      "bytes": 48915190,
+      "sha256": "4a45dd238e69691c9c1dd7736d6723d0f6507b3ef92672dc2c71d7095e30e91a"
+    },
+    {
+      "path": "subsamples/ur0.01_ip0.01/train/week_10.parquet",
+      "bytes": 50118827,
+      "sha256": "81eaedd12a82e66c7cd068f009efb9554d64b4c33320feb5a84aecd4e5a97cea"
+    },
+    {
+      "path": "subsamples/ur0.01_ip0.01/train/week_11.parquet",
+      "bytes": 50714307,
+      "sha256": "0f79885a37341953a4f9459bb1318cfdb54140739529dacbe31294470547200e"
+    },
+    {
+      "path": "subsamples/ur0.01_ip0.01/train/week_12.parquet",
+      "bytes": 48246569,
+      "sha256": "a9f6c5aad8c4e1709e43516ca8f92760cb823582806b02dbe0f50ec467c195bb"
+    },
+    {
+      "path": "subsamples/ur0.01_ip0.01/train/week_13.parquet",
+      "bytes": 49637009,
+      "sha256": "612e2a1d81b3c2211323febd18bf9fdff0dd000c755860dd85e481f570f741e9"
+    },
+    {
+      "path": "subsamples/ur0.01_ip0.01/train/week_14.parquet",
+      "bytes": 50184647,
+      "sha256": "663a3a2b48044802ca72d18146dfe15bfaef7ba527188ef4dd0d9068dd5d6366"
+    },
+    {
+      "path": "subsamples/ur0.01_ip0.01/train/week_15.parquet",
+      "bytes": 53637176,
+      "sha256": "f9954c195d87441641c53718a7595c4419222b6d0019d1939cc141776cc1734f"
+    },
+    {
+      "path": "subsamples/ur0.01_ip0.01/train/week_16.parquet",
+      "bytes": 54713095,
+      "sha256": "4a775a94464946ad9914dcdfa0210614fc1ba9f6b167e3a2f23626964fa11056"
+    },
+    {
+      "path": "subsamples/ur0.01_ip0.01/train/week_17.parquet",
+      "bytes": 54701549,
+      "sha256": "904ec1947cd55c5e903dff0937ec482038ad1ac0dd77818f36f4d37cd61fa7d7"
+    },
+    {
+      "path": "subsamples/ur0.01_ip0.01/train/week_18.parquet",
+      "bytes": 64215343,
+      "sha256": "fea8b63a15e999b8af0b55170d82293fdf73c15e9c8e20e9fc031b998de5765f"
+    },
+    {
+      "path": "subsamples/ur0.01_ip0.01/train/week_19.parquet",
+      "bytes": 41456834,
+      "sha256": "4c97a3f7e9eec2532e944c68b16d22eb31bf3f439390480b4be1bb18f08f6ae3"
+    },
+    {
+      "path": "subsamples/ur0.01_ip0.01/train/week_20.parquet",
+      "bytes": 41552966,
+      "sha256": "327adbacd95d7c3fef4a101b8845e4805704fcc25b156297c364b65b8bbeeb3b"
+    },
+    {
+      "path": "subsamples/ur0.01_ip0.01/train/week_21.parquet",
+      "bytes": 51306081,
+      "sha256": "2c2ba2443ee7f58beb271ae2878b51bf7ead6589e7bbca1e2255f13bec3a13ba"
+    },
+    {
+      "path": "subsamples/ur0.01_ip0.01/train/week_22.parquet",
+      "bytes": 53791251,
+      "sha256": "9053a5f811cab9ba0f9a02153c40720647ac2c8a3de73b4dfd4ebe6eda6187e6"
+    },
+    {
+      "path": "subsamples/ur0.01_ip0.01/train/week_23.parquet",
+      "bytes": 57714383,
+      "sha256": "885cbe76fb4d5688a473b86c8a85e45a07f3b4e6fdbebe0848323b19c01c6010"
+    },
+    {
+      "path": "subsamples/ur0.01_ip0.01/train/week_24.parquet",
+      "bytes": 53407927,
+      "sha256": "ce650be6a451691dfe0d95b664ea3552617edee8f16a73a25faa19ed3382e1c2"
+    },
+    {
+      "path": "subsamples/ur0.01_ip0.01/validation/week_25.parquet",
+      "bytes": 34604327,
+      "sha256": "67d0f329590d0dbda13186d99dcb0e6039f89663a081394264a39aafd2d83275"
+    }
+  ]
+}

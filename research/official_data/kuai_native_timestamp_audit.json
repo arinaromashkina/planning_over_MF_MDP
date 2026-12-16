@@ -1,0 +1,23 @@
+{
+  "native_positive_rows": 216735,
+  "positive_rows_missing_time": 7568,
+  "all_users_test_missing_time_fraction": 0.46080793763288447,
+  "evaluated_native_cohorts": {
+    "0": {
+      "users": 150,
+      "all_five_targets_missing_time": 47,
+      "missing_target_fraction": 0.468
+    },
+    "1": {
+      "users": 150,
+      "all_five_targets_missing_time": 47,
+      "missing_target_fraction": 0.4786666666666667
+    },
+    "2": {
+      "users": 150,
+      "all_five_targets_missing_time": 52,
+      "missing_target_fraction": 0.484
+    }
+  },
+  "interpretation": "Original sort_values(ts) places missing times last, so last5 can contain undated events. These are not verified chronological future targets."
+}

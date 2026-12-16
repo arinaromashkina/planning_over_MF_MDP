@@ -1,0 +1,26 @@
+{
+  "checks": [
+    {
+      "environment": "local",
+      "command": "PYTHONPATH=src .venv/bin/python -m pytest -q tests/test_fold_in.py tests/test_ials.py tests/test_metrics.py tests/test_paper_reproduction.py",
+      "passed": 21,
+      "failed": 0
+    },
+    {
+      "environment": "/root/work/mf-mdp-official-data",
+      "command": "PYTHONPATH=src .venv/bin/python -m pytest -q experiments/official_data/test_data.py experiments/archive_comparison/test_comparison.py",
+      "passed": 9,
+      "failed": 0,
+      "warnings": "one FAISS NumPy private-namespace deprecation"
+    },
+    {
+      "environment": "server",
+      "check": "evaluate_profile.py default settings versus frozen original matched smoke",
+      "result": {
+        "reference": "/root/work/mf-mdp-archive-v-paper/outputs/matched_smoke_ml1m",
+        "all_rankings_and_metrics_identical": true
+      },
+      "evidence_sha256": "c707ac0620b491ca868e44e869961ba12be88c3cbf761ae74563e2c950ed7ee8"
+    }
+  ]
+}
