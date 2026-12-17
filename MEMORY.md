@@ -1,3 +1,71 @@
+## Full-cohort replication and deeper search completed — 2026-12-17
+
+Owner said continue. Completed a new exploratory followup rather than waiting
+for author configs. Server /root/work/mf-mdp-planning-followup, venv symlink to
+prior planning-gain GPU env; old data/code/results unchanged. Initial registered
+protocol/runtime commit0b040b2. All queues exit0: expanded16,rolling41,search8,
+pool_controls6evaluations,reporting4steps.24new fits,10validation comparisons,
+30tests. Reports research/planning_followup/findings_ru.md and tables_ru.md.
+Raw JSON/JSONL downloaded to outputs/planning_followup/server; no raw/factors/
+user predictions committed. No H14 resumed or new GRPO/world model started.
+
+A: all eligible users, prior selected factors3seeds, frozen matched post-dot
+Plan1 eta0. n=ML LLN5804,GTS980;Kuai LLN1386,GTS1377. Baselines popularity,
+dot,cosine,unitPlan1,predeclared leverage-only and ITEM-NORM controls.
+Main revision: Kuai GTS dot.023626/.018442 ->Plan1.031053/.024615, but static
+itemnorm.042372/.058716 is much stronger. Norm ranks by||v_i||, excluding history;
+no user-vector direction or planning. Thus prior Plan1-vs-dot gain persists but
+is not superiority over all strong static methods. Plan1-minus-dot Recall
++.007427 CI[.005177,.010067],nDCG+.006172 CI[.004521,.008262].
+ML GTS Plan1.051941/.157227 >dot.048503/.151179;popularity nDCG.169692 higher.
+LLN Plan1 nDCG decreases vsdot: ML-.003053 CI[-.003951,-.002137],Kuai-.001429
+CI[-.002265,-.000614]. Keep all conditions, no claim of universal planning gain.
+
+B: source filters unchanged, rollingW1=train<=50%,valid50-60,test60-70;
+W2=train<=70%,valid70-80,test80-90 of positive-event global time quantiles.
+Whole ties retained, later events excluded. All-public data previously studied;
+NOT untouched confirmatory holdout. FourMF profiles48/40/.1,64/5/1,64/20/1,
+128/5/10;checkpoints1/5/10/20/40/80,select validation dot onall eligible users.
+ML W1 selectedprofile0epoch1;othersprofile1epoch1.26ML W1 testusers,375ML W2,
+1319Kuai W1,1318Kuai W2. Preserve tiny26-user window, do not replace afterseeing
+results. Plan1-minus-dot nDCG:ML W1-.008219,ML W2+.002152 CIincludes0;
+Kuai W1+.000650 CI[.000233,.001089],Kuai W2+.000184 CIincludes0. Simpler
+controls often higher; no generalization of large originalKuaiGTS effect.
+
+C: previous trees used PRE reward while successfulPlan1 used POST. New search
+matches confidence+post-dot reward,eta0,gamma.95,horizon10; rootfixed poolunion
+top50dot/top50matchedPlan1(max100) contains unrestricted dot/Plan1top10. Kernel
+K=V_pool P V_pool^T,q=V_pool u exact rankone updates; checked againstdense ALS
+and exhaustive tinybeam. StandardUCT(no cosine prior),256/1024simulations,
+width3/10;beam8/32,width10. Validation500Kuai/488ML;test500each,3factorseeds.
+Selected KuaiMCTS1024width3,MLbeam8. ActualMCTS prefix7.29steps+2.71greedytail;
+beam10steps. Multiple aspects changed vspriorseries, not isolated depth effect.
+
+Matched500-user test Recall/nDCG:
+Kuai Plan1.032909/.024754;greedy.030959/.023672;MCTS.030959/.026744;
+fullnorm.045525/.060426;poolnorm.047468/.050398.
+MCTS-minus-greedy nDCG+.003071 CI[.001565,.004849],Recall exactlysame;
+98.47%same sets,mainly ordering. MCTS-minus-Plan1 nDCG+.001989 CIpositive,
+Recall-.001950 CInegative. Poolnorm minusMCTS positive forbothmetrics.
+ML Plan1.058375/.156086;greedy.056272/.154370;beam.055220/.156500;
+poolnorm.066969/.160577;poolpopularity.053729/.164101. Beam-minus-Plan1
+nDCG CIincludes0,Recall-.003156 CInegative. Do not claim tree universallyfails:
+local ranking improvement exists, strongest simplecontrol stillbetter onKuai.
+
+Additional pool_norm/popularity/cosine controls computed POST-HOC afterexpanded
+normsignal, onexact frozen search pools. Separatepool_controls.py neverchanges
+search/selection. Explicit protocoladdendum, initialprotocol in0b040b2. Main
+predeclared diagnosticnorm was fullcatalog; poolcontrols aren't preregistered.
+
+Evidence:639607ranking rows independently recomputed;546server artifacthashes,
+522local transferredhashes,388runtime-source records;20sourcefile hashes match
+local/server.64configs,8complete preparedinputs,36factorfiles,40numericalchecks,
+max sampled ALS residual1.43e-6. Allcold factors zero. Exact parity4800old-series
+rankings onoriginal200-user cohorts.2newmath tests passed. Bootstrap10000users,
+seedsaveraged first,nomultiplicitycorrection. Source snapshot and server/local
+verification JSONs tracked. Next direction: separate norm/uncertainty effects
+from personalpreference before reward/outcome models or further search claims.
+
 ## Stronger MF and useful planning completed — 2026-12-17
 
 Owner explicitly changes goal: stop waiting for author settings; investigate

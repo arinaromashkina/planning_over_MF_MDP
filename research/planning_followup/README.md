@@ -1,5 +1,8 @@
 # Frozen-rule replication and reward-matched search
 
+[Findings in Russian](findings_ru.md) · [Complete comparison tables](tables_ru.md) ·
+[Paired-effect figure](paired_effects.pdf)
+
 This continues [planning_gain](../planning_gain/README.md). The previous positive
 result was matched-confidence post-transition dot Plan-1 on200 KuaiRec GTS users.
 The previous trees used pre-transition rewards. This series tests that rule on
@@ -22,6 +25,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 .venv/bin/python experiments/planning_followup/launch.py rolling
 .venv/bin/python experiments/planning_followup/launch.py search
 # After every queue has exit_code=0:
+.venv/bin/python experiments/planning_followup/pool_controls.py
 .venv/bin/python experiments/planning_followup/audit.py
 .venv/bin/python experiments/planning_followup/summarize.py --input outputs --output research/planning_followup
 .venv/bin/python experiments/planning_followup/render.py --report research/planning_followup
@@ -86,3 +90,9 @@ Fixed-window conditions with few eligible warm users remain in the report and
 must not be replaced based on their outcomes. Primary contrasts are registered;
 contrasts with norm/leverage controls are diagnostic. Raw inputs, checkpoints
 and per-user predictions remain outside Git; only aggregates and hashes are tracked.
+
+An explicitly post-hoc addendum evaluates norm/popularity/cosine within the exact
+saved search pools, after the expanded norm control proved strong. These six
+evaluations do not alter any selected configuration or ranking. Their role is to
+separate catalog restriction from search quality. `finish.py` waits for all three
+queues and runs pool controls, audit, summarization and rendering automatically.

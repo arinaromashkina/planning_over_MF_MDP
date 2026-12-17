@@ -3,6 +3,11 @@
 [Findings in Russian](findings_ru.md) · [Full comparison tables](tables_ru.md) ·
 [Learning curves](learning_curves.pdf)
 
+Follow-up: [full-cohort replication, temporal windows and deeper search](../planning_followup/findings_ru.md).
+The positive Plan-1 versus dot effect persists on full KuaiRec GTS, but a
+predeclared item-norm static control is stronger. Reward-matched MCTS improves
+nDCG over greedy while still losing to the norm control within the same pool.
+
 The owner explicitly changes the objective: investigate poor static-dot quality
 and seek an honest planning gain without waiting for unavailable author settings.
 The [registered protocol](PROTOCOL.md) separates convergence, representation

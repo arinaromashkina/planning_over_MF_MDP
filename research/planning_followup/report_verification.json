@@ -1,0 +1,13 @@
+{
+  "table_metric_cells_checked": 172,
+  "main_expanded_metric_cells": 20,
+  "main_search_metric_pairs": 18,
+  "rolling_contrast_cells": 12,
+  "new_math_tests_passed": 2,
+  "artifacts": {
+    "findings_ru.md": "24e2e38312941cd60024c617efc526259c787b4bfb1c879712cc059466ef69af",
+    "tables_ru.md": "6f17962e26356e18ea60bfe6125045c4a7a48aadf0880c26ba8cd10acca8e9eb",
+    "paired_effects.png": "bd6595cb9a9fea4830fa5970405d4013081692718fa5adf77a1ae57e7fab765d",
+    "paired_effects.pdf": "ad0f73a4384c132958a3401838f3251912dbc8927d00ba7f87bb65465aec1c4c"
+  }
+}

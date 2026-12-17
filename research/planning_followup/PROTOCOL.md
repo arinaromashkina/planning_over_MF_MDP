@@ -72,3 +72,12 @@ comparison correction; describe intervals as exploratory. Primary contrasts:
 fixed Plan-1 minus dot and validation-best ordinary baseline; selected tree minus
 Plan-1 and matched-width greedy. Report all negative conditions. Raw data,
 factors and per-user predictions remain outside Git. Keep H14 stopped.
+
+## Diagnostic addendum after the expanded controls, before search completion
+
+Full-catalog item norm substantially outperformed Plan-1 on expanded KuaiRec GTS.
+Because search uses a restricted pool, add post-hoc norm/popularity/cosine controls
+on the EXACT saved search pools and users. A separate runner reads frozen search
+outputs after completion; it neither changes search nor selects configurations.
+Report these as secondary diagnostic comparisons. Initial protocol and runtime
+are preserved in commit0b040b2; this addendum is not claimed to be preregistered.

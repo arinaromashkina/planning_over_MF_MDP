@@ -2,6 +2,20 @@
 
 **Arina Romashkina — Central University**
 
+## Full-cohort replication and deeper search (December 17, 2026)
+
+[Findings (Russian)](research/planning_followup/findings_ru.md) ·
+[Complete tables](research/planning_followup/tables_ru.md) ·
+[Protocol and commands](research/planning_followup/README.md)
+
+The fixed Plan-1 versus dot gain persists on all1377 eligible KuaiRec GTS users,
+but an item-norm static control is stronger. Reward-matched deeper MCTS improves
+nDCG over greedy on matched500-user tests, with unchanged Recall; norm sorting
+still wins within the same candidate pool. Two predeclared rolling windows do
+not establish a general temporal gain. All24new fits,30tests and6additional pool
+controls completed and passed independent verification. These are exploratory
+results, with negative conditions and the26-user ML-1M early window retained.
+
 ## Stronger iALS and planning gains (December 17, 2026)
 
 [Findings (Russian)](research/planning_gain/findings_ru.md) ·

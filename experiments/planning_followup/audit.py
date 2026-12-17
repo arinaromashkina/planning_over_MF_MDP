@@ -43,7 +43,25 @@ def main():
                         numerical.append({'job':path.parent.name,'epoch':row['epoch'],
                             'max_residual':row['residual']['max'],'relative_loss_discrepancy':err/abs(row['loss'])})
     assert configs==64 and len(conditions)==8
-    write_json(report/'input_audit.json',{'configs':configs,'inputs':checked,'factors':factors,'numerical_checks':numerical})
+    parity=0
+    mapping={'static_dot':'static_dot','static_cos':'static_cos','popularity':'popularity','plan1':'plan1_matched'}
+    for condition in ('ML-1M_GTS','KuaiRec_GTS'):
+        for seed in range(3):
+            old=Path('/root/work/mf-mdp-planning-gain/outputs/planning_20261217')/f'{condition}_test_seed{seed}/test/test_rankings.jsonl'
+            new=ROOT/'outputs/expanded'/f'{condition}_test_seed{seed}/test_rankings.jsonl'
+            current={}
+            for line in new.read_text().splitlines():
+                row=json.loads(line)
+                if row['method'] in mapping.values():current[row['method'],row['user']]=row
+            for line in old.read_text().splitlines():
+                row=json.loads(line)
+                if row['method'] not in mapping:continue
+                actual=current[mapping[row['method']],row['user']]
+                assert row['ranking']==actual['ranking'] and row['targets']==actual['targets']
+                parity+=1
+    assert parity==4800
+    write_json(report/'input_audit.json',{'configs':configs,'inputs':checked,'factors':factors,'numerical_checks':numerical,
+        'prior_series_exact_ranking_parity_rows':parity})
     write_json(report/'source_snapshot.json',sources())
     print('Verified',configs,'configs,',len(conditions),'inputs,',len(factors),'factor files',flush=True)
 

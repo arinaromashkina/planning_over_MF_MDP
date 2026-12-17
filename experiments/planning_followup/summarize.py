@@ -136,7 +136,23 @@ def main():
                     actual=read(fit/'selection.json')
                     assert candidate['epoch']==actual['epoch']
                     assert candidate['validation_ndcg']==actual['metrics']['static_dot']['ndcg']
-    if not args.partial:assert len(samples)==30 and len(choices)==10 and len(seeds)==240
+    control_root=args.input/'pool_controls'
+    if not args.partial:assert (control_root/'exit_code').read_text().strip()=='0'
+    controls_done=0
+    for path in sorted(control_root.glob('*_test_seed*')):
+        if not (path/'manifest.json').exists():continue
+        cfg,groups=verify(path,[runtime_prefix+'shared.py',runtime_prefix+'pool_controls.py'])
+        search=args.input/'search'/path.name
+        assert cfg['search_config_sha256']==sha(search/'config.json')
+        assert cfg['search_rankings_sha256']==sha(search/'test_rankings.jsonl')
+        key='search',cfg['condition'],cfg['seed']
+        assert key in samples and not set(groups)&set(samples[key])
+        samples[key].update(groups);controls_done+=1
+        for method,rows in groups.items():
+            seeds.append({'track':'search','condition':cfg['condition'],'seed':cfg['seed'],'method':method,'n_users':len(rows),
+                **{metric:float(np.mean([r[metric] for r in rows])) for metric in ('recall','ndcg','latency_s')}})
+    proof['pool_control_jobs']=controls_done
+    if not args.partial:assert len(samples)==30 and len(choices)==10 and len(seeds)==258 and controls_done==6
     # Verify identical user/target pairs across seeds, and shared baselines across tracks.
     cohorts={}
     for (track,condition,seed),groups in samples.items():
@@ -165,6 +181,8 @@ def main():
         if not all((track,condition,seed) in samples for seed in range(3)):continue
         comparisons=[('plan1_matched',m) for m in ('static_dot',choice['best_static'],'plan1_unit','leverage_only','item_norm')]
         if track=='search':comparisons += [('selected_tree',m) for m in ('plan1_matched','greedy_tree_width','static_dot',choice['best_static'],'item_norm','leverage_only')]
+        if track=='search' and all('pool_norm' in samples[track,condition,s] for s in range(3)):
+            comparisons += [('selected_tree',m) for m in ('pool_norm','pool_popularity','pool_cosine')]
         for first,second in dict.fromkeys(comparisons):
             arrays=[]
             for seed in range(3):

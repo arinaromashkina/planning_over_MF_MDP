@@ -9,7 +9,10 @@ NAMES={'popularity':'Популярность','static_dot':'Обычный dot'
        'leverage_only':'Только неопределённость vᵀPv','item_norm':'Только длина вектора объекта',
        'greedy':'Жадная последовательность','beam':'Beam: несколько путей',
        'mcts':'MCTS: дерево с продолжением','selected_tree':'Дерево, выбранное на валидации',
-       'greedy_tree_width':'Жадный выбор с шириной выбранного дерева'}
+       'greedy_tree_width':'Жадный выбор с шириной выбранного дерева',
+       'pool_norm':'Длина вектора, внутри пула дерева',
+       'pool_popularity':'Популярность, внутри пула дерева',
+       'pool_cosine':'Cosine, внутри пула дерева'}
 
 
 def rows(root,name):return list(csv.DictReader((root/name).open()))

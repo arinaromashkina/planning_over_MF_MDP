@@ -1,0 +1,874 @@
+{
+  "configs": 64,
+  "inputs": {
+    "KuaiRec_LLN": {
+      "manifest_sha256": "ff69a0fa53aa7531bc6bea16d82b9f01abf89c0605b875ec74e7df46f2ab8f39",
+      "n_files": 13,
+      "metadata": {
+        "dataset": "KuaiRec",
+        "protocol": "LLN",
+        "n_users": 1411,
+        "n_items": 3270,
+        "positive_events": 209565,
+        "train_events": 195490,
+        "train_unique_pairs": 195490,
+        "active_items": 3256,
+        "candidate_items": 3256,
+        "valid_events": 7026,
+        "test_events": 7049,
+        "eligible": {
+          "valid": 1386,
+          "test": 1386
+        },
+        "cutoff": {
+          "n_valid": 5,
+          "n_test": 5,
+          "ties": "stable source order"
+        },
+        "source": {
+          "path": "/root/work/mf-mdp-h6/data/KuaiRec/data/small_matrix.csv",
+          "sha256": "6b601cd38b2600d8734b4aede309ad73d1e201fdc4bd76d4bc7d2534793d7d15",
+          "matrix": "small",
+          "positive": "watch_ratio>2",
+          "raw_rows": 4676570,
+          "positive_rows_before_time_filter": 217175,
+          "excluded_missing_time": 7610,
+          "time": "original timestamp, retained at millisecond precision",
+          "article_matrix_and_threshold": "unspecified",
+          "condition": "KuaiRec_small_gt2",
+          "preparer_sha256": "d2133ca94632701c94c7d2b4e0411a3a806a7ed54275cf480c7c5fcee7a5828a"
+        },
+        "feedback": "counts per user-item, c=1+40*count, binary target p=1",
+        "targets": "all distinct holdout positives, including seen and out-of-pool targets",
+        "factor_catalog": "full positive-event catalog; candidate cap does not reduce precision Gram",
+        "source_code_sha256": "d4a73b4979ab174680104c9e0e1aba035aeeaa4f23ed78b6d5a2b10083b11d7b"
+      }
+    },
+    "KuaiRec_GTS": {
+      "manifest_sha256": "116f92212f7601bd48432ddd7ad01dcc68b33012fa517410487ab16a58470e99",
+      "n_files": 13,
+      "metadata": {
+        "dataset": "KuaiRec",
+        "protocol": "GTS",
+        "n_users": 1411,
+        "n_items": 3270,
+        "positive_events": 209565,
+        "train_events": 167652,
+        "train_unique_pairs": 167652,
+        "active_items": 2879,
+        "candidate_items": 2879,
+        "valid_events": 20956,
+        "test_events": 20957,
+        "eligible": {
+          "valid": 1319,
+          "test": 1377
+        },
+        "cutoff": {
+          "train_cutoff": 1597450719130,
+          "valid_cutoff": 1598087312237,
+          "order": "global timestamp quantiles .8/.9"
+        },
+        "source": {
+          "path": "/root/work/mf-mdp-h6/data/KuaiRec/data/small_matrix.csv",
+          "sha256": "6b601cd38b2600d8734b4aede309ad73d1e201fdc4bd76d4bc7d2534793d7d15",
+          "matrix": "small",
+          "positive": "watch_ratio>2",
+          "raw_rows": 4676570,
+          "positive_rows_before_time_filter": 217175,
+          "excluded_missing_time": 7610,
+          "time": "original timestamp, retained at millisecond precision",
+          "article_matrix_and_threshold": "unspecified",
+          "condition": "KuaiRec_small_gt2",
+          "preparer_sha256": "d2133ca94632701c94c7d2b4e0411a3a806a7ed54275cf480c7c5fcee7a5828a"
+        },
+        "feedback": "counts per user-item, c=1+40*count, binary target p=1",
+        "targets": "all distinct holdout positives, including seen and out-of-pool targets",
+        "factor_catalog": "full positive-event catalog; candidate cap does not reduce precision Gram",
+        "source_code_sha256": "d4a73b4979ab174680104c9e0e1aba035aeeaa4f23ed78b6d5a2b10083b11d7b"
+      }
+    },
+    "ML-1M_LLN": {
+      "manifest_sha256": "d4725cf53286049907e3533e744b7f5acf73ad98d61e7b122e2c10dd81d5aec4",
+      "n_files": 11,
+      "metadata": {
+        "dataset": "ML-1M",
+        "protocol": "LLN",
+        "n_users": 6038,
+        "n_items": 3533,
+        "positive_events": 575281,
+        "train_events": 515119,
+        "train_unique_pairs": 515119,
+        "active_items": 3502,
+        "candidate_items": 3502,
+        "valid_events": 29983,
+        "test_events": 30179,
+        "eligible": {
+          "valid": 5804,
+          "test": 5804
+        },
+        "cutoff": {
+          "n_valid": 5,
+          "n_test": 5,
+          "ties": "stable source order"
+        },
+        "source": {
+          "path": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+          "sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+          "positive": "rating>=4"
+        },
+        "feedback": "counts per user-item, c=1+40*count, binary target p=1",
+        "targets": "all distinct holdout positives, including seen and out-of-pool targets",
+        "factor_catalog": "full positive-event catalog; candidate cap does not reduce precision Gram",
+        "source_code_sha256": "aab018b53772ec532257c9cd95f530881998c42ebdab18fbeb1688ff11027440"
+      }
+    },
+    "ML-1M_GTS": {
+      "manifest_sha256": "00bb06dadb158b4874259fcc252fa651a393b600c27da6f96a973851c54e77df",
+      "n_files": 11,
+      "metadata": {
+        "dataset": "ML-1M",
+        "protocol": "GTS",
+        "n_users": 6038,
+        "n_items": 3533,
+        "positive_events": 575281,
+        "train_events": 460226,
+        "train_unique_pairs": 460226,
+        "active_items": 3468,
+        "candidate_items": 3468,
+        "valid_events": 57527,
+        "test_events": 57528,
+        "eligible": {
+          "valid": 488,
+          "test": 980
+        },
+        "cutoff": {
+          "train_cutoff": 975700915,
+          "valid_cutoff": 977938855,
+          "order": "global timestamp quantiles .8/.9"
+        },
+        "source": {
+          "path": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+          "sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+          "positive": "rating>=4"
+        },
+        "feedback": "counts per user-item, c=1+40*count, binary target p=1",
+        "targets": "all distinct holdout positives, including seen and out-of-pool targets",
+        "factor_catalog": "full positive-event catalog; candidate cap does not reduce precision Gram",
+        "source_code_sha256": "aab018b53772ec532257c9cd95f530881998c42ebdab18fbeb1688ff11027440"
+      }
+    },
+    "ML-1M_W1": {
+      "manifest_sha256": "ce05983cac1018f5a2d285e4871c86e7a8cb9bc3536e137fa36c7b0d72ca3608",
+      "n_files": 16,
+      "metadata": {
+        "dataset": "ML-1M",
+        "protocol": "W1",
+        "condition": "ML-1M_W1",
+        "n_users": 6038,
+        "n_items": 3533,
+        "candidate_items": 3359,
+        "eligible": {
+          "valid": 178,
+          "test": 26
+        },
+        "source": {
+          "path": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+          "sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+          "positive": "rating>=4"
+        },
+        "quantiles": [
+          0.5,
+          0.6,
+          0.7
+        ],
+        "cutoffs": [
+          972676004,
+          974671815,
+          974841671
+        ],
+        "time_ranges": {
+          "history": [
+            956703932,
+            972676004
+          ],
+          "valid": [
+            972676029,
+            974671815
+          ],
+          "test": [
+            974671822,
+            974841671
+          ]
+        },
+        "event_counts": {
+          "history": 287642,
+          "valid": 57532,
+          "test": 57525
+        },
+        "excluded_later_events": 172582,
+        "sources": {
+          "experiments/planning_followup/test_kernel.py": "4c050bcc780557cf6376c2a69d7db5c5ea9ff30a262b52646993c19ac220b682",
+          "experiments/planning_followup/run_static.py": "ddfce1a2598b1ec03ed552725f737360d69aa105c000ce5b1a66e445db52c522",
+          "experiments/planning_followup/fit.py": "5160debd3209ca66d3add5ff2657719c09a4444e2989ff7b0ee60de1ef9cf0bd",
+          "experiments/planning_followup/shared.py": "bad22ea68998cb1464a65d833471d179ace7ae50add808f46b07635c2d47e9d4",
+          "experiments/planning_followup/launch.py": "1624fe8ef1510732b1c8a642e258c4c6c8bf009a110617f279719762f1c1a1c4",
+          "experiments/planning_followup/kernel.py": "e573faeb82ecd30e8220652990966d2ebf417615f01c29c34b577ab10474733e",
+          "experiments/planning_followup/prepare_rolling.py": "da6ec2dd05ce65ea045278ee412d51b546afc942e340954f8063a4edd04dda04",
+          "experiments/planning_gain/backend.py": "411c3edd5a4efdf25838e01ec883749cab24fe30e5dac14c680f6513061850eb",
+          "experiments/planning_gain/train.py": "85e8dbb7bf5527243dd8d7cc767188006f8108bd57738f50d0055e405ffa379e",
+          "experiments/planning_gain/planners.py": "50a17127cd4143868e99cbf98252908194bb54ea95cd30fc09a3666c545f5108",
+          "experiments/archive_comparison/common.py": "c807b21774befe484b57ad55512cab8fee90da07f719d8d55f99cf0fa31ec886",
+          "experiments/archive_comparison/matched.py": "553344420d07c136e0813a3f89916fa976dc9640953053e4535da038614ae558",
+          "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+          "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+        },
+        "targets": "all distinct heldout positives; no target removal for cold/seen items"
+      }
+    },
+    "KuaiRec_W1": {
+      "manifest_sha256": "9535fcf096d6143feb5336d90baadbfb165e2b740f217462ab115efba3d0355d",
+      "n_files": 16,
+      "metadata": {
+        "dataset": "KuaiRec",
+        "protocol": "W1",
+        "condition": "KuaiRec_W1",
+        "n_users": 1411,
+        "n_items": 3270,
+        "candidate_items": 1915,
+        "eligible": {
+          "valid": 1331,
+          "test": 1319
+        },
+        "source": {
+          "path": "/root/work/mf-mdp-h6/data/KuaiRec/data/small_matrix.csv",
+          "sha256": "6b601cd38b2600d8734b4aede309ad73d1e201fdc4bd76d4bc7d2534793d7d15",
+          "matrix": "small",
+          "positive": "watch_ratio>2",
+          "raw_rows": 4676570,
+          "positive_rows_before_time_filter": 217175,
+          "excluded_missing_time": 7610,
+          "time": "original timestamp, retained at millisecond precision",
+          "article_matrix_and_threshold": "unspecified",
+          "condition": "KuaiRec_small_gt2",
+          "preparer_sha256": "d2133ca94632701c94c7d2b4e0411a3a806a7ed54275cf480c7c5fcee7a5828a"
+        },
+        "quantiles": [
+          0.5,
+          0.6,
+          0.7
+        ],
+        "cutoffs": [
+          1596125305987,
+          1596462634940,
+          1596871676367
+        ],
+        "time_ranges": {
+          "history": [
+            1593816630434,
+            1596125305987
+          ],
+          "valid": [
+            1596125311442,
+            1596462632505
+          ],
+          "test": [
+            1596462638594,
+            1596871646175
+          ]
+        },
+        "event_counts": {
+          "history": 104783,
+          "valid": 20956,
+          "test": 20956
+        },
+        "excluded_later_events": 62870,
+        "sources": {
+          "experiments/planning_followup/test_kernel.py": "4c050bcc780557cf6376c2a69d7db5c5ea9ff30a262b52646993c19ac220b682",
+          "experiments/planning_followup/run_static.py": "ddfce1a2598b1ec03ed552725f737360d69aa105c000ce5b1a66e445db52c522",
+          "experiments/planning_followup/fit.py": "5160debd3209ca66d3add5ff2657719c09a4444e2989ff7b0ee60de1ef9cf0bd",
+          "experiments/planning_followup/shared.py": "bad22ea68998cb1464a65d833471d179ace7ae50add808f46b07635c2d47e9d4",
+          "experiments/planning_followup/launch.py": "1624fe8ef1510732b1c8a642e258c4c6c8bf009a110617f279719762f1c1a1c4",
+          "experiments/planning_followup/kernel.py": "e573faeb82ecd30e8220652990966d2ebf417615f01c29c34b577ab10474733e",
+          "experiments/planning_followup/prepare_rolling.py": "da6ec2dd05ce65ea045278ee412d51b546afc942e340954f8063a4edd04dda04",
+          "experiments/planning_gain/backend.py": "411c3edd5a4efdf25838e01ec883749cab24fe30e5dac14c680f6513061850eb",
+          "experiments/planning_gain/train.py": "85e8dbb7bf5527243dd8d7cc767188006f8108bd57738f50d0055e405ffa379e",
+          "experiments/planning_gain/planners.py": "50a17127cd4143868e99cbf98252908194bb54ea95cd30fc09a3666c545f5108",
+          "experiments/archive_comparison/common.py": "c807b21774befe484b57ad55512cab8fee90da07f719d8d55f99cf0fa31ec886",
+          "experiments/archive_comparison/matched.py": "553344420d07c136e0813a3f89916fa976dc9640953053e4535da038614ae558",
+          "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+          "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+        },
+        "targets": "all distinct heldout positives; no target removal for cold/seen items"
+      }
+    },
+    "KuaiRec_W2": {
+      "manifest_sha256": "d1a04514d68dbd97357898de9b67ede5aeacaf863c1869ac0d75c4f504e0a7b7",
+      "n_files": 16,
+      "metadata": {
+        "dataset": "KuaiRec",
+        "protocol": "W2",
+        "condition": "KuaiRec_W2",
+        "n_users": 1411,
+        "n_items": 3270,
+        "candidate_items": 2571,
+        "eligible": {
+          "valid": 1332,
+          "test": 1318
+        },
+        "source": {
+          "path": "/root/work/mf-mdp-h6/data/KuaiRec/data/small_matrix.csv",
+          "sha256": "6b601cd38b2600d8734b4aede309ad73d1e201fdc4bd76d4bc7d2534793d7d15",
+          "matrix": "small",
+          "positive": "watch_ratio>2",
+          "raw_rows": 4676570,
+          "positive_rows_before_time_filter": 217175,
+          "excluded_missing_time": 7610,
+          "time": "original timestamp, retained at millisecond precision",
+          "article_matrix_and_threshold": "unspecified",
+          "condition": "KuaiRec_small_gt2",
+          "preparer_sha256": "d2133ca94632701c94c7d2b4e0411a3a806a7ed54275cf480c7c5fcee7a5828a"
+        },
+        "quantiles": [
+          0.7,
+          0.8,
+          0.9
+        ],
+        "cutoffs": [
+          1596871676367,
+          1597450719130,
+          1598087312237
+        ],
+        "time_ranges": {
+          "history": [
+            1593816630434,
+            1596871646175
+          ],
+          "valid": [
+            1596871683916,
+            1597450710519
+          ],
+          "test": [
+            1597450753574,
+            1598087287164
+          ]
+        },
+        "event_counts": {
+          "history": 146695,
+          "valid": 20957,
+          "test": 20956
+        },
+        "excluded_later_events": 20957,
+        "sources": {
+          "experiments/planning_followup/test_kernel.py": "4c050bcc780557cf6376c2a69d7db5c5ea9ff30a262b52646993c19ac220b682",
+          "experiments/planning_followup/run_static.py": "ddfce1a2598b1ec03ed552725f737360d69aa105c000ce5b1a66e445db52c522",
+          "experiments/planning_followup/fit.py": "5160debd3209ca66d3add5ff2657719c09a4444e2989ff7b0ee60de1ef9cf0bd",
+          "experiments/planning_followup/shared.py": "bad22ea68998cb1464a65d833471d179ace7ae50add808f46b07635c2d47e9d4",
+          "experiments/planning_followup/launch.py": "1624fe8ef1510732b1c8a642e258c4c6c8bf009a110617f279719762f1c1a1c4",
+          "experiments/planning_followup/kernel.py": "e573faeb82ecd30e8220652990966d2ebf417615f01c29c34b577ab10474733e",
+          "experiments/planning_followup/prepare_rolling.py": "da6ec2dd05ce65ea045278ee412d51b546afc942e340954f8063a4edd04dda04",
+          "experiments/planning_gain/backend.py": "411c3edd5a4efdf25838e01ec883749cab24fe30e5dac14c680f6513061850eb",
+          "experiments/planning_gain/train.py": "85e8dbb7bf5527243dd8d7cc767188006f8108bd57738f50d0055e405ffa379e",
+          "experiments/planning_gain/planners.py": "50a17127cd4143868e99cbf98252908194bb54ea95cd30fc09a3666c545f5108",
+          "experiments/archive_comparison/common.py": "c807b21774befe484b57ad55512cab8fee90da07f719d8d55f99cf0fa31ec886",
+          "experiments/archive_comparison/matched.py": "553344420d07c136e0813a3f89916fa976dc9640953053e4535da038614ae558",
+          "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+          "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+        },
+        "targets": "all distinct heldout positives; no target removal for cold/seen items"
+      }
+    },
+    "ML-1M_W2": {
+      "manifest_sha256": "dd4d86efe45cfbf5805cb108b65a89252d3eb0c711f8546ae9845a62ef2c15c5",
+      "n_files": 16,
+      "metadata": {
+        "dataset": "ML-1M",
+        "protocol": "W2",
+        "condition": "ML-1M_W2",
+        "n_users": 6038,
+        "n_items": 3533,
+        "candidate_items": 3441,
+        "eligible": {
+          "valid": 368,
+          "test": 375
+        },
+        "source": {
+          "path": "/root/work/mf-mdp-h3/data/ml-1m/ratings.dat",
+          "sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+          "positive": "rating>=4"
+        },
+        "quantiles": [
+          0.7,
+          0.8,
+          0.9
+        ],
+        "cutoffs": [
+          974841671,
+          975700915,
+          977938855
+        ],
+        "time_ranges": {
+          "history": [
+            956703932,
+            974841671
+          ],
+          "valid": [
+            974841672,
+            975700915
+          ],
+          "test": [
+            975700939,
+            977938855
+          ]
+        },
+        "event_counts": {
+          "history": 402699,
+          "valid": 57527,
+          "test": 57527
+        },
+        "excluded_later_events": 57528,
+        "sources": {
+          "experiments/planning_followup/test_kernel.py": "4c050bcc780557cf6376c2a69d7db5c5ea9ff30a262b52646993c19ac220b682",
+          "experiments/planning_followup/run_static.py": "ddfce1a2598b1ec03ed552725f737360d69aa105c000ce5b1a66e445db52c522",
+          "experiments/planning_followup/fit.py": "5160debd3209ca66d3add5ff2657719c09a4444e2989ff7b0ee60de1ef9cf0bd",
+          "experiments/planning_followup/shared.py": "bad22ea68998cb1464a65d833471d179ace7ae50add808f46b07635c2d47e9d4",
+          "experiments/planning_followup/launch.py": "1624fe8ef1510732b1c8a642e258c4c6c8bf009a110617f279719762f1c1a1c4",
+          "experiments/planning_followup/kernel.py": "e573faeb82ecd30e8220652990966d2ebf417615f01c29c34b577ab10474733e",
+          "experiments/planning_followup/prepare_rolling.py": "da6ec2dd05ce65ea045278ee412d51b546afc942e340954f8063a4edd04dda04",
+          "experiments/planning_gain/backend.py": "411c3edd5a4efdf25838e01ec883749cab24fe30e5dac14c680f6513061850eb",
+          "experiments/planning_gain/train.py": "85e8dbb7bf5527243dd8d7cc767188006f8108bd57738f50d0055e405ffa379e",
+          "experiments/planning_gain/planners.py": "50a17127cd4143868e99cbf98252908194bb54ea95cd30fc09a3666c545f5108",
+          "experiments/archive_comparison/common.py": "c807b21774befe484b57ad55512cab8fee90da07f719d8d55f99cf0fa31ec886",
+          "experiments/archive_comparison/matched.py": "553344420d07c136e0813a3f89916fa976dc9640953053e4535da038614ae558",
+          "src/mf_mdp/mdp.py": "fb3d08e64818a6825febff721d268cf113e921ff0981aadfad44c588b75a4a0d",
+          "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41"
+        },
+        "targets": "all distinct heldout positives; no target removal for cold/seen items"
+      }
+    }
+  },
+  "factors": {
+    "/root/work/mf-mdp-planning-gain/outputs/planning_20261217/KuaiRec_LLN_fit_seed2/best_factors.npy": {
+      "sha256": "d6eefe5e7d69340d053934a5e9f4281c05d60f769142d91f493d841147d5982f",
+      "cold_items": 14,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-gain/outputs/training_20261217/KuaiRec_GTS_profile2/best_factors.npy": {
+      "sha256": "a6391bfc8cc29ba206c664e0711f4512aae961d265767be99a707196d98461b7",
+      "cold_items": 391,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-gain/outputs/training_20261217/ML-1M_LLN_profile1/best_factors.npy": {
+      "sha256": "6c723d2a54e714ee903eb7209f505c664628c98e2928108e877f84a775e5dd29",
+      "cold_items": 31,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-gain/outputs/training_20261217/ML-1M_GTS_profile1/best_factors.npy": {
+      "sha256": "5a388b622168cb7432c9dbadd2cee78e5e5143fe17664bd2121a0a4bdda51865",
+      "cold_items": 65,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-gain/outputs/planning_20261217/ML-1M_LLN_fit_seed1/best_factors.npy": {
+      "sha256": "816cc54f9b5165f85fb967ede394c611c23511de610ceb402bf8d9f442efed6a",
+      "cold_items": 31,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-gain/outputs/planning_20261217/KuaiRec_LLN_fit_seed1/best_factors.npy": {
+      "sha256": "5c42e60a9c9da03947626d5923735b95a28fbf5fcdb9b4db3a2f6995bbf541e8",
+      "cold_items": 14,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-gain/outputs/planning_20261217/KuaiRec_GTS_fit_seed1/best_factors.npy": {
+      "sha256": "2017c69ddb20b381299d1145d88ebf7f87e07af6e753150e60fd89b0d7014994",
+      "cold_items": 391,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-gain/outputs/training_20261217/KuaiRec_LLN_profile5/best_factors.npy": {
+      "sha256": "78bc28cec21afb4bcdf21f08a0608d30adab416e70fc90d7bda242eadbfeb839",
+      "cold_items": 14,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-gain/outputs/planning_20261217/ML-1M_GTS_fit_seed1/best_factors.npy": {
+      "sha256": "06ba110631f19fe59163dace0f0ebc1d2674dcb95cf8682984e1dbc77fc52607",
+      "cold_items": 65,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-gain/outputs/planning_20261217/ML-1M_LLN_fit_seed2/best_factors.npy": {
+      "sha256": "fc600555df870ec36a07346511209b40671edc0071429c22e4512defe27291c2",
+      "cold_items": 31,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-gain/outputs/planning_20261217/ML-1M_GTS_fit_seed2/best_factors.npy": {
+      "sha256": "5d52440d83f066e9131891cc1e8f0b35a531dc31ddcee41cb672afa0a78533ba",
+      "cold_items": 65,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-gain/outputs/planning_20261217/KuaiRec_GTS_fit_seed2/best_factors.npy": {
+      "sha256": "ca7e68842b4471ee0c6448de214bc0eff945cadcb73ebf45cf656d6c22c4bd25",
+      "cold_items": 391,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-followup/outputs/rolling/ML-1M_W1_fit_seed1/best_factors.npy": {
+      "sha256": "55d65a2937c5c2d544f77706deb9d7709434cd70451288ffd70efe8f5bb13b10",
+      "cold_items": 174,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-followup/outputs/rolling/KuaiRec_W1_fit_seed1/best_factors.npy": {
+      "sha256": "ef5998be80ea8e20f813c0d6c4d0df9cc5e60d5eb75e4cd33b3f74942d132e4b",
+      "cold_items": 1355,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-followup/outputs/rolling/KuaiRec_W2_profile1/best_factors.npy": {
+      "sha256": "85ed38c51228e2fd91714463c312e1166c316da04bbb808135fd6eeab4fb9a7d",
+      "cold_items": 699,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-followup/outputs/rolling/KuaiRec_W1_fit_seed2/best_factors.npy": {
+      "sha256": "520c62e695aedd7392271f7ae9c956936fd465f197ea3605eaeefbf2c45a408a",
+      "cold_items": 1355,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-followup/outputs/rolling/ML-1M_W2_profile2/best_factors.npy": {
+      "sha256": "1ddce1f02d81b0d543d9fdb81752dd9d8d2339073e84e9ee7f0f2ae6ed496f18",
+      "cold_items": 92,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-followup/outputs/rolling/ML-1M_W1_profile1/best_factors.npy": {
+      "sha256": "093bf388d90f897dc1dea580c4261d29167f44f21ad175b8fe8fe7e11a8de3b7",
+      "cold_items": 174,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-followup/outputs/rolling/KuaiRec_W2_fit_seed1/best_factors.npy": {
+      "sha256": "38873cb92011058e10bc89ccda94169675284d83f826d453e54e49c447c5f0f0",
+      "cold_items": 699,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-followup/outputs/rolling/ML-1M_W2_fit_seed1/best_factors.npy": {
+      "sha256": "3dc53b2df171ba37879ee586fcb1bd4e08f0ecc0c4bcdf646f2e9ed25b10f251",
+      "cold_items": 92,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-followup/outputs/rolling/ML-1M_W1_profile3/best_factors.npy": {
+      "sha256": "170366f7564e1c3d0aef857115237089f0ef4873c52d627163d60a1f6746b89d",
+      "cold_items": 174,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-followup/outputs/rolling/ML-1M_W1_profile2/best_factors.npy": {
+      "sha256": "028cda6666b25606d028562b791da5ea4bd9daee2805a9e753782ab3d53e8bec",
+      "cold_items": 174,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-followup/outputs/rolling/ML-1M_W1_profile0/best_factors.npy": {
+      "sha256": "01bf404b415305b5b20d8d07155e46a036d6594a59d80ddf2b81f0dc0c2fcaba",
+      "cold_items": 174,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-followup/outputs/rolling/KuaiRec_W2_fit_seed2/best_factors.npy": {
+      "sha256": "688360c9c74664df8cbc3ecdcb3e5ec3618d945de942a7e1172c8bccc9654232",
+      "cold_items": 699,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-followup/outputs/rolling/ML-1M_W2_profile3/best_factors.npy": {
+      "sha256": "638e9175cbf8e9558f2a0adae5caa797fecbcae47922d62fcde3e202d12a65b6",
+      "cold_items": 92,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-followup/outputs/rolling/ML-1M_W2_profile1/best_factors.npy": {
+      "sha256": "393ed1e93816dbde4acd7ce1d58d299a4b473fde634d1847cbab6c1f204e1d41",
+      "cold_items": 92,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-followup/outputs/rolling/KuaiRec_W1_profile1/best_factors.npy": {
+      "sha256": "63208685de2188adf24c895b3079ba0d5f10b8fb8c1fbba2447853a4e7538edf",
+      "cold_items": 1355,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-followup/outputs/rolling/KuaiRec_W2_profile0/best_factors.npy": {
+      "sha256": "2731ae6d43493c512fbaadec1690fe3d347a5185078312eac9a27c2925d3fb8e",
+      "cold_items": 699,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-followup/outputs/rolling/ML-1M_W2_profile0/best_factors.npy": {
+      "sha256": "85e662dd0c88d5d889bf0b2aa81cb50ab24819a82cdeaf379b88da47bfc79915",
+      "cold_items": 92,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-followup/outputs/rolling/KuaiRec_W2_profile3/best_factors.npy": {
+      "sha256": "ff0be4c5da78c8eca6bf56ad2e85822e61b9fdf0b7c89077036cca0a6a23e82c",
+      "cold_items": 699,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-followup/outputs/rolling/ML-1M_W2_fit_seed2/best_factors.npy": {
+      "sha256": "467ce6cfaff9319732811186a1dc7c9ea4732fc7d608a8774f5ef788d74298eb",
+      "cold_items": 92,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-followup/outputs/rolling/KuaiRec_W2_profile2/best_factors.npy": {
+      "sha256": "63ba4737490accf1001facda090a007e4d7a5a234d7b37b412685f5c3d512f3f",
+      "cold_items": 699,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-followup/outputs/rolling/ML-1M_W1_fit_seed2/best_factors.npy": {
+      "sha256": "fbd7bd70902a0ecce669a7f288cfbd72c6ddc4c7dd259248b0047dc9f710e8e4",
+      "cold_items": 174,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-followup/outputs/rolling/KuaiRec_W1_profile0/best_factors.npy": {
+      "sha256": "a3872baeb9ff01f548d2f6ac30c8ca6ac1f8bafcbd72c08a6d03072b6a76bca6",
+      "cold_items": 1355,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-followup/outputs/rolling/KuaiRec_W1_profile3/best_factors.npy": {
+      "sha256": "c5c63da68f6c6d1c2a479b26ad7b5f30ba7883c7f2eea29e12bcc9abc43052f0",
+      "cold_items": 1355,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-followup/outputs/rolling/KuaiRec_W1_profile2/best_factors.npy": {
+      "sha256": "bc7a10130281a6af64bd9122e9a38c1c63f63b02a94bc02dc380cc0775e8ff36",
+      "cold_items": 1355,
+      "max_cold_factor": 0.0
+    }
+  },
+  "numerical_checks": [
+    {
+      "job": "KuaiRec_W1_fit_seed1",
+      "epoch": 1,
+      "max_residual": 5.312971382795348e-07,
+      "relative_loss_discrepancy": 1.8927662303503746e-07
+    },
+    {
+      "job": "KuaiRec_W2_profile1",
+      "epoch": 10,
+      "max_residual": 3.097020730598825e-07,
+      "relative_loss_discrepancy": 3.4031602037974084e-07
+    },
+    {
+      "job": "KuaiRec_W2_profile1",
+      "epoch": 80,
+      "max_residual": 3.5116622421015623e-07,
+      "relative_loss_discrepancy": 3.1559469572970747e-07
+    },
+    {
+      "job": "KuaiRec_W1_fit_seed2",
+      "epoch": 1,
+      "max_residual": 5.37764988681085e-07,
+      "relative_loss_discrepancy": 1.8179858468501442e-07
+    },
+    {
+      "job": "ML-1M_W2_profile2",
+      "epoch": 10,
+      "max_residual": 9.323369366218798e-07,
+      "relative_loss_discrepancy": 2.9288382864255324e-07
+    },
+    {
+      "job": "ML-1M_W2_profile2",
+      "epoch": 80,
+      "max_residual": 1.425581349760391e-06,
+      "relative_loss_discrepancy": 1.0416705726213439e-06
+    },
+    {
+      "job": "ML-1M_W1_profile1",
+      "epoch": 10,
+      "max_residual": 7.013768884679898e-07,
+      "relative_loss_discrepancy": 2.0657201870532724e-07
+    },
+    {
+      "job": "ML-1M_W1_profile1",
+      "epoch": 80,
+      "max_residual": 5.476793275642777e-07,
+      "relative_loss_discrepancy": 5.597991676125832e-07
+    },
+    {
+      "job": "ML-1M_W2_fit_seed1",
+      "epoch": 1,
+      "max_residual": 9.68391544392881e-07,
+      "relative_loss_discrepancy": 3.693029226414982e-07
+    },
+    {
+      "job": "ML-1M_W1_profile3",
+      "epoch": 10,
+      "max_residual": 2.3617611581442546e-07,
+      "relative_loss_discrepancy": 1.3392117014810931e-06
+    },
+    {
+      "job": "ML-1M_W1_profile3",
+      "epoch": 80,
+      "max_residual": 2.2975504109163994e-07,
+      "relative_loss_discrepancy": 4.492827132986892e-07
+    },
+    {
+      "job": "ML-1M_W1_profile2",
+      "epoch": 10,
+      "max_residual": 7.922238888376381e-07,
+      "relative_loss_discrepancy": 3.347110817786452e-08
+    },
+    {
+      "job": "ML-1M_W1_profile2",
+      "epoch": 80,
+      "max_residual": 6.157344399698831e-07,
+      "relative_loss_discrepancy": 1.13051954229536e-06
+    },
+    {
+      "job": "KuaiRec_W2_fit_seed2",
+      "epoch": 1,
+      "max_residual": 5.157367431935704e-07,
+      "relative_loss_discrepancy": 2.980161113603445e-07
+    },
+    {
+      "job": "ML-1M_W1_profile0",
+      "epoch": 10,
+      "max_residual": 5.065148263797297e-07,
+      "relative_loss_discrepancy": 3.5389225689018264e-07
+    },
+    {
+      "job": "ML-1M_W1_profile0",
+      "epoch": 80,
+      "max_residual": 5.74239323059392e-07,
+      "relative_loss_discrepancy": 9.453932578842312e-07
+    },
+    {
+      "job": "ML-1M_W2_profile3",
+      "epoch": 10,
+      "max_residual": 2.385992977126129e-07,
+      "relative_loss_discrepancy": 4.39044878252316e-05
+    },
+    {
+      "job": "ML-1M_W2_profile3",
+      "epoch": 80,
+      "max_residual": 2.535225859949855e-07,
+      "relative_loss_discrepancy": 0.0001064374103419399
+    },
+    {
+      "job": "KuaiRec_W2_fit_seed1",
+      "epoch": 1,
+      "max_residual": 3.770454728597097e-07,
+      "relative_loss_discrepancy": 7.695984927202443e-09
+    },
+    {
+      "job": "KuaiRec_W2_profile0",
+      "epoch": 10,
+      "max_residual": 2.1115448710839288e-07,
+      "relative_loss_discrepancy": 7.18952776499951e-09
+    },
+    {
+      "job": "KuaiRec_W2_profile0",
+      "epoch": 80,
+      "max_residual": 3.667176076789554e-07,
+      "relative_loss_discrepancy": 4.721188451916728e-07
+    },
+    {
+      "job": "ML-1M_W2_profile0",
+      "epoch": 10,
+      "max_residual": 3.570452656371866e-07,
+      "relative_loss_discrepancy": 8.048842825300652e-07
+    },
+    {
+      "job": "ML-1M_W2_profile0",
+      "epoch": 80,
+      "max_residual": 7.299876131918406e-07,
+      "relative_loss_discrepancy": 1.8106540312947898e-07
+    },
+    {
+      "job": "KuaiRec_W2_profile3",
+      "epoch": 10,
+      "max_residual": 1.4563472620344604e-07,
+      "relative_loss_discrepancy": 3.197689718689765e-07
+    },
+    {
+      "job": "KuaiRec_W2_profile3",
+      "epoch": 80,
+      "max_residual": 1.5189427372536459e-07,
+      "relative_loss_discrepancy": 1.1551731349994869e-07
+    },
+    {
+      "job": "ML-1M_W2_fit_seed2",
+      "epoch": 1,
+      "max_residual": 8.13700823993182e-07,
+      "relative_loss_discrepancy": 3.3409220657175667e-07
+    },
+    {
+      "job": "KuaiRec_W1_profile1",
+      "epoch": 10,
+      "max_residual": 3.793922890958431e-07,
+      "relative_loss_discrepancy": 1.1213684982700081e-08
+    },
+    {
+      "job": "KuaiRec_W1_profile1",
+      "epoch": 80,
+      "max_residual": 3.5796553266468297e-07,
+      "relative_loss_discrepancy": 8.662320149693057e-08
+    },
+    {
+      "job": "KuaiRec_W2_profile2",
+      "epoch": 10,
+      "max_residual": 2.9051794503867404e-07,
+      "relative_loss_discrepancy": 5.357107963554421e-07
+    },
+    {
+      "job": "KuaiRec_W2_profile2",
+      "epoch": 80,
+      "max_residual": 2.8169963472695616e-07,
+      "relative_loss_discrepancy": 2.0257122520613845e-07
+    },
+    {
+      "job": "ML-1M_W1_fit_seed1",
+      "epoch": 1,
+      "max_residual": 1.1433587523519892e-06,
+      "relative_loss_discrepancy": 1.1064772860852876e-06
+    },
+    {
+      "job": "ML-1M_W1_fit_seed2",
+      "epoch": 1,
+      "max_residual": 1.0632230376048112e-06,
+      "relative_loss_discrepancy": 4.808056031458894e-07
+    },
+    {
+      "job": "ML-1M_W2_profile1",
+      "epoch": 10,
+      "max_residual": 7.072128938552062e-07,
+      "relative_loss_discrepancy": 2.1800809133873852e-07
+    },
+    {
+      "job": "ML-1M_W2_profile1",
+      "epoch": 80,
+      "max_residual": 8.484053998526936e-07,
+      "relative_loss_discrepancy": 3.6476539874970774e-07
+    },
+    {
+      "job": "KuaiRec_W1_profile0",
+      "epoch": 10,
+      "max_residual": 3.2036504230246844e-07,
+      "relative_loss_discrepancy": 9.52264686207398e-08
+    },
+    {
+      "job": "KuaiRec_W1_profile0",
+      "epoch": 80,
+      "max_residual": 3.688626747504619e-07,
+      "relative_loss_discrepancy": 3.90714985844371e-07
+    },
+    {
+      "job": "KuaiRec_W1_profile3",
+      "epoch": 10,
+      "max_residual": 1.798979339399103e-07,
+      "relative_loss_discrepancy": 2.115981859731814e-06
+    },
+    {
+      "job": "KuaiRec_W1_profile3",
+      "epoch": 80,
+      "max_residual": 2.0414116897263023e-07,
+      "relative_loss_discrepancy": 5.510515673084984e-07
+    },
+    {
+      "job": "KuaiRec_W1_profile2",
+      "epoch": 10,
+      "max_residual": 3.208243289039572e-07,
+      "relative_loss_discrepancy": 3.959196387901882e-07
+    },
+    {
+      "job": "KuaiRec_W1_profile2",
+      "epoch": 80,
+      "max_residual": 3.596746796027865e-07,
+      "relative_loss_discrepancy": 1.6517287878944794e-07
+    }
+  ],
+  "prior_series_exact_ranking_parity_rows": 4800
+}

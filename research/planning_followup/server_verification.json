@@ -1,0 +1,14 @@
+{
+  "partial": false,
+  "hashes": 546,
+  "ranking_rows": 639607,
+  "source_records": 388,
+  "jobs": {
+    "expanded": 16,
+    "rolling": 41,
+    "search": 8
+  },
+  "pool_control_jobs": 6,
+  "test_jobs": 30,
+  "summarizer_sha256": "d8eafd44fb4fd04ee762c80fbd8e37ee9c82824d1580616d074985639d90ccf7"
+}

@@ -17,7 +17,7 @@ def main():
             marker=ROOT/'outputs'/track/'exit_code'
             while not marker.exists():time.sleep(10)
             assert marker.read_text().strip()=='0',track
-        for name,args in [('audit',[]),('summarize',['--input','outputs','--output','research/planning_followup']),
+        for name,args in [('pool_controls',[]),('audit',[]),('summarize',['--input','outputs','--output','research/planning_followup']),
                           ('render',['--report','research/planning_followup'])]:
             start=time.monotonic()
             with (out/(name+'.log')).open('w') as log:
