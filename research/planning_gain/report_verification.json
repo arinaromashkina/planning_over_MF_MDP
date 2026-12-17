@@ -1,0 +1,13 @@
+{
+  "table_metric_cells_checked": 96,
+  "findings_method_pairs_checked": 28,
+  "findings_baseline_cells_checked": 12,
+  "math_tests_passed": 4,
+  "numerical_checkpoints": 90,
+  "artifacts": {
+    "findings_ru.md": "0d019b3470a0690df11e5e2869680e466bee2e1fabd93a073ebfb5d9cabceac5",
+    "tables_ru.md": "e3b8d293e4869770342790e711bee6b9fdebbcec59ccee285ea86956f1ed0352",
+    "learning_curves.png": "af12916272d517e42dfb1b685226f5358410dc27feba1f62b13db443a3a6f250",
+    "learning_curves.pdf": "8a4c11d117245c722cc373d1a921c2128f01bc2f25005d0fd5b586dc32a929ad"
+  }
+}

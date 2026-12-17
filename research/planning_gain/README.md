@@ -1,5 +1,8 @@
 # Stronger MF and useful planning
 
+[Findings in Russian](findings_ru.md) · [Full comparison tables](tables_ru.md) ·
+[Learning curves](learning_curves.pdf)
+
 The owner explicitly changes the objective: investigate poor static-dot quality
 and seek an honest planning gain without waiting for unavailable author settings.
 The [registered protocol](PROTOCOL.md) separates convergence, representation
@@ -102,6 +105,10 @@ Recall/nDCG, verifies validation argmax choices and exact same user/target pairs
 across methods and seeds. Paired bootstrap averages seeds per user before10000
 resamples. There is no multiple-comparison correction. Latency is diagnostic
 CPU wall time, excludes profile construction and is not a deployment benchmark.
+
+The server audit additionally checks every prepared-input file against its manifest,
+records shared source hashes, and computes the attainable metric ceiling on the
+new test cohorts. These coverage diagnostics do not enter model selection.
 
 The H14 processes encountered running were reversibly SIGSTOP-paused under the
 owner's earlier instruction. PID/start-time identities are saved in server

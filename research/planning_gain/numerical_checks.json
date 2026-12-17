@@ -1,0 +1,546 @@
+{
+  "checkpoints": [
+    {
+      "job": "VK_UP_GTS_profile0",
+      "epoch": 10,
+      "max_sampled_residual": 2.688492346287488e-07,
+      "relative_loss_discrepancy": 5.530540832244661e-07
+    },
+    {
+      "job": "VK_UP_GTS_profile0",
+      "epoch": 80,
+      "max_sampled_residual": 2.8655697969716025e-07,
+      "relative_loss_discrepancy": 1.3437527452478125e-07
+    },
+    {
+      "job": "ML-1M_LLN_profile1",
+      "epoch": 10,
+      "max_sampled_residual": 8.148097450030721e-07,
+      "relative_loss_discrepancy": 8.325066138706881e-07
+    },
+    {
+      "job": "ML-1M_LLN_profile1",
+      "epoch": 80,
+      "max_sampled_residual": 8.342060364804965e-07,
+      "relative_loss_discrepancy": 1.4956887524652206e-07
+    },
+    {
+      "job": "ML-1M_LLN_profile7",
+      "epoch": 10,
+      "max_sampled_residual": 1.5984582474956181e-06,
+      "relative_loss_discrepancy": 1.931415707364353e-06
+    },
+    {
+      "job": "ML-1M_LLN_profile7",
+      "epoch": 80,
+      "max_sampled_residual": 1.1011080924096644e-06,
+      "relative_loss_discrepancy": 2.5635323365580337e-07
+    },
+    {
+      "job": "KuaiRec_GTS_profile1",
+      "epoch": 10,
+      "max_sampled_residual": 3.5535449173991563e-07,
+      "relative_loss_discrepancy": 5.125326702032687e-07
+    },
+    {
+      "job": "KuaiRec_GTS_profile1",
+      "epoch": 80,
+      "max_sampled_residual": 4.418969651499424e-07,
+      "relative_loss_discrepancy": 5.474916390557993e-08
+    },
+    {
+      "job": "ML-1M_GTS_profile7",
+      "epoch": 10,
+      "max_sampled_residual": 1.244718190368338e-06,
+      "relative_loss_discrepancy": 2.021148202330999e-06
+    },
+    {
+      "job": "ML-1M_GTS_profile7",
+      "epoch": 80,
+      "max_sampled_residual": 7.645294222689473e-07,
+      "relative_loss_discrepancy": 1.5091269389617605e-07
+    },
+    {
+      "job": "ML-1M_GTS_profile1",
+      "epoch": 10,
+      "max_sampled_residual": 5.836621776627562e-07,
+      "relative_loss_discrepancy": 8.137484049020307e-07
+    },
+    {
+      "job": "ML-1M_GTS_profile1",
+      "epoch": 80,
+      "max_sampled_residual": 7.545561562799816e-07,
+      "relative_loss_discrepancy": 3.0631472422473706e-08
+    },
+    {
+      "job": "ML-1M_GTS_profile0",
+      "epoch": 10,
+      "max_sampled_residual": 7.034029255751802e-07,
+      "relative_loss_discrepancy": 3.744233151817331e-07
+    },
+    {
+      "job": "ML-1M_GTS_profile0",
+      "epoch": 80,
+      "max_sampled_residual": 8.76046138019643e-07,
+      "relative_loss_discrepancy": 6.878250538951957e-08
+    },
+    {
+      "job": "KuaiRec_GTS_profile5",
+      "epoch": 10,
+      "max_sampled_residual": 2.2009746302056366e-07,
+      "relative_loss_discrepancy": 2.630626521784469e-07
+    },
+    {
+      "job": "KuaiRec_GTS_profile5",
+      "epoch": 80,
+      "max_sampled_residual": 2.407487446454418e-07,
+      "relative_loss_discrepancy": 2.9782883164327357e-07
+    },
+    {
+      "job": "YAMBDA_GTS_profile0",
+      "epoch": 10,
+      "max_sampled_residual": 6.49383709660459e-07,
+      "relative_loss_discrepancy": 4.980812449011563e-07
+    },
+    {
+      "job": "YAMBDA_GTS_profile0",
+      "epoch": 80,
+      "max_sampled_residual": 6.468579462855973e-07,
+      "relative_loss_discrepancy": 1.5521420443001535e-06
+    },
+    {
+      "job": "KuaiRec_LLN_profile0",
+      "epoch": 10,
+      "max_sampled_residual": 2.220913369797605e-07,
+      "relative_loss_discrepancy": 1.7869791711995947e-07
+    },
+    {
+      "job": "KuaiRec_LLN_profile0",
+      "epoch": 80,
+      "max_sampled_residual": 4.7538219330279376e-07,
+      "relative_loss_discrepancy": 4.382913564483251e-07
+    },
+    {
+      "job": "ML-1M_GTS_profile3",
+      "epoch": 10,
+      "max_sampled_residual": 1.3827769239311886e-06,
+      "relative_loss_discrepancy": 3.057060149488195e-05
+    },
+    {
+      "job": "ML-1M_GTS_profile3",
+      "epoch": 80,
+      "max_sampled_residual": 8.772129627291059e-07,
+      "relative_loss_discrepancy": 2.232607508868269e-05
+    },
+    {
+      "job": "KuaiRec_LLN_profile2",
+      "epoch": 10,
+      "max_sampled_residual": 2.3524006975977002e-07,
+      "relative_loss_discrepancy": 5.5939776184910295e-08
+    },
+    {
+      "job": "KuaiRec_LLN_profile2",
+      "epoch": 80,
+      "max_sampled_residual": 2.3718431208035562e-07,
+      "relative_loss_discrepancy": 3.1443844382269993e-07
+    },
+    {
+      "job": "KuaiRec_GTS_profile6",
+      "epoch": 10,
+      "max_sampled_residual": 1.710559592902445e-07,
+      "relative_loss_discrepancy": 4.3364781036621207e-07
+    },
+    {
+      "job": "KuaiRec_GTS_profile6",
+      "epoch": 80,
+      "max_sampled_residual": 1.5137593503549496e-07,
+      "relative_loss_discrepancy": 9.404176475393838e-08
+    },
+    {
+      "job": "ML-1M_LLN_profile3",
+      "epoch": 10,
+      "max_sampled_residual": 1.0842449594009435e-06,
+      "relative_loss_discrepancy": 5.74684743095921e-06
+    },
+    {
+      "job": "ML-1M_LLN_profile3",
+      "epoch": 80,
+      "max_sampled_residual": 8.416013329978745e-07,
+      "relative_loss_discrepancy": 7.207637844731509e-05
+    },
+    {
+      "job": "ML-1M_GTS_profile2",
+      "epoch": 10,
+      "max_sampled_residual": 7.283561758206507e-07,
+      "relative_loss_discrepancy": 4.1293809650463647e-07
+    },
+    {
+      "job": "ML-1M_GTS_profile2",
+      "epoch": 80,
+      "max_sampled_residual": 1.5985354882113146e-06,
+      "relative_loss_discrepancy": 2.820024314262902e-07
+    },
+    {
+      "job": "KuaiRec_LLN_profile7",
+      "epoch": 10,
+      "max_sampled_residual": 5.376716424866488e-07,
+      "relative_loss_discrepancy": 3.159234080774996e-07
+    },
+    {
+      "job": "KuaiRec_LLN_profile7",
+      "epoch": 80,
+      "max_sampled_residual": 2.2009742304586343e-07,
+      "relative_loss_discrepancy": 4.335373800007067e-07
+    },
+    {
+      "job": "ML-1M_LLN_profile0",
+      "epoch": 10,
+      "max_sampled_residual": 5.369714134919921e-07,
+      "relative_loss_discrepancy": 2.1739548286169696e-07
+    },
+    {
+      "job": "ML-1M_LLN_profile0",
+      "epoch": 80,
+      "max_sampled_residual": 5.848277385320161e-07,
+      "relative_loss_discrepancy": 5.856549134321345e-07
+    },
+    {
+      "job": "ML-1M_LLN_profile8",
+      "epoch": 10,
+      "max_sampled_residual": 1.7772723270028816e-06,
+      "relative_loss_discrepancy": 0.0003484798714535242
+    },
+    {
+      "job": "ML-1M_LLN_profile8",
+      "epoch": 80,
+      "max_sampled_residual": 6.445329788715434e-05,
+      "relative_loss_discrepancy": 7.536565878837045e-05
+    },
+    {
+      "job": "KuaiRec_GTS_profile7",
+      "epoch": 10,
+      "max_sampled_residual": 5.151342281577101e-07,
+      "relative_loss_discrepancy": 4.0858553804690084e-07
+    },
+    {
+      "job": "KuaiRec_GTS_profile7",
+      "epoch": 80,
+      "max_sampled_residual": 2.798635812411385e-07,
+      "relative_loss_discrepancy": 2.629457015341698e-07
+    },
+    {
+      "job": "YAMBDA_LLN_profile0",
+      "epoch": 10,
+      "max_sampled_residual": 4.6323099199687413e-07,
+      "relative_loss_discrepancy": 7.861200083053465e-07
+    },
+    {
+      "job": "YAMBDA_LLN_profile0",
+      "epoch": 80,
+      "max_sampled_residual": 4.867980132238052e-07,
+      "relative_loss_discrepancy": 8.527373520293117e-07
+    },
+    {
+      "job": "ML-1M_LLN_profile5",
+      "epoch": 10,
+      "max_sampled_residual": 2.57711314037377e-07,
+      "relative_loss_discrepancy": 9.995584898305631e-06
+    },
+    {
+      "job": "ML-1M_LLN_profile5",
+      "epoch": 80,
+      "max_sampled_residual": 2.6761973040383416e-07,
+      "relative_loss_discrepancy": 1.4290519459050675e-05
+    },
+    {
+      "job": "ML-1M_GTS_profile4",
+      "epoch": 10,
+      "max_sampled_residual": 1.364238040455541e-06,
+      "relative_loss_discrepancy": 0.0004847633529314503
+    },
+    {
+      "job": "ML-1M_GTS_profile4",
+      "epoch": 80,
+      "max_sampled_residual": 8.78071403033115e-07,
+      "relative_loss_discrepancy": 0.000260005487924523
+    },
+    {
+      "job": "KuaiRec_LLN_profile6",
+      "epoch": 10,
+      "max_sampled_residual": 1.0969849751748656e-07,
+      "relative_loss_discrepancy": 2.5883959457160805e-06
+    },
+    {
+      "job": "KuaiRec_LLN_profile6",
+      "epoch": 80,
+      "max_sampled_residual": 8.316819038567976e-08,
+      "relative_loss_discrepancy": 7.172370933150435e-08
+    },
+    {
+      "job": "KuaiRec_GTS_profile2",
+      "epoch": 10,
+      "max_sampled_residual": 3.4826127730481936e-07,
+      "relative_loss_discrepancy": 3.8553646167243343e-07
+    },
+    {
+      "job": "KuaiRec_GTS_profile2",
+      "epoch": 80,
+      "max_sampled_residual": 4.454023005124995e-07,
+      "relative_loss_discrepancy": 1.6609011360254654e-07
+    },
+    {
+      "job": "KuaiRec_GTS_profile3",
+      "epoch": 10,
+      "max_sampled_residual": 5.189498425301813e-07,
+      "relative_loss_discrepancy": 6.126256820289759e-07
+    },
+    {
+      "job": "KuaiRec_GTS_profile3",
+      "epoch": 80,
+      "max_sampled_residual": 3.578659591798112e-07,
+      "relative_loss_discrepancy": 5.871471723842161e-07
+    },
+    {
+      "job": "ML-1M_LLN_profile2",
+      "epoch": 10,
+      "max_sampled_residual": 7.580324438484724e-07,
+      "relative_loss_discrepancy": 4.3742425502759955e-07
+    },
+    {
+      "job": "ML-1M_LLN_profile2",
+      "epoch": 80,
+      "max_sampled_residual": 1.1912221327956159e-06,
+      "relative_loss_discrepancy": 3.349447892641879e-07
+    },
+    {
+      "job": "ML-1M_LLN_profile6",
+      "epoch": 10,
+      "max_sampled_residual": 4.3779934744700473e-07,
+      "relative_loss_discrepancy": 0.0004225397046269756
+    },
+    {
+      "job": "ML-1M_LLN_profile6",
+      "epoch": 80,
+      "max_sampled_residual": 2.671427580337871e-07,
+      "relative_loss_discrepancy": 0.0015285675224448031
+    },
+    {
+      "job": "ML-1M_GTS_profile5",
+      "epoch": 10,
+      "max_sampled_residual": 2.6680816714444036e-07,
+      "relative_loss_discrepancy": 1.515319930748492e-06
+    },
+    {
+      "job": "ML-1M_GTS_profile5",
+      "epoch": 80,
+      "max_sampled_residual": 3.0470290160915053e-07,
+      "relative_loss_discrepancy": 3.932849066981726e-05
+    },
+    {
+      "job": "KuaiRec_LLN_profile1",
+      "epoch": 10,
+      "max_sampled_residual": 3.430144516203494e-07,
+      "relative_loss_discrepancy": 2.1374880802724625e-07
+    },
+    {
+      "job": "KuaiRec_LLN_profile1",
+      "epoch": 80,
+      "max_sampled_residual": 3.035568454058136e-07,
+      "relative_loss_discrepancy": 7.670792830020538e-08
+    },
+    {
+      "job": "ML-1M_GTS_profile8",
+      "epoch": 10,
+      "max_sampled_residual": 6.903265804021745e-07,
+      "relative_loss_discrepancy": 2.6912696930613946e-07
+    },
+    {
+      "job": "ML-1M_GTS_profile8",
+      "epoch": 80,
+      "max_sampled_residual": 8.567404611578215e-07,
+      "relative_loss_discrepancy": 3.261918460796162e-07
+    },
+    {
+      "job": "VK_IP_GTS_profile0",
+      "epoch": 10,
+      "max_sampled_residual": 3.0715011830833434e-07,
+      "relative_loss_discrepancy": 3.465544758845733e-07
+    },
+    {
+      "job": "VK_IP_GTS_profile0",
+      "epoch": 80,
+      "max_sampled_residual": 2.5293705723042404e-07,
+      "relative_loss_discrepancy": 2.1840730790424852e-07
+    },
+    {
+      "job": "KuaiRec_GTS_profile0",
+      "epoch": 10,
+      "max_sampled_residual": 3.141338029068056e-07,
+      "relative_loss_discrepancy": 4.3226353264503526e-07
+    },
+    {
+      "job": "KuaiRec_GTS_profile0",
+      "epoch": 80,
+      "max_sampled_residual": 8.319021533767161e-07,
+      "relative_loss_discrepancy": 6.09000759192543e-07
+    },
+    {
+      "job": "ML-1M_LLN_profile4",
+      "epoch": 10,
+      "max_sampled_residual": 1.158712227152595e-06,
+      "relative_loss_discrepancy": 2.418535326292412e-05
+    },
+    {
+      "job": "ML-1M_LLN_profile4",
+      "epoch": 80,
+      "max_sampled_residual": 8.563411101219266e-07,
+      "relative_loss_discrepancy": 2.7940551609105008e-05
+    },
+    {
+      "job": "KuaiRec_LLN_profile5",
+      "epoch": 10,
+      "max_sampled_residual": 1.4888423871263938e-07,
+      "relative_loss_discrepancy": 3.382917379498297e-06
+    },
+    {
+      "job": "KuaiRec_LLN_profile5",
+      "epoch": 80,
+      "max_sampled_residual": 1.4094608433676948e-07,
+      "relative_loss_discrepancy": 4.3354356200970997e-07
+    },
+    {
+      "job": "KuaiRec_LLN_profile4",
+      "epoch": 10,
+      "max_sampled_residual": 4.56711470345253e-07,
+      "relative_loss_discrepancy": 4.392408101778564e-06
+    },
+    {
+      "job": "KuaiRec_LLN_profile4",
+      "epoch": 80,
+      "max_sampled_residual": 1.959440667094699e-07,
+      "relative_loss_discrepancy": 6.496703075286373e-06
+    },
+    {
+      "job": "KuaiRec_LLN_profile3",
+      "epoch": 10,
+      "max_sampled_residual": 3.615709179520234e-07,
+      "relative_loss_discrepancy": 3.3658914461581327e-07
+    },
+    {
+      "job": "KuaiRec_LLN_profile3",
+      "epoch": 80,
+      "max_sampled_residual": 2.7601607733782217e-07,
+      "relative_loss_discrepancy": 6.08254892282933e-06
+    },
+    {
+      "job": "VK_UP_LLN_profile0",
+      "epoch": 10,
+      "max_sampled_residual": 2.6745023402410844e-07,
+      "relative_loss_discrepancy": 4.205330309118354e-07
+    },
+    {
+      "job": "VK_UP_LLN_profile0",
+      "epoch": 80,
+      "max_sampled_residual": 2.8216695350092994e-07,
+      "relative_loss_discrepancy": 2.410947261499437e-07
+    },
+    {
+      "job": "VK_IP_LLN_profile0",
+      "epoch": 10,
+      "max_sampled_residual": 2.346054057643974e-07,
+      "relative_loss_discrepancy": 7.922342647089508e-07
+    },
+    {
+      "job": "VK_IP_LLN_profile0",
+      "epoch": 80,
+      "max_sampled_residual": 2.130462921464567e-07,
+      "relative_loss_discrepancy": 2.0873004838564527e-07
+    },
+    {
+      "job": "KuaiRec_GTS_profile4",
+      "epoch": 10,
+      "max_sampled_residual": 4.06300532647747e-07,
+      "relative_loss_discrepancy": 3.267421030929287e-07
+    },
+    {
+      "job": "KuaiRec_GTS_profile4",
+      "epoch": 80,
+      "max_sampled_residual": 4.063903858528623e-07,
+      "relative_loss_discrepancy": 1.8892226600241407e-05
+    },
+    {
+      "job": "ML-1M_GTS_profile6",
+      "epoch": 10,
+      "max_sampled_residual": 3.8156651349186504e-07,
+      "relative_loss_discrepancy": 0.00023101485674241611
+    },
+    {
+      "job": "ML-1M_GTS_profile6",
+      "epoch": 80,
+      "max_sampled_residual": 2.632422248681384e-07,
+      "relative_loss_discrepancy": 0.0006917781497066391
+    },
+    {
+      "job": "KuaiRec_LLN_fit_seed2",
+      "epoch": 1,
+      "max_sampled_residual": 4.3236491294636786e-07,
+      "relative_loss_discrepancy": 3.2882461744083615e-07
+    },
+    {
+      "job": "ML-1M_LLN_fit_seed2",
+      "epoch": 5,
+      "max_sampled_residual": 4.169543109692638e-07,
+      "relative_loss_discrepancy": 3.542906620070965e-07
+    },
+    {
+      "job": "KuaiRec_GTS_fit_seed2",
+      "epoch": 1,
+      "max_sampled_residual": 5.664922917103487e-07,
+      "relative_loss_discrepancy": 1.8078462705665762e-07
+    },
+    {
+      "job": "ML-1M_LLN_fit_seed1",
+      "epoch": 5,
+      "max_sampled_residual": 5.150124066468857e-07,
+      "relative_loss_discrepancy": 4.334876709009931e-07
+    },
+    {
+      "job": "ML-1M_GTS_fit_seed2",
+      "epoch": 10,
+      "max_sampled_residual": 4.980287051402728e-07,
+      "relative_loss_discrepancy": 9.901843736553433e-08
+    },
+    {
+      "job": "ML-1M_GTS_fit_seed2",
+      "epoch": 80,
+      "max_sampled_residual": 6.952113258618795e-07,
+      "relative_loss_discrepancy": 6.923621135494727e-08
+    },
+    {
+      "job": "ML-1M_GTS_fit_seed1",
+      "epoch": 10,
+      "max_sampled_residual": 5.627810016446013e-07,
+      "relative_loss_discrepancy": 7.48819272113321e-08
+    },
+    {
+      "job": "ML-1M_GTS_fit_seed1",
+      "epoch": 80,
+      "max_sampled_residual": 1.066607723150667e-06,
+      "relative_loss_discrepancy": 1.6150254627880678e-07
+    },
+    {
+      "job": "KuaiRec_GTS_fit_seed1",
+      "epoch": 1,
+      "max_sampled_residual": 7.348980800518827e-07,
+      "relative_loss_discrepancy": 4.884315831465037e-07
+    },
+    {
+      "job": "KuaiRec_LLN_fit_seed1",
+      "epoch": 1,
+      "max_sampled_residual": 3.654105026818794e-07,
+      "relative_loss_discrepancy": 2.2485990570936202e-07
+    }
+  ],
+  "max_sampled_residual": 6.445329788715434e-05,
+  "max_relative_loss_discrepancy": 0.0015285675224448031
+}

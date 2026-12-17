@@ -1,0 +1,45 @@
+{
+  "configs_checked": 64,
+  "prepared_inputs": {
+    "/root/work/mf-mdp-official-data/data/prepared/VK_UP_official_GTS": {
+      "manifest_sha256": "76318fc3dbd836304ab07b574604280e1c3f8438d6ec5db099385e51d9138a1a",
+      "files": 13
+    },
+    "/root/work/mf-mdp-archive-v-paper/data/common_v1/ML-1M_LLN": {
+      "manifest_sha256": "d4725cf53286049907e3533e744b7f5acf73ad98d61e7b122e2c10dd81d5aec4",
+      "files": 11
+    },
+    "/root/work/mf-mdp-official-data/data/prepared/KuaiRec_small_gt2_GTS": {
+      "manifest_sha256": "116f92212f7601bd48432ddd7ad01dcc68b33012fa517410487ab16a58470e99",
+      "files": 13
+    },
+    "/root/work/mf-mdp-archive-v-paper/data/common_v1/ML-1M_GTS": {
+      "manifest_sha256": "00bb06dadb158b4874259fcc252fa651a393b600c27da6f96a973851c54e77df",
+      "files": 11
+    },
+    "/root/work/mf-mdp-archive-v-paper/data/common_v1/YAMBDA_GTS": {
+      "manifest_sha256": "22288fa19b92fde1d47f872f452ee08280c7faba4fd44299ef72cd13087ed42e",
+      "files": 11
+    },
+    "/root/work/mf-mdp-official-data/data/prepared/KuaiRec_small_gt2_LLN": {
+      "manifest_sha256": "ff69a0fa53aa7531bc6bea16d82b9f01abf89c0605b875ec74e7df46f2ab8f39",
+      "files": 13
+    },
+    "/root/work/mf-mdp-archive-v-paper/data/common_v1/YAMBDA_LLN": {
+      "manifest_sha256": "8bbd393c481871c89941338bf413ae28ab6e0d49e97904583fe860942b45ba65",
+      "files": 11
+    },
+    "/root/work/mf-mdp-official-data/data/prepared/VK_IP_official_GTS": {
+      "manifest_sha256": "07c2736b159f0b9c22c7f28a30247eaf3395a2e83206d8036171d2b59dca5683",
+      "files": 13
+    },
+    "/root/work/mf-mdp-official-data/data/prepared/VK_UP_official_LLN": {
+      "manifest_sha256": "2b03768e4f1685a0a86a2b113ae5ecc7a5e1156ee478f5b63587b2f8ed8e8dfe",
+      "files": 13
+    },
+    "/root/work/mf-mdp-official-data/data/prepared/VK_IP_official_LLN": {
+      "manifest_sha256": "15d6c456ae16a377251df4b47bda5d580cef38dd916ddd9624877d79404456e5",
+      "files": 13
+    }
+  }
+}

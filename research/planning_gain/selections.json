@@ -1,0 +1,1858 @@
+{
+  "KuaiRec/GTS": {
+    "mf": {
+      "path": "/root/work/mf-mdp-planning-gain/outputs/training_20261217/KuaiRec_GTS_profile2",
+      "profile": 2,
+      "mf": {
+        "factors": 64,
+        "alpha": 20.0,
+        "reg": 1.0,
+        "seed": 0,
+        "max_epochs": 80
+      },
+      "epoch": 1,
+      "validation_ndcg": 0.059522299684810695,
+      "factor_sha256": "a6391bfc8cc29ba206c664e0711f4512aae961d265767be99a707196d98461b7"
+    },
+    "methods": [
+      {
+        "name": "popularity",
+        "family": "popularity"
+      },
+      {
+        "name": "static_dot",
+        "family": "static_dot"
+      },
+      {
+        "name": "static_cos",
+        "family": "static_cos"
+      },
+      {
+        "name": "legacy_mcts",
+        "family": "legacy_mcts"
+      },
+      {
+        "name": "plan1",
+        "family": "plan1",
+        "reward": {
+          "sim": "dot",
+          "transition": "matched",
+          "alpha": 20.0,
+          "eta": 0.0,
+          "timing": "post"
+        }
+      },
+      {
+        "name": "greedy",
+        "family": "greedy",
+        "reward": {
+          "sim": "dot",
+          "transition": "matched",
+          "alpha": 20.0,
+          "eta": 0.1,
+          "timing": "pre"
+        }
+      },
+      {
+        "name": "beam",
+        "family": "beam",
+        "reward": {
+          "sim": "dot",
+          "transition": "matched",
+          "alpha": 20.0,
+          "eta": 0.1,
+          "timing": "pre"
+        },
+        "settings": {
+          "beam_width": 8,
+          "width": 20,
+          "gamma": 0.5
+        }
+      },
+      {
+        "name": "mcts",
+        "family": "mcts",
+        "reward": {
+          "sim": "dot",
+          "transition": "unit",
+          "alpha": 20.0,
+          "eta": 0.0,
+          "timing": "pre"
+        },
+        "settings": {
+          "simulations": 256,
+          "width": 20,
+          "c_uct": 0.1
+        }
+      },
+      {
+        "name": "selected_tree",
+        "family": "mcts",
+        "reward": {
+          "sim": "dot",
+          "transition": "unit",
+          "alpha": 20.0,
+          "eta": 0.0,
+          "timing": "pre"
+        },
+        "settings": {
+          "simulations": 256,
+          "width": 20,
+          "c_uct": 0.1
+        }
+      },
+      {
+        "name": "greedy_tree_reward",
+        "family": "greedy",
+        "reward": {
+          "sim": "dot",
+          "transition": "unit",
+          "alpha": 20.0,
+          "eta": 0.0,
+          "timing": "pre"
+        },
+        "settings": {
+          "width": 20,
+          "gamma": 0.95
+        }
+      }
+    ],
+    "validation_scores": {
+      "popularity": {
+        "recall": 0.03605588333808148,
+        "ndcg": 0.030221593213618822,
+        "latency_s": 0.00031952945835655555,
+        "n_users": 100
+      },
+      "static_dot": {
+        "recall": 0.0806133934199972,
+        "ndcg": 0.06538134765666609,
+        "latency_s": 0.0002627456415211782,
+        "n_users": 100
+      },
+      "static_cos": {
+        "recall": 0.047319021125624895,
+        "ndcg": 0.029295292363695012,
+        "latency_s": 0.00035189389920560645,
+        "n_users": 100
+      },
+      "legacy_mcts": {
+        "recall": 0.0493190211256249,
+        "ndcg": 0.030275685222008582,
+        "latency_s": 0.16433412347978446,
+        "n_users": 100
+      },
+      "greedy0": {
+        "recall": 0.0815224843290881,
+        "ndcg": 0.0660175555386556,
+        "latency_s": 0.0030253006194834596,
+        "n_users": 100
+      },
+      "plan1_0_pre": {
+        "recall": 0.0806133934199972,
+        "ndcg": 0.06538134765666609,
+        "latency_s": 0.0010084410285344347,
+        "n_users": 100
+      },
+      "plan1_0_post": {
+        "recall": 0.0806133934199972,
+        "ndcg": 0.06538134765666609,
+        "latency_s": 0.0009675195693853311,
+        "n_users": 100
+      },
+      "greedy1": {
+        "recall": 0.0815224843290881,
+        "ndcg": 0.0660175555386556,
+        "latency_s": 0.002853851560503244,
+        "n_users": 100
+      },
+      "plan1_1_pre": {
+        "recall": 0.0806133934199972,
+        "ndcg": 0.06527400552707992,
+        "latency_s": 0.00097063732042443,
+        "n_users": 100
+      },
+      "plan1_1_post": {
+        "recall": 0.0806133934199972,
+        "ndcg": 0.06538134765666609,
+        "latency_s": 0.0009636476109153591,
+        "n_users": 100
+      },
+      "greedy2": {
+        "recall": 0.0815224843290881,
+        "ndcg": 0.06562204780182429,
+        "latency_s": 0.0028364079099264927,
+        "n_users": 100
+      },
+      "plan1_2_pre": {
+        "recall": 0.0806133934199972,
+        "ndcg": 0.06498583991983478,
+        "latency_s": 0.0009750708506908268,
+        "n_users": 100
+      },
+      "plan1_2_post": {
+        "recall": 0.0806133934199972,
+        "ndcg": 0.06538134765666609,
+        "latency_s": 0.0009642007917864249,
+        "n_users": 100
+      },
+      "greedy3": {
+        "recall": 0.0777724843290881,
+        "ndcg": 0.0659346989637364,
+        "latency_s": 0.002998895089549478,
+        "n_users": 100
+      },
+      "plan1_3_pre": {
+        "recall": 0.0806133934199972,
+        "ndcg": 0.06538134765666609,
+        "latency_s": 0.0009741126195876859,
+        "n_users": 100
+      },
+      "plan1_3_post": {
+        "recall": 0.09524373530033907,
+        "ndcg": 0.0812266274713004,
+        "latency_s": 0.0009745260095223784,
+        "n_users": 100
+      },
+      "greedy4": {
+        "recall": 0.07860581766242143,
+        "ndcg": 0.0661337270033744,
+        "latency_s": 0.0030269433301873504,
+        "n_users": 100
+      },
+      "plan1_4_pre": {
+        "recall": 0.0806133934199972,
+        "ndcg": 0.06498583991983478,
+        "latency_s": 0.000977981878677383,
+        "n_users": 100
+      },
+      "plan1_4_post": {
+        "recall": 0.09524373530033907,
+        "ndcg": 0.08095386872703894,
+        "latency_s": 0.0009707937101484277,
+        "n_users": 100
+      },
+      "greedy5": {
+        "recall": 0.07068915099575478,
+        "ndcg": 0.06237121047084814,
+        "latency_s": 0.003040632210904732,
+        "n_users": 100
+      },
+      "plan1_5_pre": {
+        "recall": 0.06985581766242144,
+        "ndcg": 0.0604246854163997,
+        "latency_s": 0.0009785098300199024,
+        "n_users": 100
+      },
+      "plan1_5_post": {
+        "recall": 0.0806133934199972,
+        "ndcg": 0.06544028000852921,
+        "latency_s": 0.0009686035715276376,
+        "n_users": 100
+      },
+      "greedy6": {
+        "recall": 0.0493190211256249,
+        "ndcg": 0.030275685222008582,
+        "latency_s": 0.0031389743302133867,
+        "n_users": 100
+      },
+      "plan1_6_pre": {
+        "recall": 0.047319021125624895,
+        "ndcg": 0.029295292363695012,
+        "latency_s": 0.0009993225196376443,
+        "n_users": 100
+      },
+      "plan1_6_post": {
+        "recall": 0.047319021125624895,
+        "ndcg": 0.029295292363695012,
+        "latency_s": 0.0014098523804568686,
+        "n_users": 100
+      },
+      "greedy7": {
+        "recall": 0.0493190211256249,
+        "ndcg": 0.030275685222008582,
+        "latency_s": 0.003020369788573589,
+        "n_users": 100
+      },
+      "plan1_7_pre": {
+        "recall": 0.047319021125624895,
+        "ndcg": 0.029295292363695012,
+        "latency_s": 0.001000778050511144,
+        "n_users": 100
+      },
+      "plan1_7_post": {
+        "recall": 0.047319021125624895,
+        "ndcg": 0.029295292363695012,
+        "latency_s": 0.0013216484608710743,
+        "n_users": 100
+      },
+      "greedy8": {
+        "recall": 0.0493190211256249,
+        "ndcg": 0.030383027351594753,
+        "latency_s": 0.0030229009297909216,
+        "n_users": 100
+      },
+      "plan1_8_pre": {
+        "recall": 0.047319021125624895,
+        "ndcg": 0.029402634493281177,
+        "latency_s": 0.001002434627735056,
+        "n_users": 100
+      },
+      "plan1_8_post": {
+        "recall": 0.047319021125624895,
+        "ndcg": 0.029295292363695012,
+        "latency_s": 0.0013300237903604284,
+        "n_users": 100
+      },
+      "greedy9": {
+        "recall": 0.04765235445895824,
+        "ndcg": 0.029276495359590635,
+        "latency_s": 0.003193551071162801,
+        "n_users": 100
+      },
+      "plan1_9_pre": {
+        "recall": 0.047319021125624895,
+        "ndcg": 0.029295292363695012,
+        "latency_s": 0.001004353859461844,
+        "n_users": 100
+      },
+      "plan1_9_post": {
+        "recall": 0.047319021125624895,
+        "ndcg": 0.02625413991400334,
+        "latency_s": 0.001342656640044879,
+        "n_users": 100
+      },
+      "greedy10": {
+        "recall": 0.04765235445895824,
+        "ndcg": 0.030928574566770624,
+        "latency_s": 0.0031882515593315477,
+        "n_users": 100
+      },
+      "plan1_10_pre": {
+        "recall": 0.047319021125624895,
+        "ndcg": 0.0308434111057949,
+        "latency_s": 0.0010025631482130848,
+        "n_users": 100
+      },
+      "plan1_10_post": {
+        "recall": 0.047319021125624895,
+        "ndcg": 0.02693832028315157,
+        "latency_s": 0.001329043170553632,
+        "n_users": 100
+      },
+      "greedy11": {
+        "recall": 0.050228112034715805,
+        "ndcg": 0.03319726717302351,
+        "latency_s": 0.003197487369470764,
+        "n_users": 100
+      },
+      "plan1_11_pre": {
+        "recall": 0.050228112034715805,
+        "ndcg": 0.03285415213072105,
+        "latency_s": 0.001003222438157536,
+        "n_users": 100
+      },
+      "plan1_11_post": {
+        "recall": 0.045335792614094504,
+        "ndcg": 0.02989799605114399,
+        "latency_s": 0.001329998660075944,
+        "n_users": 100
+      },
+      "beam_4_0": {
+        "recall": 0.07860581766242143,
+        "ndcg": 0.0621802698592368,
+        "latency_s": 0.010189806049165782,
+        "n_users": 100
+      },
+      "beam_4_1": {
+        "recall": 0.07860581766242143,
+        "ndcg": 0.0593784507735133,
+        "latency_s": 0.026528664550569375,
+        "n_users": 100
+      },
+      "beam_4_2": {
+        "recall": 0.07860581766242143,
+        "ndcg": 0.06095563975416558,
+        "latency_s": 0.01922972023137845,
+        "n_users": 100
+      },
+      "beam_4_3": {
+        "recall": 0.07860581766242143,
+        "ndcg": 0.06610739265082004,
+        "latency_s": 0.02131450471119024,
+        "n_users": 100
+      },
+      "mcts_4_0": {
+        "recall": 0.07860581766242143,
+        "ndcg": 0.05639340915044933,
+        "latency_s": 0.3186789495017729,
+        "n_users": 100
+      },
+      "mcts_4_1": {
+        "recall": 0.07860581766242143,
+        "ndcg": 0.05497106249994425,
+        "latency_s": 0.6151448388819699,
+        "n_users": 100
+      },
+      "mcts_4_2": {
+        "recall": 0.07860581766242143,
+        "ndcg": 0.05858872955753572,
+        "latency_s": 0.6421793636796065,
+        "n_users": 100
+      },
+      "mcts_4_3": {
+        "recall": 0.07860581766242143,
+        "ndcg": 0.06012437661939173,
+        "latency_s": 0.6419852414293564,
+        "n_users": 100
+      },
+      "beam_0_0": {
+        "recall": 0.0815224843290881,
+        "ndcg": 0.0660175555386556,
+        "latency_s": 0.009402750749723054,
+        "n_users": 100
+      },
+      "beam_0_1": {
+        "recall": 0.0815224843290881,
+        "ndcg": 0.0660175555386556,
+        "latency_s": 0.02483130083011929,
+        "n_users": 100
+      },
+      "beam_0_2": {
+        "recall": 0.0815224843290881,
+        "ndcg": 0.0660175555386556,
+        "latency_s": 0.018088164551008958,
+        "n_users": 100
+      },
+      "beam_0_3": {
+        "recall": 0.0815224843290881,
+        "ndcg": 0.0660175555386556,
+        "latency_s": 0.019443800458393525,
+        "n_users": 100
+      },
+      "mcts_0_0": {
+        "recall": 0.0815224843290881,
+        "ndcg": 0.0660175555386556,
+        "latency_s": 0.29737130610941676,
+        "n_users": 100
+      },
+      "mcts_0_1": {
+        "recall": 0.0815224843290881,
+        "ndcg": 0.0660175555386556,
+        "latency_s": 0.5721594909191481,
+        "n_users": 100
+      },
+      "mcts_0_2": {
+        "recall": 0.0815224843290881,
+        "ndcg": 0.07469328884112436,
+        "latency_s": 0.6002395536212134,
+        "n_users": 100
+      },
+      "mcts_0_3": {
+        "recall": 0.0815224843290881,
+        "ndcg": 0.06884998252071492,
+        "latency_s": 0.5993831012718147,
+        "n_users": 100
+      }
+    },
+    "selected_tree_name": "mcts_0_2",
+    "best_static_name": "static_dot",
+    "top_reward_indices": [
+      4,
+      0
+    ],
+    "criterion": "validation mean user nDCG; no test evaluation"
+  },
+  "KuaiRec/LLN": {
+    "mf": {
+      "path": "/root/work/mf-mdp-planning-gain/outputs/training_20261217/KuaiRec_LLN_profile5",
+      "profile": 5,
+      "mf": {
+        "factors": 128,
+        "alpha": 5.0,
+        "reg": 10.0,
+        "seed": 0,
+        "max_epochs": 80
+      },
+      "epoch": 1,
+      "validation_ndcg": 0.06781604195184804,
+      "factor_sha256": "78bc28cec21afb4bcdf21f08a0608d30adab416e70fc90d7bda242eadbfeb839"
+    },
+    "methods": [
+      {
+        "name": "popularity",
+        "family": "popularity"
+      },
+      {
+        "name": "static_dot",
+        "family": "static_dot"
+      },
+      {
+        "name": "static_cos",
+        "family": "static_cos"
+      },
+      {
+        "name": "legacy_mcts",
+        "family": "legacy_mcts"
+      },
+      {
+        "name": "plan1",
+        "family": "plan1",
+        "reward": {
+          "sim": "dot",
+          "transition": "matched",
+          "alpha": 5.0,
+          "eta": 0.1,
+          "timing": "post"
+        }
+      },
+      {
+        "name": "greedy",
+        "family": "greedy",
+        "reward": {
+          "sim": "dot",
+          "transition": "unit",
+          "alpha": 5.0,
+          "eta": 0.0,
+          "timing": "pre"
+        }
+      },
+      {
+        "name": "beam",
+        "family": "beam",
+        "reward": {
+          "sim": "dot",
+          "transition": "matched",
+          "alpha": 5.0,
+          "eta": 1.0,
+          "timing": "pre"
+        },
+        "settings": {
+          "beam_width": 8,
+          "width": 20,
+          "gamma": 0.95
+        }
+      },
+      {
+        "name": "mcts",
+        "family": "mcts",
+        "reward": {
+          "sim": "dot",
+          "transition": "matched",
+          "alpha": 5.0,
+          "eta": 1.0,
+          "timing": "pre"
+        },
+        "settings": {
+          "simulations": 256,
+          "width": 20,
+          "c_uct": 0.1
+        }
+      },
+      {
+        "name": "selected_tree",
+        "family": "mcts",
+        "reward": {
+          "sim": "dot",
+          "transition": "matched",
+          "alpha": 5.0,
+          "eta": 1.0,
+          "timing": "pre"
+        },
+        "settings": {
+          "simulations": 256,
+          "width": 20,
+          "c_uct": 0.1
+        }
+      },
+      {
+        "name": "greedy_tree_reward",
+        "family": "greedy",
+        "reward": {
+          "sim": "dot",
+          "transition": "matched",
+          "alpha": 5.0,
+          "eta": 1.0,
+          "timing": "pre"
+        },
+        "settings": {
+          "width": 20,
+          "gamma": 0.95
+        }
+      }
+    ],
+    "validation_scores": {
+      "popularity": {
+        "recall": 0.10400000000000001,
+        "ndcg": 0.08338673705081362,
+        "latency_s": 0.00048392178054200484,
+        "n_users": 100
+      },
+      "static_dot": {
+        "recall": 0.088,
+        "ndcg": 0.06755202319399144,
+        "latency_s": 0.00034093153808498753,
+        "n_users": 100
+      },
+      "static_cos": {
+        "recall": 0.052000000000000005,
+        "ndcg": 0.04274055156895445,
+        "latency_s": 0.0005066453909967094,
+        "n_users": 100
+      },
+      "legacy_mcts": {
+        "recall": 0.054000000000000006,
+        "ndcg": 0.04387946186606114,
+        "latency_s": 0.24468349046859658,
+        "n_users": 100
+      },
+      "greedy0": {
+        "recall": 0.08999999999999998,
+        "ndcg": 0.06840708234716779,
+        "latency_s": 0.004186118559737224,
+        "n_users": 100
+      },
+      "plan1_0_pre": {
+        "recall": 0.088,
+        "ndcg": 0.06755202319399144,
+        "latency_s": 0.0032326482108328493,
+        "n_users": 100
+      },
+      "plan1_0_post": {
+        "recall": 0.088,
+        "ndcg": 0.06716827294274678,
+        "latency_s": 0.0029444049298763277,
+        "n_users": 100
+      },
+      "greedy1": {
+        "recall": 0.088,
+        "ndcg": 0.06742668948885422,
+        "latency_s": 0.003924107629281934,
+        "n_users": 100
+      },
+      "plan1_1_pre": {
+        "recall": 0.088,
+        "ndcg": 0.06744808544586296,
+        "latency_s": 0.0029139876301633194,
+        "n_users": 100
+      },
+      "plan1_1_post": {
+        "recall": 0.088,
+        "ndcg": 0.06716827294274678,
+        "latency_s": 0.002907470088102855,
+        "n_users": 100
+      },
+      "greedy2": {
+        "recall": 0.088,
+        "ndcg": 0.06724517273130952,
+        "latency_s": 0.0039458478291635405,
+        "n_users": 100
+      },
+      "plan1_2_pre": {
+        "recall": 0.086,
+        "ndcg": 0.06642454283713443,
+        "latency_s": 0.002951084491214715,
+        "n_users": 100
+      },
+      "plan1_2_post": {
+        "recall": 0.088,
+        "ndcg": 0.06755202319399144,
+        "latency_s": 0.002902245921723079,
+        "n_users": 100
+      },
+      "greedy3": {
+        "recall": 0.088,
+        "ndcg": 0.0665561970641669,
+        "latency_s": 0.003999094789614901,
+        "n_users": 100
+      },
+      "plan1_3_pre": {
+        "recall": 0.088,
+        "ndcg": 0.06755202319399144,
+        "latency_s": 0.0029419884190429,
+        "n_users": 100
+      },
+      "plan1_3_post": {
+        "recall": 0.094,
+        "ndcg": 0.0710365065162209,
+        "latency_s": 0.002911431392421946,
+        "n_users": 100
+      },
+      "greedy4": {
+        "recall": 0.088,
+        "ndcg": 0.0665561970641669,
+        "latency_s": 0.003999365821655374,
+        "n_users": 100
+      },
+      "plan1_4_pre": {
+        "recall": 0.088,
+        "ndcg": 0.06715236522401587,
+        "latency_s": 0.002919105540495366,
+        "n_users": 100
+      },
+      "plan1_4_post": {
+        "recall": 0.094,
+        "ndcg": 0.07108120149139607,
+        "latency_s": 0.0029021509509766473,
+        "n_users": 100
+      },
+      "greedy5": {
+        "recall": 0.08999999999999998,
+        "ndcg": 0.0679490377536585,
+        "latency_s": 0.003989752698689699,
+        "n_users": 100
+      },
+      "plan1_5_pre": {
+        "recall": 0.08399999999999999,
+        "ndcg": 0.06552637238618987,
+        "latency_s": 0.0029140434390865265,
+        "n_users": 100
+      },
+      "plan1_5_post": {
+        "recall": 0.088,
+        "ndcg": 0.06669803788686474,
+        "latency_s": 0.0029344427000614817,
+        "n_users": 100
+      },
+      "greedy6": {
+        "recall": 0.055999999999999994,
+        "ndcg": 0.0446072842529426,
+        "latency_s": 0.0042873213105485775,
+        "n_users": 100
+      },
+      "plan1_6_pre": {
+        "recall": 0.052000000000000005,
+        "ndcg": 0.04274055156895445,
+        "latency_s": 0.0029682291692006402,
+        "n_users": 100
+      },
+      "plan1_6_post": {
+        "recall": 0.05,
+        "ndcg": 0.04193379310570366,
+        "latency_s": 0.003816267091606278,
+        "n_users": 100
+      },
+      "greedy7": {
+        "recall": 0.055999999999999994,
+        "ndcg": 0.04470695960380272,
+        "latency_s": 0.004117581902537495,
+        "n_users": 100
+      },
+      "plan1_7_pre": {
+        "recall": 0.05,
+        "ndcg": 0.04171957761772533,
+        "latency_s": 0.0030172157776542008,
+        "n_users": 100
+      },
+      "plan1_7_post": {
+        "recall": 0.05,
+        "ndcg": 0.04193790698796329,
+        "latency_s": 0.003687996611406561,
+        "n_users": 100
+      },
+      "greedy8": {
+        "recall": 0.05,
+        "ndcg": 0.04171382121956091,
+        "latency_s": 0.0040982386493124065,
+        "n_users": 100
+      },
+      "plan1_8_pre": {
+        "recall": 0.05,
+        "ndcg": 0.04141229337568527,
+        "latency_s": 0.002982538269134238,
+        "n_users": 100
+      },
+      "plan1_8_post": {
+        "recall": 0.05,
+        "ndcg": 0.041057770220067145,
+        "latency_s": 0.0036495028337230908,
+        "n_users": 100
+      },
+      "greedy9": {
+        "recall": 0.062,
+        "ndcg": 0.047776712512257846,
+        "latency_s": 0.004165054420300293,
+        "n_users": 100
+      },
+      "plan1_9_pre": {
+        "recall": 0.052000000000000005,
+        "ndcg": 0.04274055156895445,
+        "latency_s": 0.0029904107595211827,
+        "n_users": 100
+      },
+      "plan1_9_post": {
+        "recall": 0.036,
+        "ndcg": 0.028339741341883294,
+        "latency_s": 0.003685476690006908,
+        "n_users": 100
+      },
+      "greedy10": {
+        "recall": 0.057999999999999996,
+        "ndcg": 0.045957176594740135,
+        "latency_s": 0.004191166700038594,
+        "n_users": 100
+      },
+      "plan1_10_pre": {
+        "recall": 0.052000000000000005,
+        "ndcg": 0.0424898320815215,
+        "latency_s": 0.00301759856112767,
+        "n_users": 100
+      },
+      "plan1_10_post": {
+        "recall": 0.038,
+        "ndcg": 0.030716392446631775,
+        "latency_s": 0.0036680079891812057,
+        "n_users": 100
+      },
+      "greedy11": {
+        "recall": 0.036000000000000004,
+        "ndcg": 0.025635388958354335,
+        "latency_s": 0.00419800838077208,
+        "n_users": 100
+      },
+      "plan1_11_pre": {
+        "recall": 0.032,
+        "ndcg": 0.0231691737239404,
+        "latency_s": 0.0030021301796659826,
+        "n_users": 100
+      },
+      "plan1_11_post": {
+        "recall": 0.028000000000000004,
+        "ndcg": 0.019093264121110957,
+        "latency_s": 0.00366051260905806,
+        "n_users": 100
+      },
+      "beam_0_0": {
+        "recall": 0.08999999999999998,
+        "ndcg": 0.06840708234716779,
+        "latency_s": 0.013771831057674717,
+        "n_users": 100
+      },
+      "beam_0_1": {
+        "recall": 0.08999999999999998,
+        "ndcg": 0.06840708234716779,
+        "latency_s": 0.03647866922081448,
+        "n_users": 100
+      },
+      "beam_0_2": {
+        "recall": 0.08999999999999998,
+        "ndcg": 0.06840708234716779,
+        "latency_s": 0.026364501191710587,
+        "n_users": 100
+      },
+      "beam_0_3": {
+        "recall": 0.08999999999999998,
+        "ndcg": 0.06840708234716779,
+        "latency_s": 0.02821093977952842,
+        "n_users": 100
+      },
+      "mcts_0_0": {
+        "recall": 0.08999999999999998,
+        "ndcg": 0.06965882175255868,
+        "latency_s": 0.41237160994147415,
+        "n_users": 100
+      },
+      "mcts_0_1": {
+        "recall": 0.08999999999999998,
+        "ndcg": 0.06965882175255868,
+        "latency_s": 0.7898043275802047,
+        "n_users": 100
+      },
+      "mcts_0_2": {
+        "recall": 0.08999999999999998,
+        "ndcg": 0.0695303231170632,
+        "latency_s": 0.836161648639536,
+        "n_users": 100
+      },
+      "mcts_0_3": {
+        "recall": 0.08999999999999998,
+        "ndcg": 0.06940625128112655,
+        "latency_s": 0.8395768396105268,
+        "n_users": 100
+      },
+      "beam_5_0": {
+        "recall": 0.08999999999999998,
+        "ndcg": 0.07070105758085325,
+        "latency_s": 0.013694377121864817,
+        "n_users": 100
+      },
+      "beam_5_1": {
+        "recall": 0.08999999999999998,
+        "ndcg": 0.07104872732797034,
+        "latency_s": 0.03728500346100191,
+        "n_users": 100
+      },
+      "beam_5_2": {
+        "recall": 0.08999999999999998,
+        "ndcg": 0.07125796274518006,
+        "latency_s": 0.02692257498129038,
+        "n_users": 100
+      },
+      "beam_5_3": {
+        "recall": 0.08999999999999998,
+        "ndcg": 0.06833278800490317,
+        "latency_s": 0.028963166601897683,
+        "n_users": 100
+      },
+      "mcts_5_0": {
+        "recall": 0.08999999999999998,
+        "ndcg": 0.07346365496890267,
+        "latency_s": 0.41971727525873576,
+        "n_users": 100
+      },
+      "mcts_5_1": {
+        "recall": 0.08999999999999998,
+        "ndcg": 0.07321001590069132,
+        "latency_s": 0.8074440020590555,
+        "n_users": 100
+      },
+      "mcts_5_2": {
+        "recall": 0.08999999999999998,
+        "ndcg": 0.07782699862010611,
+        "latency_s": 0.8547132743604016,
+        "n_users": 100
+      },
+      "mcts_5_3": {
+        "recall": 0.08999999999999998,
+        "ndcg": 0.07206328284020815,
+        "latency_s": 0.8572094881665544,
+        "n_users": 100
+      }
+    },
+    "selected_tree_name": "mcts_5_2",
+    "best_static_name": "popularity",
+    "top_reward_indices": [
+      0,
+      5
+    ],
+    "criterion": "validation mean user nDCG; no test evaluation"
+  },
+  "ML-1M/GTS": {
+    "mf": {
+      "path": "/root/work/mf-mdp-planning-gain/outputs/training_20261217/ML-1M_GTS_profile1",
+      "profile": 1,
+      "mf": {
+        "factors": 64,
+        "alpha": 5.0,
+        "reg": 1.0,
+        "seed": 0,
+        "max_epochs": 80
+      },
+      "epoch": 80,
+      "validation_ndcg": 0.09551443234736315,
+      "factor_sha256": "5a388b622168cb7432c9dbadd2cee78e5e5143fe17664bd2121a0a4bdda51865"
+    },
+    "methods": [
+      {
+        "name": "popularity",
+        "family": "popularity"
+      },
+      {
+        "name": "static_dot",
+        "family": "static_dot"
+      },
+      {
+        "name": "static_cos",
+        "family": "static_cos"
+      },
+      {
+        "name": "legacy_mcts",
+        "family": "legacy_mcts"
+      },
+      {
+        "name": "plan1",
+        "family": "plan1",
+        "reward": {
+          "sim": "dot",
+          "transition": "matched",
+          "alpha": 5.0,
+          "eta": 0.0,
+          "timing": "post"
+        }
+      },
+      {
+        "name": "greedy",
+        "family": "greedy",
+        "reward": {
+          "sim": "dot",
+          "transition": "matched",
+          "alpha": 5.0,
+          "eta": 0.0,
+          "timing": "pre"
+        }
+      },
+      {
+        "name": "beam",
+        "family": "beam",
+        "reward": {
+          "sim": "dot",
+          "transition": "matched",
+          "alpha": 5.0,
+          "eta": 0.0,
+          "timing": "pre"
+        },
+        "settings": {
+          "beam_width": 4,
+          "width": 10,
+          "gamma": 0.95
+        }
+      },
+      {
+        "name": "mcts",
+        "family": "mcts",
+        "reward": {
+          "sim": "dot",
+          "transition": "matched",
+          "alpha": 5.0,
+          "eta": 0.1,
+          "timing": "pre"
+        },
+        "settings": {
+          "simulations": 256,
+          "width": 20,
+          "c_uct": 0.5
+        }
+      },
+      {
+        "name": "selected_tree",
+        "family": "beam",
+        "reward": {
+          "sim": "dot",
+          "transition": "matched",
+          "alpha": 5.0,
+          "eta": 0.0,
+          "timing": "pre"
+        },
+        "settings": {
+          "beam_width": 4,
+          "width": 10,
+          "gamma": 0.95
+        }
+      },
+      {
+        "name": "greedy_tree_reward",
+        "family": "greedy",
+        "reward": {
+          "sim": "dot",
+          "transition": "matched",
+          "alpha": 5.0,
+          "eta": 0.0,
+          "timing": "pre"
+        },
+        "settings": {
+          "width": 10,
+          "gamma": 0.95
+        }
+      }
+    ],
+    "validation_scores": {
+      "popularity": {
+        "recall": 0.05109425949792646,
+        "ndcg": 0.13476004614231488,
+        "latency_s": 0.0003776150004705414,
+        "n_users": 100
+      },
+      "static_dot": {
+        "recall": 0.05623915608270117,
+        "ndcg": 0.09125707293495897,
+        "latency_s": 0.0003105003506061621,
+        "n_users": 100
+      },
+      "static_cos": {
+        "recall": 0.026771535594840135,
+        "ndcg": 0.05569866592769382,
+        "latency_s": 0.00040939007129054517,
+        "n_users": 100
+      },
+      "legacy_mcts": {
+        "recall": 0.026661645484950026,
+        "ndcg": 0.055203673146878934,
+        "latency_s": 0.19979138617927675,
+        "n_users": 100
+      },
+      "greedy0": {
+        "recall": 0.04639788624143133,
+        "ndcg": 0.08882265234322595,
+        "latency_s": 0.003599468580214307,
+        "n_users": 100
+      },
+      "plan1_0_pre": {
+        "recall": 0.05623915608270117,
+        "ndcg": 0.09125707293495897,
+        "latency_s": 0.0012045943705015815,
+        "n_users": 100
+      },
+      "plan1_0_post": {
+        "recall": 0.04709922211929393,
+        "ndcg": 0.08832217671014259,
+        "latency_s": 0.0011709281598450616,
+        "n_users": 100
+      },
+      "greedy1": {
+        "recall": 0.04639788624143133,
+        "ndcg": 0.08882265234322595,
+        "latency_s": 0.003435196269128937,
+        "n_users": 100
+      },
+      "plan1_1_pre": {
+        "recall": 0.05623915608270117,
+        "ndcg": 0.09133458879478688,
+        "latency_s": 0.0011615665911813267,
+        "n_users": 100
+      },
+      "plan1_1_post": {
+        "recall": 0.04694049196056376,
+        "ndcg": 0.08753339364035821,
+        "latency_s": 0.0011732105107512326,
+        "n_users": 100
+      },
+      "greedy2": {
+        "recall": 0.05577288624143133,
+        "ndcg": 0.09028092564628157,
+        "latency_s": 0.003432452930137515,
+        "n_users": 100
+      },
+      "plan1_2_pre": {
+        "recall": 0.05561415608270117,
+        "ndcg": 0.0887515856950893,
+        "latency_s": 0.0011688049722579307,
+        "n_users": 100
+      },
+      "plan1_2_post": {
+        "recall": 0.05623915608270117,
+        "ndcg": 0.08933840083158717,
+        "latency_s": 0.0011603010093676857,
+        "n_users": 100
+      },
+      "greedy3": {
+        "recall": 0.04855273701783061,
+        "ndcg": 0.09528165429742291,
+        "latency_s": 0.0035226822999538856,
+        "n_users": 100
+      },
+      "plan1_3_pre": {
+        "recall": 0.05623915608270117,
+        "ndcg": 0.09125707293495897,
+        "latency_s": 0.0011725428103818557,
+        "n_users": 100
+      },
+      "plan1_3_post": {
+        "recall": 0.04907525108342865,
+        "ndcg": 0.09457696342425573,
+        "latency_s": 0.0011709057609550655,
+        "n_users": 100
+      },
+      "greedy4": {
+        "recall": 0.048391446695249966,
+        "ndcg": 0.09442720987345829,
+        "latency_s": 0.003535024710581638,
+        "n_users": 100
+      },
+      "plan1_4_pre": {
+        "recall": 0.05623915608270117,
+        "ndcg": 0.09136635877961076,
+        "latency_s": 0.0011706878000404687,
+        "n_users": 100
+      },
+      "plan1_4_post": {
+        "recall": 0.04782525108342865,
+        "ndcg": 0.0929606176966724,
+        "latency_s": 0.0011636394888046198,
+        "n_users": 100
+      },
+      "greedy5": {
+        "recall": 0.046702959656503396,
+        "ndcg": 0.08791516574660224,
+        "latency_s": 0.003543433540908154,
+        "n_users": 100
+      },
+      "plan1_5_pre": {
+        "recall": 0.05532266314822433,
+        "ndcg": 0.08788630995624735,
+        "latency_s": 0.0011781972594326361,
+        "n_users": 100
+      },
+      "plan1_5_post": {
+        "recall": 0.04694049196056376,
+        "ndcg": 0.08999927272807877,
+        "latency_s": 0.0011637009622063488,
+        "n_users": 100
+      },
+      "greedy6": {
+        "recall": 0.026661645484950026,
+        "ndcg": 0.055233461514840154,
+        "latency_s": 0.0037410955515224486,
+        "n_users": 100
+      },
+      "plan1_6_pre": {
+        "recall": 0.026771535594840135,
+        "ndcg": 0.05569866592769382,
+        "latency_s": 0.001202809188689571,
+        "n_users": 100
+      },
+      "plan1_6_post": {
+        "recall": 0.026771535594840135,
+        "ndcg": 0.05489476415722458,
+        "latency_s": 0.0017090523408842273,
+        "n_users": 100
+      },
+      "greedy7": {
+        "recall": 0.026661645484950026,
+        "ndcg": 0.05542367401335553,
+        "latency_s": 0.0036279052181635053,
+        "n_users": 100
+      },
+      "plan1_7_pre": {
+        "recall": 0.026771535594840135,
+        "ndcg": 0.05569866592769382,
+        "latency_s": 0.001205027429095935,
+        "n_users": 100
+      },
+      "plan1_7_post": {
+        "recall": 0.026771535594840135,
+        "ndcg": 0.05489476415722458,
+        "latency_s": 0.0015947808092460036,
+        "n_users": 100
+      },
+      "greedy8": {
+        "recall": 0.025948333379481055,
+        "ndcg": 0.05310062292367974,
+        "latency_s": 0.003627885621099267,
+        "n_users": 100
+      },
+      "plan1_8_pre": {
+        "recall": 0.0267098071997784,
+        "ndcg": 0.05410956589307335,
+        "latency_s": 0.001205672750074882,
+        "n_users": 100
+      },
+      "plan1_8_post": {
+        "recall": 0.0267098071997784,
+        "ndcg": 0.05379596837091873,
+        "latency_s": 0.001598778579500504,
+        "n_users": 100
+      },
+      "greedy9": {
+        "recall": 0.03584001124013121,
+        "ndcg": 0.056138984026089606,
+        "latency_s": 0.0037110721596400253,
+        "n_users": 100
+      },
+      "plan1_9_pre": {
+        "recall": 0.026771535594840135,
+        "ndcg": 0.05569866592769382,
+        "latency_s": 0.0011999681795714424,
+        "n_users": 100
+      },
+      "plan1_9_post": {
+        "recall": 0.023719385947462913,
+        "ndcg": 0.049848741794493084,
+        "latency_s": 0.0016024215397192165,
+        "n_users": 100
+      },
+      "greedy10": {
+        "recall": 0.03584001124013121,
+        "ndcg": 0.056138984026089606,
+        "latency_s": 0.003692932981066406,
+        "n_users": 100
+      },
+      "plan1_10_pre": {
+        "recall": 0.0267098071997784,
+        "ndcg": 0.055266184963016815,
+        "latency_s": 0.0012005213022348471,
+        "n_users": 100
+      },
+      "plan1_10_post": {
+        "recall": 0.023719385947462913,
+        "ndcg": 0.05104894826651602,
+        "latency_s": 0.0015978008293313906,
+        "n_users": 100
+      },
+      "greedy11": {
+        "recall": 0.018342043073633508,
+        "ndcg": 0.04667681773758298,
+        "latency_s": 0.003699598581006285,
+        "n_users": 100
+      },
+      "plan1_11_pre": {
+        "recall": 0.018429344660935095,
+        "ndcg": 0.04735732830225417,
+        "latency_s": 0.001203800942748785,
+        "n_users": 100
+      },
+      "plan1_11_post": {
+        "recall": 0.018562501627425395,
+        "ndcg": 0.04938696643793542,
+        "latency_s": 0.0016033294203225523,
+        "n_users": 100
+      },
+      "beam_3_0": {
+        "recall": 0.04855273701783061,
+        "ndcg": 0.09519663575164451,
+        "latency_s": 0.012171630529337563,
+        "n_users": 100
+      },
+      "beam_3_1": {
+        "recall": 0.04855273701783061,
+        "ndcg": 0.09437362226530004,
+        "latency_s": 0.03191770692181308,
+        "n_users": 100
+      },
+      "beam_3_2": {
+        "recall": 0.04823015637266932,
+        "ndcg": 0.09364839898791903,
+        "latency_s": 0.023003054461732973,
+        "n_users": 100
+      },
+      "beam_3_3": {
+        "recall": 0.04826798990512651,
+        "ndcg": 0.0941169044143057,
+        "latency_s": 0.02521383264858741,
+        "n_users": 100
+      },
+      "mcts_3_0": {
+        "recall": 0.048319390117817045,
+        "ndcg": 0.08801509377474175,
+        "latency_s": 0.37325686851923817,
+        "n_users": 100
+      },
+      "mcts_3_1": {
+        "recall": 0.048056232223080204,
+        "ndcg": 0.08737141392302977,
+        "latency_s": 0.7147688536223723,
+        "n_users": 100
+      },
+      "mcts_3_2": {
+        "recall": 0.04816612233297032,
+        "ndcg": 0.09137198049212213,
+        "latency_s": 0.7503042130096582,
+        "n_users": 100
+      },
+      "mcts_3_3": {
+        "recall": 0.04816612233297032,
+        "ndcg": 0.09020952797798397,
+        "latency_s": 0.7507803880915163,
+        "n_users": 100
+      },
+      "beam_4_0": {
+        "recall": 0.048068866050088685,
+        "ndcg": 0.09354888466872914,
+        "latency_s": 0.012077448190539145,
+        "n_users": 100
+      },
+      "beam_4_1": {
+        "recall": 0.048391446695249966,
+        "ndcg": 0.09451598051929913,
+        "latency_s": 0.031985715519986115,
+        "n_users": 100
+      },
+      "beam_4_2": {
+        "recall": 0.048068866050088685,
+        "ndcg": 0.093244509313081,
+        "latency_s": 0.02309607746923575,
+        "n_users": 100
+      },
+      "beam_4_3": {
+        "recall": 0.048391446695249966,
+        "ndcg": 0.09509652719949456,
+        "latency_s": 0.025338314909022303,
+        "n_users": 100
+      },
+      "mcts_4_0": {
+        "recall": 0.048442846907940505,
+        "ndcg": 0.08950674882583375,
+        "latency_s": 0.3731300757691497,
+        "n_users": 100
+      },
+      "mcts_4_1": {
+        "recall": 0.048056232223080204,
+        "ndcg": 0.08862958713898571,
+        "latency_s": 0.7145437803823733,
+        "n_users": 100
+      },
+      "mcts_4_2": {
+        "recall": 0.048179689013203665,
+        "ndcg": 0.0913415529425151,
+        "latency_s": 0.7496148264891235,
+        "n_users": 100
+      },
+      "mcts_4_3": {
+        "recall": 0.04828957912309377,
+        "ndcg": 0.09151967266059448,
+        "latency_s": 0.7516720040587824,
+        "n_users": 100
+      }
+    },
+    "selected_tree_name": "beam_3_0",
+    "best_static_name": "popularity",
+    "top_reward_indices": [
+      3,
+      4
+    ],
+    "criterion": "validation mean user nDCG; no test evaluation"
+  },
+  "ML-1M/LLN": {
+    "mf": {
+      "path": "/root/work/mf-mdp-planning-gain/outputs/training_20261217/ML-1M_LLN_profile1",
+      "profile": 1,
+      "mf": {
+        "factors": 64,
+        "alpha": 5.0,
+        "reg": 1.0,
+        "seed": 0,
+        "max_epochs": 80
+      },
+      "epoch": 5,
+      "validation_ndcg": 0.07443804284950588,
+      "factor_sha256": "6c723d2a54e714ee903eb7209f505c664628c98e2928108e877f84a775e5dd29"
+    },
+    "methods": [
+      {
+        "name": "popularity",
+        "family": "popularity"
+      },
+      {
+        "name": "static_dot",
+        "family": "static_dot"
+      },
+      {
+        "name": "static_cos",
+        "family": "static_cos"
+      },
+      {
+        "name": "legacy_mcts",
+        "family": "legacy_mcts"
+      },
+      {
+        "name": "plan1",
+        "family": "plan1",
+        "reward": {
+          "sim": "cos",
+          "transition": "matched",
+          "alpha": 5.0,
+          "eta": 0.1,
+          "timing": "post"
+        }
+      },
+      {
+        "name": "greedy",
+        "family": "greedy",
+        "reward": {
+          "sim": "cos",
+          "transition": "unit",
+          "alpha": 5.0,
+          "eta": 0.0,
+          "timing": "pre"
+        }
+      },
+      {
+        "name": "beam",
+        "family": "beam",
+        "reward": {
+          "sim": "cos",
+          "transition": "unit",
+          "alpha": 5.0,
+          "eta": 0.0,
+          "timing": "pre"
+        },
+        "settings": {
+          "beam_width": 4,
+          "width": 10,
+          "gamma": 0.95
+        }
+      },
+      {
+        "name": "mcts",
+        "family": "mcts",
+        "reward": {
+          "sim": "cos",
+          "transition": "unit",
+          "alpha": 5.0,
+          "eta": 0.0,
+          "timing": "pre"
+        },
+        "settings": {
+          "simulations": 256,
+          "width": 20,
+          "c_uct": 0.1
+        }
+      },
+      {
+        "name": "selected_tree",
+        "family": "mcts",
+        "reward": {
+          "sim": "cos",
+          "transition": "unit",
+          "alpha": 5.0,
+          "eta": 0.0,
+          "timing": "pre"
+        },
+        "settings": {
+          "simulations": 256,
+          "width": 20,
+          "c_uct": 0.1
+        }
+      },
+      {
+        "name": "greedy_tree_reward",
+        "family": "greedy",
+        "reward": {
+          "sim": "cos",
+          "transition": "unit",
+          "alpha": 5.0,
+          "eta": 0.0,
+          "timing": "pre"
+        },
+        "settings": {
+          "width": 20,
+          "gamma": 0.95
+        }
+      }
+    ],
+    "validation_scores": {
+      "popularity": {
+        "recall": 0.03,
+        "ndcg": 0.027767724579595754,
+        "latency_s": 0.0003881750590517186,
+        "n_users": 100
+      },
+      "static_dot": {
+        "recall": 0.062,
+        "ndcg": 0.05239128381840346,
+        "latency_s": 0.00032006297988118604,
+        "n_users": 100
+      },
+      "static_cos": {
+        "recall": 0.066,
+        "ndcg": 0.05534630255671144,
+        "latency_s": 0.00041267823078669605,
+        "n_users": 100
+      },
+      "legacy_mcts": {
+        "recall": 0.06799999999999999,
+        "ndcg": 0.056305770836726804,
+        "latency_s": 0.19561717606149615,
+        "n_users": 100
+      },
+      "greedy0": {
+        "recall": 0.05,
+        "ndcg": 0.045382473438865104,
+        "latency_s": 0.0037155531713506207,
+        "n_users": 100
+      },
+      "plan1_0_pre": {
+        "recall": 0.062,
+        "ndcg": 0.05239128381840346,
+        "latency_s": 0.0012493012598133646,
+        "n_users": 100
+      },
+      "plan1_0_post": {
+        "recall": 0.062,
+        "ndcg": 0.051493290296025035,
+        "latency_s": 0.0011899751794408075,
+        "n_users": 100
+      },
+      "greedy1": {
+        "recall": 0.05,
+        "ndcg": 0.045382473438865104,
+        "latency_s": 0.0035646290302975103,
+        "n_users": 100
+      },
+      "plan1_1_pre": {
+        "recall": 0.062,
+        "ndcg": 0.05243186491131901,
+        "latency_s": 0.001184832169674337,
+        "n_users": 100
+      },
+      "plan1_1_post": {
+        "recall": 0.062,
+        "ndcg": 0.05144433292358151,
+        "latency_s": 0.0011852679401636124,
+        "n_users": 100
+      },
+      "greedy2": {
+        "recall": 0.057999999999999996,
+        "ndcg": 0.04939509177343995,
+        "latency_s": 0.0035620588099118324,
+        "n_users": 100
+      },
+      "plan1_2_pre": {
+        "recall": 0.062,
+        "ndcg": 0.052609267786604075,
+        "latency_s": 0.0011830050696153194,
+        "n_users": 100
+      },
+      "plan1_2_post": {
+        "recall": 0.06,
+        "ndcg": 0.05141089096008989,
+        "latency_s": 0.0011788788897683844,
+        "n_users": 100
+      },
+      "greedy3": {
+        "recall": 0.054000000000000006,
+        "ndcg": 0.04744879501609312,
+        "latency_s": 0.003620038231019862,
+        "n_users": 100
+      },
+      "plan1_3_pre": {
+        "recall": 0.062,
+        "ndcg": 0.05239128381840346,
+        "latency_s": 0.001187363142380491,
+        "n_users": 100
+      },
+      "plan1_3_post": {
+        "recall": 0.06,
+        "ndcg": 0.048990828858158364,
+        "latency_s": 0.0011821753211552278,
+        "n_users": 100
+      },
+      "greedy4": {
+        "recall": 0.054000000000000006,
+        "ndcg": 0.04740821392317758,
+        "latency_s": 0.0036368392902659252,
+        "n_users": 100
+      },
+      "plan1_4_pre": {
+        "recall": 0.062,
+        "ndcg": 0.05249880474294681,
+        "latency_s": 0.0011893577981390991,
+        "n_users": 100
+      },
+      "plan1_4_post": {
+        "recall": 0.06199999999999999,
+        "ndcg": 0.049827709019102044,
+        "latency_s": 0.0011839577803038992,
+        "n_users": 100
+      },
+      "greedy5": {
+        "recall": 0.057999999999999996,
+        "ndcg": 0.05081130405314604,
+        "latency_s": 0.0036482401806279085,
+        "n_users": 100
+      },
+      "plan1_5_pre": {
+        "recall": 0.054000000000000006,
+        "ndcg": 0.048583220714286855,
+        "latency_s": 0.0011901094208587892,
+        "n_users": 100
+      },
+      "plan1_5_post": {
+        "recall": 0.05800000000000001,
+        "ndcg": 0.049544464035340734,
+        "latency_s": 0.0011806472524767742,
+        "n_users": 100
+      },
+      "greedy6": {
+        "recall": 0.07,
+        "ndcg": 0.05702646246942562,
+        "latency_s": 0.00382732442143606,
+        "n_users": 100
+      },
+      "plan1_6_pre": {
+        "recall": 0.066,
+        "ndcg": 0.05534630255671144,
+        "latency_s": 0.001215598590206355,
+        "n_users": 100
+      },
+      "plan1_6_post": {
+        "recall": 0.066,
+        "ndcg": 0.0552956598197403,
+        "latency_s": 0.0017715687199961394,
+        "n_users": 100
+      },
+      "greedy7": {
+        "recall": 0.068,
+        "ndcg": 0.056046069611112054,
+        "latency_s": 0.00371600857906742,
+        "n_users": 100
+      },
+      "plan1_7_pre": {
+        "recall": 0.066,
+        "ndcg": 0.05534630255671144,
+        "latency_s": 0.0012239739898359404,
+        "n_users": 100
+      },
+      "plan1_7_post": {
+        "recall": 0.066,
+        "ndcg": 0.055503535315997256,
+        "latency_s": 0.0016310843417886645,
+        "n_users": 100
+      },
+      "greedy8": {
+        "recall": 0.064,
+        "ndcg": 0.054417472517139506,
+        "latency_s": 0.003718947530724108,
+        "n_users": 100
+      },
+      "plan1_8_pre": {
+        "recall": 0.064,
+        "ndcg": 0.0542370356654686,
+        "latency_s": 0.0012201607623137534,
+        "n_users": 100
+      },
+      "plan1_8_post": {
+        "recall": 0.066,
+        "ndcg": 0.05560900991364462,
+        "latency_s": 0.0016322102403501049,
+        "n_users": 100
+      },
+      "greedy9": {
+        "recall": 0.052000000000000005,
+        "ndcg": 0.049117354010777145,
+        "latency_s": 0.0038189210975542666,
+        "n_users": 100
+      },
+      "plan1_9_pre": {
+        "recall": 0.066,
+        "ndcg": 0.05534630255671144,
+        "latency_s": 0.0012295529211405665,
+        "n_users": 100
+      },
+      "plan1_9_post": {
+        "recall": 0.068,
+        "ndcg": 0.05649122454796499,
+        "latency_s": 0.00162680174165871,
+        "n_users": 100
+      },
+      "greedy10": {
+        "recall": 0.048,
+        "ndcg": 0.04701965683526958,
+        "latency_s": 0.0037661909114103764,
+        "n_users": 100
+      },
+      "plan1_10_pre": {
+        "recall": 0.066,
+        "ndcg": 0.05519616139744629,
+        "latency_s": 0.0012209848000202328,
+        "n_users": 100
+      },
+      "plan1_10_post": {
+        "recall": 0.06999999999999999,
+        "ndcg": 0.0577613343092201,
+        "latency_s": 0.001631031368742697,
+        "n_users": 100
+      },
+      "greedy11": {
+        "recall": 0.04,
+        "ndcg": 0.03892396973012526,
+        "latency_s": 0.0037648136183270255,
+        "n_users": 100
+      },
+      "plan1_11_pre": {
+        "recall": 0.05,
+        "ndcg": 0.0438972506461967,
+        "latency_s": 0.0012136542296502738,
+        "n_users": 100
+      },
+      "plan1_11_post": {
+        "recall": 0.055999999999999994,
+        "ndcg": 0.05020170933631572,
+        "latency_s": 0.0016200606097117997,
+        "n_users": 100
+      },
+      "beam_6_0": {
+        "recall": 0.06999999999999999,
+        "ndcg": 0.05681574333535092,
+        "latency_s": 0.01271955215925118,
+        "n_users": 100
+      },
+      "beam_6_1": {
+        "recall": 0.06799999999999999,
+        "ndcg": 0.05595930982615636,
+        "latency_s": 0.03381571063946467,
+        "n_users": 100
+      },
+      "beam_6_2": {
+        "recall": 0.06799999999999999,
+        "ndcg": 0.05595930982615636,
+        "latency_s": 0.024308974630839655,
+        "n_users": 100
+      },
+      "beam_6_3": {
+        "recall": 0.06799999999999999,
+        "ndcg": 0.056106672305018125,
+        "latency_s": 0.026402008730801754,
+        "n_users": 100
+      },
+      "mcts_6_0": {
+        "recall": 0.072,
+        "ndcg": 0.057603374799677545,
+        "latency_s": 0.390568548727897,
+        "n_users": 100
+      },
+      "mcts_6_1": {
+        "recall": 0.072,
+        "ndcg": 0.05598080070894643,
+        "latency_s": 0.7533502676791977,
+        "n_users": 100
+      },
+      "mcts_6_2": {
+        "recall": 0.072,
+        "ndcg": 0.058722263495793695,
+        "latency_s": 0.7856001340394141,
+        "n_users": 100
+      },
+      "mcts_6_3": {
+        "recall": 0.072,
+        "ndcg": 0.05621878468501192,
+        "latency_s": 0.7855402409590897,
+        "n_users": 100
+      },
+      "beam_7_0": {
+        "recall": 0.068,
+        "ndcg": 0.055685209317772204,
+        "latency_s": 0.012606266740185675,
+        "n_users": 100
+      },
+      "beam_7_1": {
+        "recall": 0.066,
+        "ndcg": 0.054978916967842795,
+        "latency_s": 0.03391610048915027,
+        "n_users": 100
+      },
+      "beam_7_2": {
+        "recall": 0.066,
+        "ndcg": 0.054978916967842795,
+        "latency_s": 0.024216018658771644,
+        "n_users": 100
+      },
+      "beam_7_3": {
+        "recall": 0.068,
+        "ndcg": 0.05610667230501813,
+        "latency_s": 0.026531092209334018,
+        "n_users": 100
+      },
+      "mcts_7_0": {
+        "recall": 0.07,
+        "ndcg": 0.055448821545389305,
+        "latency_s": 0.3912111276207725,
+        "n_users": 100
+      },
+      "mcts_7_1": {
+        "recall": 0.07,
+        "ndcg": 0.05500040785063286,
+        "latency_s": 0.7554192652198253,
+        "n_users": 100
+      },
+      "mcts_7_2": {
+        "recall": 0.07,
+        "ndcg": 0.05730216109028218,
+        "latency_s": 0.7855714181199437,
+        "n_users": 100
+      },
+      "mcts_7_3": {
+        "recall": 0.07,
+        "ndcg": 0.056567710241505476,
+        "latency_s": 0.7865699416794815,
+        "n_users": 100
+      }
+    },
+    "selected_tree_name": "mcts_6_2",
+    "best_static_name": "static_cos",
+    "top_reward_indices": [
+      6,
+      7
+    ],
+    "criterion": "validation mean user nDCG; no test evaluation"
+  }
+}

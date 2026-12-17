@@ -1,0 +1,10 @@
+{
+  "partial": false,
+  "hashes": 856,
+  "ranking_rows": 688256,
+  "runtime_source_records": 128,
+  "training_jobs": 40,
+  "planner_selections": 4,
+  "test_jobs": 12,
+  "summarizer_sha256": "4f1f7027b5b07371249e360e4c9439cacda4cc1383dfb023d88e2b15256ed26a"
+}

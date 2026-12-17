@@ -1,3 +1,72 @@
+## Stronger MF and useful planning completed — 2026-12-17
+
+Owner explicitly changes goal: stop waiting for author settings; investigate
+undertraining and seek measured planning gains against strong baselines. Do not
+ask for unavailable author configs. New empirical study, not exact reproduction.
+Server /root/work/mf-mdp-planning-gain, independent venv, implicit0.7.3 GPU on L4,
+CUDA13 + rmm-cu13 26.2.0. Code protocol commit751db8c, already pushed. Reports:
+research/planning_gain/findings_ru.md, tables_ru.md, learning_curves.pdf.
+
+All queues completed exit0: training_20261217(40profiles), planning_20261217
+(4selections+8extra fits+12tests), reporting_20261217(reference/audit/summary/render).
+Reference12evaluations use saved old d48/alpha40/reg.1/10-iteration factors on
+exact new200-user cohorts. Raw JSON/JSONL copied to outputs/planning_gain/server.
+Factor checkpoints/datasets/predictions not committed. All runtime sources match;
+51shared source-file hashes match local/server;64config input identities and10
+complete prepared-input manifests verified.4math tests passed.688256ranking
+rows independently recomputed;964server artifact hashes including factors and
+856transferred artifact hashes.128strict runtime source records.90checkpoint
+solver checks, max sampled item residual6.45e-5; max independent loss discrepancy
+.1529%. ML real GPU preflight vs saved NumPy factors relative error5e-6.
+
+H14 processes were unexpectedly running. Reversibly SIGSTOP-paused14processes
+under owner's earlier stop instruction. PID/start-time record in server outputs/
+h14_paused_for_planning_gain.json. Do not resume silently. No new H14/GRPO jobs.
+
+Data splits/filtering unchanged: KuaiRec primary official small/watch_ratio>2;
+ML/YAM previous common_v1; official VK full slices. All-catalog training and
+full-target denominators; VK/YAM action pooltop5000. Fixed original MF curves
+(d48/40/.1,seed0,epochs1/5/10/20/40/80) on all10dataset/protocol conditions:
+no80-iteration winner. Falling train loss does not imply better future ranking.
+ML+Kuai grid selected MF/checkpoint by validation-dot nDCG on up to1000users.
+Selected: ML LLN64/5/1/5epochs;ML GTS64/5/1/80;Kuai LLN128/5/10/1;
+Kuai GTS64/20/1/1. Then100valid users for planners,200fixed testusers,3factorseeds.
+Test periods previously inspected: exploratory, not fresh confirmatory holdout.
+
+Mean test nDCG old-dot -> tuned-dot: ML LLN.061619->.070854;
+ML GTS.114842->.152032;Kuai LLN.010098->.019121;Kuai GTS.012594->.017423.
+Paired nDCG CI above0 only ML GTS andKuai LLN. Old cosine onKuai LLN.020555
+still exceeds tuned dot; popularity remains essential (Kuai LLN.030906).
+
+Main positive: Kuai GTS Plan1 Recall.025082/nDCG.020896 vs dot.021243/.017423.
+Differences+.003839 CI[.001171,.007063], +.003473 CI[.001660,.005566].
+Plan1 selected onvalidation: post-transition dot, eta0, training-consistent
+firstpositive confidence1,p0 ->1+alpha,p1 (deltaA=alpha*vv', deltab=(1+alpha)*v).
+This differs from paper unitaddition. Approximately+18%Recall/+20%nDCG; not
+long-horizon tree gain or recovered author configuration.
+
+Selected tree Kuai GTS.021481/.017768: nDCG delta+.000345 CI[-.000008,.000827].
+No strictly positive95%CI for selected tree vs validation-selected beststatic
+or matchedgreedy on any of4conditions. Tree vs weaker cosine can be positive;
+do not call that an advantage over the stronger dot/popularity baselines.
+ML LLN tuned-dot.085/.070854 exceeds all planner means. ML GTS Plan1
+.052826/.157871 exceeds dot means, but popularity nDCG.166992 is higher.
+Kuai LLN popularity.046/.030906 exceeds all planner means.
+
+New MCTS uses complete greedy remaining-horizon rollout, compared to old MCTS
+control and beam. Selected MCTS256/width20 still yields only2.1-2.3explicit tree
+positions then greedy tail; beam selected forML GTS has10searched positions.
+Do not imply all MCTS paths are10deep or universal tree uselessness. Selection
+screens12rewards(dot/cos x unit/matched x eta0/.1/1), top2greedy settings then
+4beam+4MCTS grids each. Details frozen in protocol/configs. Selection100-user
+sample differs from1000-user MF sample; validate more broadly in followup.
+
+Kuai GTS200-user target coverage:17.44%pairs in available trained catalog,
+36.5%users have noavailable target, attainable mean Recall ceiling.139814.
+Alltargets remain denominator. No new planner grid onYAM/VK in this series;
+only learning curves there. Next useful direction: validate one-step matched
+transition onlarger validation/fresh temporal holdout, keeping dot/popularity.
+
 ## Official-source continuation completed; verified 2026-12-17
 
 Owner requested proper official datasets to reproduce arXiv:2607.02115v2.

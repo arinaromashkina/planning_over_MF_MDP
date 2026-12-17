@@ -2,6 +2,21 @@
 
 **Arina Romashkina — Central University**
 
+## Stronger iALS and planning gains (December 17, 2026)
+
+[Findings (Russian)](research/planning_gain/findings_ru.md) ·
+[Full baseline and planner tables](research/planning_gain/tables_ru.md) ·
+[Learning curves](research/planning_gain/learning_curves.pdf) ·
+[Protocol and commands](research/planning_gain/README.md)
+
+Completed learning curves on all five datasets and validation-selected MF/planner
+comparisons on ML-1M and KuaiRec. Static-dot means improve after tuning. On
+KuaiRec GTS, training-consistent one-step post-dot scoring improves Recall and
+nDCG over the selected dot baseline, with exploratory paired intervals above
+zero. The tested tree budgets do not establish an advantage over strong static
+baselines or matched greedy controls. This empirical study proceeds without
+unavailable author settings; it does not claim exact article reproduction.
+
 ## Official-data reproduction continuation (December 16–17, 2026)
 
 [Findings (Russian)](research/official_data/findings_ru.md) ·
