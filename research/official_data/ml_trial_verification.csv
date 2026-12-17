@@ -1,0 +1,17 @@
+job,rows_checked,hashes_checked
+ML-1M_GTS_trial0,488,4
+ML-1M_GTS_trial1,488,4
+ML-1M_GTS_trial2,488,4
+ML-1M_GTS_trial3,488,4
+ML-1M_GTS_trial4,488,4
+ML-1M_GTS_trial5,488,4
+ML-1M_GTS_trial6,488,4
+ML-1M_GTS_trial7,488,4
+ML-1M_LLN_trial0,1000,4
+ML-1M_LLN_trial1,1000,4
+ML-1M_LLN_trial2,1000,4
+ML-1M_LLN_trial3,1000,4
+ML-1M_LLN_trial4,1000,4
+ML-1M_LLN_trial5,1000,4
+ML-1M_LLN_trial6,1000,4
+ML-1M_LLN_trial7,1000,4

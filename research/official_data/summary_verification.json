@@ -1,0 +1,18 @@
+{
+  "complete": true,
+  "completed_jobs": {
+    "previous": 30,
+    "official": 36,
+    "repeat": 6,
+    "daily": 6,
+    "profile": 6
+  },
+  "ranking_rows_recomputed": 159090,
+  "new_ranking_rows_recomputed": 108000,
+  "downloaded_hashes_checked": 588,
+  "validation_grid_trials": 16,
+  "validation_grid_rows_recomputed": 11904,
+  "validation_grid_hashes_checked": 64,
+  "aggregator_sha256": "e14e7a21a7adac29a2c7b9b350026ac37fdd93e9b00e92537d91a8bf65096de9",
+  "repeat_inputs_verified_against_reference": true
+}

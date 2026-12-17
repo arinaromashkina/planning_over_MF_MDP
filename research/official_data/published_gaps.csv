@@ -1,0 +1,337 @@
+condition,dataset,protocol,method,metric,n_seeds,measured,published,difference,comparison_scope
+previous_KuaiRec,KuaiRec,GTS,paper_static_dot,recall,3,0.005910620659654244,0.0321,-0.026189379340345754,source and unpublished author settings not fully matched
+previous_KuaiRec,KuaiRec,GTS,paper_static_dot,ndcg,3,0.10592601837889655,0.0324,0.07352601837889655,source and unpublished author settings not fully matched
+previous_KuaiRec,KuaiRec,GTS,paper_plan1_pre_dot,recall,3,0.005910620659654244,0.03,-0.024089379340345756,source and unpublished author settings not fully matched
+previous_KuaiRec,KuaiRec,GTS,paper_plan1_pre_dot,ndcg,3,0.10574550877350875,0.03,0.07574550877350875,source and unpublished author settings not fully matched
+previous_KuaiRec,KuaiRec,GTS,paper_plan1_pre_cos,recall,3,0.004834316991332383,0.0286,-0.023765683008667618,source and unpublished author settings not fully matched
+previous_KuaiRec,KuaiRec,GTS,paper_plan1_pre_cos,ndcg,3,0.0883192056146891,0.0322,0.056119205614689104,source and unpublished author settings not fully matched
+previous_KuaiRec,KuaiRec,GTS,paper_plan1_post_dot,recall,3,0.0058958771796565265,0.03,-0.024104122820343472,source and unpublished author settings not fully matched
+previous_KuaiRec,KuaiRec,GTS,paper_plan1_post_dot,ndcg,3,0.10523872408672257,0.03,0.07523872408672257,source and unpublished author settings not fully matched
+previous_KuaiRec,KuaiRec,GTS,paper_plan1_post_cos,recall,3,0.004834316991332383,0.0286,-0.023765683008667618,source and unpublished author settings not fully matched
+previous_KuaiRec,KuaiRec,GTS,paper_plan1_post_cos,ndcg,3,0.0883192056146891,0.0322,0.056119205614689104,source and unpublished author settings not fully matched
+previous_KuaiRec,KuaiRec,GTS,paper_mcts,recall,3,0.004834316991332383,0.0288,-0.023965683008667617,source and unpublished author settings not fully matched
+previous_KuaiRec,KuaiRec,GTS,paper_mcts,ndcg,3,0.0883192056146891,0.0328,0.0555192056146891,source and unpublished author settings not fully matched
+previous_KuaiRec,KuaiRec,LLN,paper_static_dot,recall,3,0.008,0.0993,-0.09129999999999999,source and unpublished author settings not fully matched
+previous_KuaiRec,KuaiRec,LLN,paper_static_dot,ndcg,3,0.006952394075040169,0.0712,-0.06424760592495983,source and unpublished author settings not fully matched
+previous_KuaiRec,KuaiRec,LLN,paper_plan1_pre_dot,recall,3,0.008,0.091,-0.08299999999999999,source and unpublished author settings not fully matched
+previous_KuaiRec,KuaiRec,LLN,paper_plan1_pre_dot,ndcg,3,0.006952394075040169,0.065,-0.05804760592495983,source and unpublished author settings not fully matched
+previous_KuaiRec,KuaiRec,LLN,paper_plan1_pre_cos,recall,3,0.012888888888888889,0.1082,-0.09531111111111111,source and unpublished author settings not fully matched
+previous_KuaiRec,KuaiRec,LLN,paper_plan1_pre_cos,ndcg,3,0.0112093934100271,0.0784,-0.06719060658997289,source and unpublished author settings not fully matched
+previous_KuaiRec,KuaiRec,LLN,paper_plan1_post_dot,recall,3,0.008,0.091,-0.08299999999999999,source and unpublished author settings not fully matched
+previous_KuaiRec,KuaiRec,LLN,paper_plan1_post_dot,ndcg,3,0.00694337605439227,0.065,-0.05805662394560773,source and unpublished author settings not fully matched
+previous_KuaiRec,KuaiRec,LLN,paper_plan1_post_cos,recall,3,0.012888888888888889,0.1082,-0.09531111111111111,source and unpublished author settings not fully matched
+previous_KuaiRec,KuaiRec,LLN,paper_plan1_post_cos,ndcg,3,0.0112093934100271,0.0784,-0.06719060658997289,source and unpublished author settings not fully matched
+previous_KuaiRec,KuaiRec,LLN,paper_mcts,recall,3,0.012888888888888889,0.1107,-0.09781111111111111,source and unpublished author settings not fully matched
+previous_KuaiRec,KuaiRec,LLN,paper_mcts,ndcg,3,0.0112093934100271,0.08,-0.06879060658997291,source and unpublished author settings not fully matched
+previous_ML-1M,ML-1M,GTS,paper_static_dot,recall,3,0.039785579899956826,0.0429,-0.003114420100043175,source and unpublished author settings not fully matched
+previous_ML-1M,ML-1M,GTS,paper_static_dot,ndcg,3,0.11749586142879093,0.1446,-0.02710413857120908,source and unpublished author settings not fully matched
+previous_ML-1M,ML-1M,GTS,paper_plan1_pre_dot,recall,3,0.03947709354245086,0.0436,-0.00412290645754914,source and unpublished author settings not fully matched
+previous_ML-1M,ML-1M,GTS,paper_plan1_pre_dot,ndcg,3,0.11736274200315666,0.1345,-0.017137257996843347,source and unpublished author settings not fully matched
+previous_ML-1M,ML-1M,GTS,paper_plan1_pre_cos,recall,3,0.043079924394708924,0.0453,-0.002220075605291076,source and unpublished author settings not fully matched
+previous_ML-1M,ML-1M,GTS,paper_plan1_pre_cos,ndcg,3,0.12269360660851854,0.1552,-0.03250639339148147,source and unpublished author settings not fully matched
+previous_ML-1M,ML-1M,GTS,paper_plan1_post_dot,recall,3,0.03961452082057059,0.0436,-0.003985479179429409,source and unpublished author settings not fully matched
+previous_ML-1M,ML-1M,GTS,paper_plan1_post_dot,ndcg,3,0.11707176812838867,0.1345,-0.01742823187161134,source and unpublished author settings not fully matched
+previous_ML-1M,ML-1M,GTS,paper_plan1_post_cos,recall,3,0.04313608513060823,0.0453,-0.00216391486939177,source and unpublished author settings not fully matched
+previous_ML-1M,ML-1M,GTS,paper_plan1_post_cos,ndcg,3,0.12271762100802203,0.1552,-0.03248237899197798,source and unpublished author settings not fully matched
+previous_ML-1M,ML-1M,GTS,paper_mcts,recall,3,0.04412833253462033,0.0429,0.0012283325346203328,source and unpublished author settings not fully matched
+previous_ML-1M,ML-1M,GTS,paper_mcts,ndcg,3,0.1236386058847856,0.1484,-0.0247613941152144,source and unpublished author settings not fully matched
+previous_ML-1M,ML-1M,LLN,paper_static_dot,recall,3,0.06,0.0694,-0.009400000000000006,source and unpublished author settings not fully matched
+previous_ML-1M,ML-1M,LLN,paper_static_dot,ndcg,3,0.05084472880985039,0.0567,-0.0058552711901496135,source and unpublished author settings not fully matched
+previous_ML-1M,ML-1M,LLN,paper_plan1_pre_dot,recall,3,0.06,0.063,-0.0030000000000000027,source and unpublished author settings not fully matched
+previous_ML-1M,ML-1M,LLN,paper_plan1_pre_dot,ndcg,3,0.05084472880985039,0.0513,-0.0004552711901496115,source and unpublished author settings not fully matched
+previous_ML-1M,ML-1M,LLN,paper_plan1_pre_cos,recall,3,0.06844444444444446,0.0762,-0.007755555555555543,source and unpublished author settings not fully matched
+previous_ML-1M,ML-1M,LLN,paper_plan1_pre_cos,ndcg,3,0.05770120295057113,0.0612,-0.0034987970494288687,source and unpublished author settings not fully matched
+previous_ML-1M,ML-1M,LLN,paper_plan1_post_dot,recall,3,0.06,0.063,-0.0030000000000000027,source and unpublished author settings not fully matched
+previous_ML-1M,ML-1M,LLN,paper_plan1_post_dot,ndcg,3,0.05088411866768957,0.0513,-0.00041588133231042906,source and unpublished author settings not fully matched
+previous_ML-1M,ML-1M,LLN,paper_plan1_post_cos,recall,3,0.0688888888888889,0.0762,-0.007311111111111102,source and unpublished author settings not fully matched
+previous_ML-1M,ML-1M,LLN,paper_plan1_post_cos,ndcg,3,0.057938286875671326,0.0612,-0.0032617131243286718,source and unpublished author settings not fully matched
+previous_ML-1M,ML-1M,LLN,paper_mcts,recall,3,0.06844444444444445,0.0764,-0.007955555555555549,source and unpublished author settings not fully matched
+previous_ML-1M,ML-1M,LLN,paper_mcts,ndcg,3,0.05772267443726855,0.0611,-0.003377325562731452,source and unpublished author settings not fully matched
+previous_VK_IP,VK_IP,GTS,paper_static_dot,recall,3,0.041666666666666664,0.0093,0.03236666666666667,source and unpublished author settings not fully matched
+previous_VK_IP,VK_IP,GTS,paper_static_dot,ndcg,3,0.041666666666666664,0.008,0.033666666666666664,source and unpublished author settings not fully matched
+previous_VK_IP,VK_IP,GTS,paper_plan1_pre_dot,recall,3,0.041666666666666664,0.0089,0.032766666666666666,source and unpublished author settings not fully matched
+previous_VK_IP,VK_IP,GTS,paper_plan1_pre_dot,ndcg,3,0.041666666666666664,0.0081,0.03356666666666666,source and unpublished author settings not fully matched
+previous_VK_IP,VK_IP,GTS,paper_plan1_pre_cos,recall,3,0.08333333333333333,0.0108,0.07253333333333332,source and unpublished author settings not fully matched
+previous_VK_IP,VK_IP,GTS,paper_plan1_pre_cos,ndcg,3,0.08333333333333333,0.0106,0.07273333333333333,source and unpublished author settings not fully matched
+previous_VK_IP,VK_IP,GTS,paper_plan1_post_dot,recall,3,0.041666666666666664,0.0089,0.032766666666666666,source and unpublished author settings not fully matched
+previous_VK_IP,VK_IP,GTS,paper_plan1_post_dot,ndcg,3,0.041666666666666664,0.0081,0.03356666666666666,source and unpublished author settings not fully matched
+previous_VK_IP,VK_IP,GTS,paper_plan1_post_cos,recall,3,0.08333333333333333,0.0108,0.07253333333333332,source and unpublished author settings not fully matched
+previous_VK_IP,VK_IP,GTS,paper_plan1_post_cos,ndcg,3,0.06795540639881073,0.0106,0.05735540639881073,source and unpublished author settings not fully matched
+previous_VK_IP,VK_IP,GTS,paper_mcts,recall,3,0.08333333333333333,0.0108,0.07253333333333332,source and unpublished author settings not fully matched
+previous_VK_IP,VK_IP,GTS,paper_mcts,ndcg,3,0.08333333333333333,0.0106,0.07273333333333333,source and unpublished author settings not fully matched
+previous_VK_IP,VK_IP,LLN,paper_static_dot,recall,3,0.08311111111111111,0.0201,0.0630111111111111,source and unpublished author settings not fully matched
+previous_VK_IP,VK_IP,LLN,paper_static_dot,ndcg,3,0.06486315781629982,0.0152,0.049663157816299826,source and unpublished author settings not fully matched
+previous_VK_IP,VK_IP,LLN,paper_plan1_pre_dot,recall,3,0.08355555555555555,0.0146,0.06895555555555555,source and unpublished author settings not fully matched
+previous_VK_IP,VK_IP,LLN,paper_plan1_pre_dot,ndcg,3,0.06602821910554894,0.0104,0.055628219105548944,source and unpublished author settings not fully matched
+previous_VK_IP,VK_IP,LLN,paper_plan1_pre_cos,recall,3,0.13244444444444445,0.0294,0.10304444444444445,source and unpublished author settings not fully matched
+previous_VK_IP,VK_IP,LLN,paper_plan1_pre_cos,ndcg,3,0.11219478512370752,0.0229,0.08929478512370752,source and unpublished author settings not fully matched
+previous_VK_IP,VK_IP,LLN,paper_plan1_post_dot,recall,3,0.08222222222222222,0.0146,0.06762222222222222,source and unpublished author settings not fully matched
+previous_VK_IP,VK_IP,LLN,paper_plan1_post_dot,ndcg,3,0.06441018787717907,0.0104,0.054010187877179074,source and unpublished author settings not fully matched
+previous_VK_IP,VK_IP,LLN,paper_plan1_post_cos,recall,3,0.13288888888888886,0.0294,0.10348888888888887,source and unpublished author settings not fully matched
+previous_VK_IP,VK_IP,LLN,paper_plan1_post_cos,ndcg,3,0.11379666821058111,0.0229,0.09089666821058111,source and unpublished author settings not fully matched
+previous_VK_IP,VK_IP,LLN,paper_mcts,recall,3,0.13555555555555554,0.0269,0.10865555555555553,source and unpublished author settings not fully matched
+previous_VK_IP,VK_IP,LLN,paper_mcts,ndcg,3,0.11440721806092691,0.0215,0.09290721806092692,source and unpublished author settings not fully matched
+previous_VK_UP,VK_UP,GTS,paper_static_dot,recall,3,0.0008602150537634409,0.0115,-0.010639784946236559,source and unpublished author settings not fully matched
+previous_VK_UP,VK_UP,GTS,paper_static_dot,ndcg,3,0.0008100123364942385,0.0115,-0.01068998766350576,source and unpublished author settings not fully matched
+previous_VK_UP,VK_UP,GTS,paper_plan1_pre_dot,recall,3,0.0008602150537634409,0.0096,-0.008739784946236558,source and unpublished author settings not fully matched
+previous_VK_UP,VK_UP,GTS,paper_plan1_pre_dot,ndcg,3,0.0008100123364942385,0.0105,-0.009689987663505761,source and unpublished author settings not fully matched
+previous_VK_UP,VK_UP,GTS,paper_plan1_pre_cos,recall,3,0.004301075268817205,0.0162,-0.011898924731182793,source and unpublished author settings not fully matched
+previous_VK_UP,VK_UP,GTS,paper_plan1_pre_cos,ndcg,3,0.002731666061232256,0.016,-0.013268333938767744,source and unpublished author settings not fully matched
+previous_VK_UP,VK_UP,GTS,paper_plan1_post_dot,recall,3,0.0008602150537634409,0.0096,-0.008739784946236558,source and unpublished author settings not fully matched
+previous_VK_UP,VK_UP,GTS,paper_plan1_post_dot,ndcg,3,0.0008100123364942385,0.0105,-0.009689987663505761,source and unpublished author settings not fully matched
+previous_VK_UP,VK_UP,GTS,paper_plan1_post_cos,recall,3,0.004301075268817205,0.0162,-0.011898924731182793,source and unpublished author settings not fully matched
+previous_VK_UP,VK_UP,GTS,paper_plan1_post_cos,ndcg,3,0.002731666061232256,0.016,-0.013268333938767744,source and unpublished author settings not fully matched
+previous_VK_UP,VK_UP,GTS,paper_mcts,recall,3,0.004301075268817205,0.0162,-0.011898924731182793,source and unpublished author settings not fully matched
+previous_VK_UP,VK_UP,GTS,paper_mcts,ndcg,3,0.002731666061232256,0.016,-0.013268333938767744,source and unpublished author settings not fully matched
+previous_VK_UP,VK_UP,LLN,paper_static_dot,recall,3,0.0006666666666666666,0.0161,-0.015433333333333334,source and unpublished author settings not fully matched
+previous_VK_UP,VK_UP,LLN,paper_static_dot,ndcg,3,0.0005652670087893602,0.0123,-0.011734732991210639,source and unpublished author settings not fully matched
+previous_VK_UP,VK_UP,LLN,paper_plan1_pre_dot,recall,3,0.0006666666666666666,0.0127,-0.012033333333333333,source and unpublished author settings not fully matched
+previous_VK_UP,VK_UP,LLN,paper_plan1_pre_dot,ndcg,3,0.0005652670087893602,0.0095,-0.008934732991210639,source and unpublished author settings not fully matched
+previous_VK_UP,VK_UP,LLN,paper_plan1_pre_cos,recall,3,0.0013333333333333333,0.026,-0.024666666666666667,source and unpublished author settings not fully matched
+previous_VK_UP,VK_UP,LLN,paper_plan1_pre_cos,ndcg,3,0.0016958010263680807,0.0192,-0.017504198973631917,source and unpublished author settings not fully matched
+previous_VK_UP,VK_UP,LLN,paper_plan1_post_dot,recall,3,0.0006666666666666666,0.0127,-0.012033333333333333,source and unpublished author settings not fully matched
+previous_VK_UP,VK_UP,LLN,paper_plan1_post_dot,ndcg,3,0.0005652670087893602,0.0095,-0.008934732991210639,source and unpublished author settings not fully matched
+previous_VK_UP,VK_UP,LLN,paper_plan1_post_cos,recall,3,0.0013333333333333333,0.026,-0.024666666666666667,source and unpublished author settings not fully matched
+previous_VK_UP,VK_UP,LLN,paper_plan1_post_cos,ndcg,3,0.0016958010263680807,0.0192,-0.017504198973631917,source and unpublished author settings not fully matched
+previous_VK_UP,VK_UP,LLN,paper_mcts,recall,3,0.0013333333333333333,0.0248,-0.023466666666666667,source and unpublished author settings not fully matched
+previous_VK_UP,VK_UP,LLN,paper_mcts,ndcg,3,0.0016958010263680807,0.0187,-0.01700419897363192,source and unpublished author settings not fully matched
+previous_YAMBDA,YAMBDA,GTS,paper_static_dot,recall,3,0.0036441002727852783,0.0306,-0.02695589972721472,source and unpublished author settings not fully matched
+previous_YAMBDA,YAMBDA,GTS,paper_static_dot,ndcg,3,0.04631991097752906,0.0623,-0.015980089022470945,source and unpublished author settings not fully matched
+previous_YAMBDA,YAMBDA,GTS,paper_plan1_pre_dot,recall,3,0.0036441002727852783,0.0301,-0.02645589972721472,source and unpublished author settings not fully matched
+previous_YAMBDA,YAMBDA,GTS,paper_plan1_pre_dot,ndcg,3,0.046332823052502005,0.0609,-0.014567176947497998,source and unpublished author settings not fully matched
+previous_YAMBDA,YAMBDA,GTS,paper_plan1_pre_cos,recall,3,0.00565514294536917,0.0256,-0.01994485705463083,source and unpublished author settings not fully matched
+previous_YAMBDA,YAMBDA,GTS,paper_plan1_pre_cos,ndcg,3,0.05075384028191968,0.0628,-0.012046159718080318,source and unpublished author settings not fully matched
+previous_YAMBDA,YAMBDA,GTS,paper_plan1_post_dot,recall,3,0.0036441002727852783,0.0301,-0.02645589972721472,source and unpublished author settings not fully matched
+previous_YAMBDA,YAMBDA,GTS,paper_plan1_post_dot,ndcg,3,0.046332823052502005,0.0609,-0.014567176947497998,source and unpublished author settings not fully matched
+previous_YAMBDA,YAMBDA,GTS,paper_plan1_post_cos,recall,3,0.00565514294536917,0.0256,-0.01994485705463083,source and unpublished author settings not fully matched
+previous_YAMBDA,YAMBDA,GTS,paper_plan1_post_cos,ndcg,3,0.050751392178104725,0.0628,-0.01204860782189527,source and unpublished author settings not fully matched
+previous_YAMBDA,YAMBDA,GTS,paper_mcts,recall,3,0.00565514294536917,0.0256,-0.01994485705463083,source and unpublished author settings not fully matched
+previous_YAMBDA,YAMBDA,GTS,paper_mcts,ndcg,3,0.05069625089098067,0.0628,-0.012103749109019325,source and unpublished author settings not fully matched
+previous_YAMBDA,YAMBDA,LLN,paper_static_dot,recall,3,0.007703703703703703,0.0138,-0.006096296296296297,source and unpublished author settings not fully matched
+previous_YAMBDA,YAMBDA,LLN,paper_static_dot,ndcg,3,0.007502395721547451,0.0112,-0.0036976042784525485,source and unpublished author settings not fully matched
+previous_YAMBDA,YAMBDA,LLN,paper_plan1_pre_dot,recall,3,0.007703703703703703,0.0132,-0.005496296296296297,source and unpublished author settings not fully matched
+previous_YAMBDA,YAMBDA,LLN,paper_plan1_pre_dot,ndcg,3,0.007502395721547451,0.0106,-0.0030976042784525487,source and unpublished author settings not fully matched
+previous_YAMBDA,YAMBDA,LLN,paper_plan1_pre_cos,recall,3,0.005555555555555557,0.0177,-0.012144444444444444,source and unpublished author settings not fully matched
+previous_YAMBDA,YAMBDA,LLN,paper_plan1_pre_cos,ndcg,3,0.004951446028858356,0.0147,-0.009748553971141643,source and unpublished author settings not fully matched
+previous_YAMBDA,YAMBDA,LLN,paper_plan1_post_dot,recall,3,0.007703703703703703,0.0132,-0.005496296296296297,source and unpublished author settings not fully matched
+previous_YAMBDA,YAMBDA,LLN,paper_plan1_post_dot,ndcg,3,0.007502395721547451,0.0106,-0.0030976042784525487,source and unpublished author settings not fully matched
+previous_YAMBDA,YAMBDA,LLN,paper_plan1_post_cos,recall,3,0.005555555555555557,0.0177,-0.012144444444444444,source and unpublished author settings not fully matched
+previous_YAMBDA,YAMBDA,LLN,paper_plan1_post_cos,ndcg,3,0.004951446028858356,0.0147,-0.009748553971141643,source and unpublished author settings not fully matched
+previous_YAMBDA,YAMBDA,LLN,paper_mcts,recall,3,0.005555555555555557,0.0179,-0.012344444444444443,source and unpublished author settings not fully matched
+previous_YAMBDA,YAMBDA,LLN,paper_mcts,ndcg,3,0.004951446028858356,0.0148,-0.009848553971141646,source and unpublished author settings not fully matched
+KuaiRec_big_ge08,KuaiRec,GTS,paper_static_dot,recall,3,0.0052969177714161896,0.0321,-0.026803082228583807,source and unpublished author settings not fully matched
+KuaiRec_big_ge08,KuaiRec,GTS,paper_static_dot,ndcg,3,0.04255136619400037,0.0324,0.010151366194000373,source and unpublished author settings not fully matched
+KuaiRec_big_ge08,KuaiRec,GTS,paper_plan1_pre_dot,recall,3,0.0052969177714161896,0.03,-0.02470308222858381,source and unpublished author settings not fully matched
+KuaiRec_big_ge08,KuaiRec,GTS,paper_plan1_pre_dot,ndcg,3,0.04261540299561042,0.03,0.012615402995610418,source and unpublished author settings not fully matched
+KuaiRec_big_ge08,KuaiRec,GTS,paper_plan1_pre_cos,recall,3,0.002003925892045469,0.0286,-0.02659607410795453,source and unpublished author settings not fully matched
+KuaiRec_big_ge08,KuaiRec,GTS,paper_plan1_pre_cos,ndcg,3,0.01519424180450255,0.0322,-0.017005758195497447,source and unpublished author settings not fully matched
+KuaiRec_big_ge08,KuaiRec,GTS,paper_plan1_post_dot,recall,3,0.005312678212708546,0.03,-0.024687321787291452,source and unpublished author settings not fully matched
+KuaiRec_big_ge08,KuaiRec,GTS,paper_plan1_post_dot,ndcg,3,0.04265350476687946,0.03,0.012653504766879459,source and unpublished author settings not fully matched
+KuaiRec_big_ge08,KuaiRec,GTS,paper_plan1_post_cos,recall,3,0.002003925892045469,0.0286,-0.02659607410795453,source and unpublished author settings not fully matched
+KuaiRec_big_ge08,KuaiRec,GTS,paper_plan1_post_cos,ndcg,3,0.01519424180450255,0.0322,-0.017005758195497447,source and unpublished author settings not fully matched
+KuaiRec_big_ge08,KuaiRec,GTS,paper_mcts,recall,3,0.002003925892045469,0.0288,-0.02679607410795453,source and unpublished author settings not fully matched
+KuaiRec_big_ge08,KuaiRec,GTS,paper_mcts,ndcg,3,0.01519424180450255,0.0328,-0.01760575819549745,source and unpublished author settings not fully matched
+KuaiRec_big_ge08,KuaiRec,LLN,paper_static_dot,recall,3,0.0064444444444444445,0.0993,-0.09285555555555555,source and unpublished author settings not fully matched
+KuaiRec_big_ge08,KuaiRec,LLN,paper_static_dot,ndcg,3,0.005255510312040557,0.0712,-0.06594448968795945,source and unpublished author settings not fully matched
+KuaiRec_big_ge08,KuaiRec,LLN,paper_plan1_pre_dot,recall,3,0.0064444444444444445,0.091,-0.08455555555555555,source and unpublished author settings not fully matched
+KuaiRec_big_ge08,KuaiRec,LLN,paper_plan1_pre_dot,ndcg,3,0.005255510312040557,0.065,-0.059744489687959444,source and unpublished author settings not fully matched
+KuaiRec_big_ge08,KuaiRec,LLN,paper_plan1_pre_cos,recall,3,0.003555555555555556,0.1082,-0.10464444444444444,source and unpublished author settings not fully matched
+KuaiRec_big_ge08,KuaiRec,LLN,paper_plan1_pre_cos,ndcg,3,0.003374227726498371,0.0784,-0.07502577227350163,source and unpublished author settings not fully matched
+KuaiRec_big_ge08,KuaiRec,LLN,paper_plan1_post_dot,recall,3,0.0064444444444444445,0.091,-0.08455555555555555,source and unpublished author settings not fully matched
+KuaiRec_big_ge08,KuaiRec,LLN,paper_plan1_post_dot,ndcg,3,0.005255510312040557,0.065,-0.059744489687959444,source and unpublished author settings not fully matched
+KuaiRec_big_ge08,KuaiRec,LLN,paper_plan1_post_cos,recall,3,0.003555555555555556,0.1082,-0.10464444444444444,source and unpublished author settings not fully matched
+KuaiRec_big_ge08,KuaiRec,LLN,paper_plan1_post_cos,ndcg,3,0.003374227726498371,0.0784,-0.07502577227350163,source and unpublished author settings not fully matched
+KuaiRec_big_ge08,KuaiRec,LLN,paper_mcts,recall,3,0.003555555555555556,0.1107,-0.10714444444444444,source and unpublished author settings not fully matched
+KuaiRec_big_ge08,KuaiRec,LLN,paper_mcts,ndcg,3,0.003374227726498371,0.08,-0.07662577227350163,source and unpublished author settings not fully matched
+KuaiRec_big_gt2,KuaiRec,GTS,paper_static_dot,recall,3,0.0024527257688548012,0.0321,-0.029647274231145195,source and unpublished author settings not fully matched
+KuaiRec_big_gt2,KuaiRec,GTS,paper_static_dot,ndcg,3,0.0032255350045246756,0.0324,-0.029174464995475324,source and unpublished author settings not fully matched
+KuaiRec_big_gt2,KuaiRec,GTS,paper_plan1_pre_dot,recall,3,0.0024527257688548012,0.03,-0.027547274231145197,source and unpublished author settings not fully matched
+KuaiRec_big_gt2,KuaiRec,GTS,paper_plan1_pre_dot,ndcg,3,0.0032255350045246756,0.03,-0.026774464995475325,source and unpublished author settings not fully matched
+KuaiRec_big_gt2,KuaiRec,GTS,paper_plan1_pre_cos,recall,3,0.0034588747490708273,0.0286,-0.025141125250929174,source and unpublished author settings not fully matched
+KuaiRec_big_gt2,KuaiRec,GTS,paper_plan1_pre_cos,ndcg,3,0.005772068889575782,0.0322,-0.026427931110424217,source and unpublished author settings not fully matched
+KuaiRec_big_gt2,KuaiRec,GTS,paper_plan1_post_dot,recall,3,0.0024527257688548012,0.03,-0.027547274231145197,source and unpublished author settings not fully matched
+KuaiRec_big_gt2,KuaiRec,GTS,paper_plan1_post_dot,ndcg,3,0.0032255350045246756,0.03,-0.026774464995475325,source and unpublished author settings not fully matched
+KuaiRec_big_gt2,KuaiRec,GTS,paper_plan1_post_cos,recall,3,0.0034588747490708273,0.0286,-0.025141125250929174,source and unpublished author settings not fully matched
+KuaiRec_big_gt2,KuaiRec,GTS,paper_plan1_post_cos,ndcg,3,0.005772068889575782,0.0322,-0.026427931110424217,source and unpublished author settings not fully matched
+KuaiRec_big_gt2,KuaiRec,GTS,paper_mcts,recall,3,0.0034588747490708273,0.0288,-0.025341125250929172,source and unpublished author settings not fully matched
+KuaiRec_big_gt2,KuaiRec,GTS,paper_mcts,ndcg,3,0.005779128886203311,0.0328,-0.027020871113796693,source and unpublished author settings not fully matched
+KuaiRec_big_gt2,KuaiRec,LLN,paper_static_dot,recall,3,0.012000000000000002,0.0993,-0.0873,source and unpublished author settings not fully matched
+KuaiRec_big_gt2,KuaiRec,LLN,paper_static_dot,ndcg,3,0.009466090463095251,0.0712,-0.061733909536904746,source and unpublished author settings not fully matched
+KuaiRec_big_gt2,KuaiRec,LLN,paper_plan1_pre_dot,recall,3,0.012000000000000002,0.091,-0.079,source and unpublished author settings not fully matched
+KuaiRec_big_gt2,KuaiRec,LLN,paper_plan1_pre_dot,ndcg,3,0.009466090463095251,0.065,-0.05553390953690475,source and unpublished author settings not fully matched
+KuaiRec_big_gt2,KuaiRec,LLN,paper_plan1_pre_cos,recall,3,0.017,0.1082,-0.0912,source and unpublished author settings not fully matched
+KuaiRec_big_gt2,KuaiRec,LLN,paper_plan1_pre_cos,ndcg,3,0.011752437071746715,0.0784,-0.06664756292825329,source and unpublished author settings not fully matched
+KuaiRec_big_gt2,KuaiRec,LLN,paper_plan1_post_dot,recall,3,0.012000000000000002,0.091,-0.079,source and unpublished author settings not fully matched
+KuaiRec_big_gt2,KuaiRec,LLN,paper_plan1_post_dot,ndcg,3,0.009466090463095251,0.065,-0.05553390953690475,source and unpublished author settings not fully matched
+KuaiRec_big_gt2,KuaiRec,LLN,paper_plan1_post_cos,recall,3,0.017,0.1082,-0.0912,source and unpublished author settings not fully matched
+KuaiRec_big_gt2,KuaiRec,LLN,paper_plan1_post_cos,ndcg,3,0.011752437071746715,0.0784,-0.06664756292825329,source and unpublished author settings not fully matched
+KuaiRec_big_gt2,KuaiRec,LLN,paper_mcts,recall,3,0.017,0.1107,-0.0937,source and unpublished author settings not fully matched
+KuaiRec_big_gt2,KuaiRec,LLN,paper_mcts,ndcg,3,0.011752437071746715,0.08,-0.06824756292825329,source and unpublished author settings not fully matched
+KuaiRec_small_ge08,KuaiRec,GTS,paper_static_dot,recall,3,0.005910620659654244,0.0321,-0.026189379340345754,source and unpublished author settings not fully matched
+KuaiRec_small_ge08,KuaiRec,GTS,paper_static_dot,ndcg,3,0.10592601837889655,0.0324,0.07352601837889655,source and unpublished author settings not fully matched
+KuaiRec_small_ge08,KuaiRec,GTS,paper_plan1_pre_dot,recall,3,0.005910620659654244,0.03,-0.024089379340345756,source and unpublished author settings not fully matched
+KuaiRec_small_ge08,KuaiRec,GTS,paper_plan1_pre_dot,ndcg,3,0.10574550877350875,0.03,0.07574550877350875,source and unpublished author settings not fully matched
+KuaiRec_small_ge08,KuaiRec,GTS,paper_plan1_pre_cos,recall,3,0.004834316991332383,0.0286,-0.023765683008667618,source and unpublished author settings not fully matched
+KuaiRec_small_ge08,KuaiRec,GTS,paper_plan1_pre_cos,ndcg,3,0.0883192056146891,0.0322,0.056119205614689104,source and unpublished author settings not fully matched
+KuaiRec_small_ge08,KuaiRec,GTS,paper_plan1_post_dot,recall,3,0.0058958771796565265,0.03,-0.024104122820343472,source and unpublished author settings not fully matched
+KuaiRec_small_ge08,KuaiRec,GTS,paper_plan1_post_dot,ndcg,3,0.10523872408672257,0.03,0.07523872408672257,source and unpublished author settings not fully matched
+KuaiRec_small_ge08,KuaiRec,GTS,paper_plan1_post_cos,recall,3,0.004834316991332383,0.0286,-0.023765683008667618,source and unpublished author settings not fully matched
+KuaiRec_small_ge08,KuaiRec,GTS,paper_plan1_post_cos,ndcg,3,0.0883192056146891,0.0322,0.056119205614689104,source and unpublished author settings not fully matched
+KuaiRec_small_ge08,KuaiRec,GTS,paper_mcts,recall,3,0.004834316991332383,0.0288,-0.023965683008667617,source and unpublished author settings not fully matched
+KuaiRec_small_ge08,KuaiRec,GTS,paper_mcts,ndcg,3,0.0883192056146891,0.0328,0.0555192056146891,source and unpublished author settings not fully matched
+KuaiRec_small_ge08,KuaiRec,LLN,paper_static_dot,recall,3,0.008,0.0993,-0.09129999999999999,source and unpublished author settings not fully matched
+KuaiRec_small_ge08,KuaiRec,LLN,paper_static_dot,ndcg,3,0.006952394075040169,0.0712,-0.06424760592495983,source and unpublished author settings not fully matched
+KuaiRec_small_ge08,KuaiRec,LLN,paper_plan1_pre_dot,recall,3,0.008,0.091,-0.08299999999999999,source and unpublished author settings not fully matched
+KuaiRec_small_ge08,KuaiRec,LLN,paper_plan1_pre_dot,ndcg,3,0.006952394075040169,0.065,-0.05804760592495983,source and unpublished author settings not fully matched
+KuaiRec_small_ge08,KuaiRec,LLN,paper_plan1_pre_cos,recall,3,0.012888888888888889,0.1082,-0.09531111111111111,source and unpublished author settings not fully matched
+KuaiRec_small_ge08,KuaiRec,LLN,paper_plan1_pre_cos,ndcg,3,0.0112093934100271,0.0784,-0.06719060658997289,source and unpublished author settings not fully matched
+KuaiRec_small_ge08,KuaiRec,LLN,paper_plan1_post_dot,recall,3,0.008,0.091,-0.08299999999999999,source and unpublished author settings not fully matched
+KuaiRec_small_ge08,KuaiRec,LLN,paper_plan1_post_dot,ndcg,3,0.00694337605439227,0.065,-0.05805662394560773,source and unpublished author settings not fully matched
+KuaiRec_small_ge08,KuaiRec,LLN,paper_plan1_post_cos,recall,3,0.012888888888888889,0.1082,-0.09531111111111111,source and unpublished author settings not fully matched
+KuaiRec_small_ge08,KuaiRec,LLN,paper_plan1_post_cos,ndcg,3,0.0112093934100271,0.0784,-0.06719060658997289,source and unpublished author settings not fully matched
+KuaiRec_small_ge08,KuaiRec,LLN,paper_mcts,recall,3,0.012888888888888889,0.1107,-0.09781111111111111,source and unpublished author settings not fully matched
+KuaiRec_small_ge08,KuaiRec,LLN,paper_mcts,ndcg,3,0.0112093934100271,0.08,-0.06879060658997291,source and unpublished author settings not fully matched
+KuaiRec_small_gt2,KuaiRec,GTS,paper_static_dot,recall,3,0.013329516361774424,0.0321,-0.018770483638225574,source and unpublished author settings not fully matched
+KuaiRec_small_gt2,KuaiRec,GTS,paper_static_dot,ndcg,3,0.008398038946977637,0.0324,-0.02400196105302236,source and unpublished author settings not fully matched
+KuaiRec_small_gt2,KuaiRec,GTS,paper_plan1_pre_dot,recall,3,0.013329516361774424,0.03,-0.016670483638225576,source and unpublished author settings not fully matched
+KuaiRec_small_gt2,KuaiRec,GTS,paper_plan1_pre_dot,ndcg,3,0.008398038946977637,0.03,-0.02160196105302236,source and unpublished author settings not fully matched
+KuaiRec_small_gt2,KuaiRec,GTS,paper_plan1_pre_cos,recall,3,0.007776805205376634,0.0286,-0.020823194794623367,source and unpublished author settings not fully matched
+KuaiRec_small_gt2,KuaiRec,GTS,paper_plan1_pre_cos,ndcg,3,0.004300561967195929,0.0322,-0.02789943803280407,source and unpublished author settings not fully matched
+KuaiRec_small_gt2,KuaiRec,GTS,paper_plan1_post_dot,recall,3,0.013329516361774424,0.03,-0.016670483638225576,source and unpublished author settings not fully matched
+KuaiRec_small_gt2,KuaiRec,GTS,paper_plan1_post_dot,ndcg,3,0.008398038946977637,0.03,-0.02160196105302236,source and unpublished author settings not fully matched
+KuaiRec_small_gt2,KuaiRec,GTS,paper_plan1_post_cos,recall,3,0.007776805205376634,0.0286,-0.020823194794623367,source and unpublished author settings not fully matched
+KuaiRec_small_gt2,KuaiRec,GTS,paper_plan1_post_cos,ndcg,3,0.004300561967195929,0.0322,-0.02789943803280407,source and unpublished author settings not fully matched
+KuaiRec_small_gt2,KuaiRec,GTS,paper_mcts,recall,3,0.007776805205376634,0.0288,-0.021023194794623366,source and unpublished author settings not fully matched
+KuaiRec_small_gt2,KuaiRec,GTS,paper_mcts,ndcg,3,0.004311441383294489,0.0328,-0.028488558616705514,source and unpublished author settings not fully matched
+KuaiRec_small_gt2,KuaiRec,LLN,paper_static_dot,recall,3,0.024000000000000004,0.0993,-0.07529999999999999,source and unpublished author settings not fully matched
+KuaiRec_small_gt2,KuaiRec,LLN,paper_static_dot,ndcg,3,0.014370581227483588,0.0712,-0.05682941877251641,source and unpublished author settings not fully matched
+KuaiRec_small_gt2,KuaiRec,LLN,paper_plan1_pre_dot,recall,3,0.024000000000000004,0.091,-0.06699999999999999,source and unpublished author settings not fully matched
+KuaiRec_small_gt2,KuaiRec,LLN,paper_plan1_pre_dot,ndcg,3,0.014370581227483588,0.065,-0.050629418772516414,source and unpublished author settings not fully matched
+KuaiRec_small_gt2,KuaiRec,LLN,paper_plan1_pre_cos,recall,3,0.03866666666666667,0.1082,-0.06953333333333334,source and unpublished author settings not fully matched
+KuaiRec_small_gt2,KuaiRec,LLN,paper_plan1_pre_cos,ndcg,3,0.028394783448072395,0.0784,-0.050005216551927606,source and unpublished author settings not fully matched
+KuaiRec_small_gt2,KuaiRec,LLN,paper_plan1_post_dot,recall,3,0.024000000000000004,0.091,-0.06699999999999999,source and unpublished author settings not fully matched
+KuaiRec_small_gt2,KuaiRec,LLN,paper_plan1_post_dot,ndcg,3,0.014370581227483588,0.065,-0.050629418772516414,source and unpublished author settings not fully matched
+KuaiRec_small_gt2,KuaiRec,LLN,paper_plan1_post_cos,recall,3,0.03866666666666667,0.1082,-0.06953333333333334,source and unpublished author settings not fully matched
+KuaiRec_small_gt2,KuaiRec,LLN,paper_plan1_post_cos,ndcg,3,0.028394783448072395,0.0784,-0.050005216551927606,source and unpublished author settings not fully matched
+KuaiRec_small_gt2,KuaiRec,LLN,paper_mcts,recall,3,0.03822222222222223,0.1107,-0.07247777777777778,source and unpublished author settings not fully matched
+KuaiRec_small_gt2,KuaiRec,LLN,paper_mcts,ndcg,3,0.02817691836844716,0.08,-0.051823081631552845,source and unpublished author settings not fully matched
+VK_IP_official,VK_IP,GTS,paper_static_dot,recall,3,0.0007966509601256524,0.0093,-0.008503349039874347,source and unpublished author settings not fully matched
+VK_IP_official,VK_IP,GTS,paper_static_dot,ndcg,3,0.0021013894368925768,0.008,-0.005898610563107424,source and unpublished author settings not fully matched
+VK_IP_official,VK_IP,GTS,paper_plan1_pre_dot,recall,3,0.0007966509601256524,0.0089,-0.008103349039874348,source and unpublished author settings not fully matched
+VK_IP_official,VK_IP,GTS,paper_plan1_pre_dot,ndcg,3,0.0021013894368925768,0.0081,-0.005998610563107423,source and unpublished author settings not fully matched
+VK_IP_official,VK_IP,GTS,paper_plan1_pre_cos,recall,3,0.0010929472564219485,0.0108,-0.009707052743578052,source and unpublished author settings not fully matched
+VK_IP_official,VK_IP,GTS,paper_plan1_pre_cos,ndcg,3,0.0028398277909722717,0.0106,-0.007760172209027728,source and unpublished author settings not fully matched
+VK_IP_official,VK_IP,GTS,paper_plan1_post_dot,recall,3,0.0007966509601256524,0.0089,-0.008103349039874348,source and unpublished author settings not fully matched
+VK_IP_official,VK_IP,GTS,paper_plan1_post_dot,ndcg,3,0.0021013894368925768,0.0081,-0.005998610563107423,source and unpublished author settings not fully matched
+VK_IP_official,VK_IP,GTS,paper_plan1_post_cos,recall,3,0.0010929472564219485,0.0108,-0.009707052743578052,source and unpublished author settings not fully matched
+VK_IP_official,VK_IP,GTS,paper_plan1_post_cos,ndcg,3,0.0028398277909722717,0.0106,-0.007760172209027728,source and unpublished author settings not fully matched
+VK_IP_official,VK_IP,GTS,paper_mcts,recall,3,0.0010929472564219485,0.0108,-0.009707052743578052,source and unpublished author settings not fully matched
+VK_IP_official,VK_IP,GTS,paper_mcts,ndcg,3,0.0028398277909722717,0.0106,-0.007760172209027728,source and unpublished author settings not fully matched
+VK_IP_official,VK_IP,LLN,paper_static_dot,recall,3,0.0022222222222222227,0.0201,-0.017877777777777777,source and unpublished author settings not fully matched
+VK_IP_official,VK_IP,LLN,paper_static_dot,ndcg,3,0.001275911798799741,0.0152,-0.013924088201200259,source and unpublished author settings not fully matched
+VK_IP_official,VK_IP,LLN,paper_plan1_pre_dot,recall,3,0.0022222222222222227,0.0146,-0.012377777777777777,source and unpublished author settings not fully matched
+VK_IP_official,VK_IP,LLN,paper_plan1_pre_dot,ndcg,3,0.001275911798799741,0.0104,-0.009124088201200259,source and unpublished author settings not fully matched
+VK_IP_official,VK_IP,LLN,paper_plan1_pre_cos,recall,3,0.0022222222222222222,0.0294,-0.027177777777777776,source and unpublished author settings not fully matched
+VK_IP_official,VK_IP,LLN,paper_plan1_pre_cos,ndcg,3,0.0017892507782666215,0.0229,-0.02111074922173338,source and unpublished author settings not fully matched
+VK_IP_official,VK_IP,LLN,paper_plan1_post_dot,recall,3,0.0022222222222222227,0.0146,-0.012377777777777777,source and unpublished author settings not fully matched
+VK_IP_official,VK_IP,LLN,paper_plan1_post_dot,ndcg,3,0.001275911798799741,0.0104,-0.009124088201200259,source and unpublished author settings not fully matched
+VK_IP_official,VK_IP,LLN,paper_plan1_post_cos,recall,3,0.0022222222222222222,0.0294,-0.027177777777777776,source and unpublished author settings not fully matched
+VK_IP_official,VK_IP,LLN,paper_plan1_post_cos,ndcg,3,0.0017370024387241736,0.0229,-0.021162997561275827,source and unpublished author settings not fully matched
+VK_IP_official,VK_IP,LLN,paper_mcts,recall,3,0.0022222222222222222,0.0269,-0.024677777777777778,source and unpublished author settings not fully matched
+VK_IP_official,VK_IP,LLN,paper_mcts,ndcg,3,0.0017370024387241736,0.0215,-0.019762997561275825,source and unpublished author settings not fully matched
+VK_UP_official,VK_UP,GTS,paper_static_dot,recall,3,0.006296536796536796,0.0115,-0.005203463203463204,source and unpublished author settings not fully matched
+VK_UP_official,VK_UP,GTS,paper_static_dot,ndcg,3,0.0043684619971220045,0.0115,-0.007131538002877995,source and unpublished author settings not fully matched
+VK_UP_official,VK_UP,GTS,paper_plan1_pre_dot,recall,3,0.006296536796536796,0.0096,-0.0033034632034632033,source and unpublished author settings not fully matched
+VK_UP_official,VK_UP,GTS,paper_plan1_pre_dot,ndcg,3,0.0043684619971220045,0.0105,-0.006131538002877996,source and unpublished author settings not fully matched
+VK_UP_official,VK_UP,GTS,paper_plan1_pre_cos,recall,3,0.006950530950530949,0.0162,-0.00924946904946905,source and unpublished author settings not fully matched
+VK_UP_official,VK_UP,GTS,paper_plan1_pre_cos,ndcg,3,0.005841530497912829,0.016,-0.01015846950208717,source and unpublished author settings not fully matched
+VK_UP_official,VK_UP,GTS,paper_plan1_post_dot,recall,3,0.006296536796536796,0.0096,-0.0033034632034632033,source and unpublished author settings not fully matched
+VK_UP_official,VK_UP,GTS,paper_plan1_post_dot,ndcg,3,0.0043684619971220045,0.0105,-0.006131538002877996,source and unpublished author settings not fully matched
+VK_UP_official,VK_UP,GTS,paper_plan1_post_cos,recall,3,0.006950530950530949,0.0162,-0.00924946904946905,source and unpublished author settings not fully matched
+VK_UP_official,VK_UP,GTS,paper_plan1_post_cos,ndcg,3,0.005841530497912829,0.016,-0.01015846950208717,source and unpublished author settings not fully matched
+VK_UP_official,VK_UP,GTS,paper_mcts,recall,3,0.006950530950530949,0.0162,-0.00924946904946905,source and unpublished author settings not fully matched
+VK_UP_official,VK_UP,GTS,paper_mcts,ndcg,3,0.005841530497912829,0.016,-0.01015846950208717,source and unpublished author settings not fully matched
+VK_UP_official,VK_UP,LLN,paper_static_dot,recall,3,0.003555555555555556,0.0161,-0.012544444444444443,source and unpublished author settings not fully matched
+VK_UP_official,VK_UP,LLN,paper_static_dot,ndcg,3,0.0036984527418238993,0.0123,-0.008601547258176101,source and unpublished author settings not fully matched
+VK_UP_official,VK_UP,LLN,paper_plan1_pre_dot,recall,3,0.003555555555555556,0.0127,-0.009144444444444443,source and unpublished author settings not fully matched
+VK_UP_official,VK_UP,LLN,paper_plan1_pre_dot,ndcg,3,0.0036984527418238993,0.0095,-0.005801547258176101,source and unpublished author settings not fully matched
+VK_UP_official,VK_UP,LLN,paper_plan1_pre_cos,recall,3,0.008444444444444444,0.026,-0.017555555555555553,source and unpublished author settings not fully matched
+VK_UP_official,VK_UP,LLN,paper_plan1_pre_cos,ndcg,3,0.006092640684819707,0.0192,-0.01310735931518029,source and unpublished author settings not fully matched
+VK_UP_official,VK_UP,LLN,paper_plan1_post_dot,recall,3,0.003555555555555556,0.0127,-0.009144444444444443,source and unpublished author settings not fully matched
+VK_UP_official,VK_UP,LLN,paper_plan1_post_dot,ndcg,3,0.0036984527418238993,0.0095,-0.005801547258176101,source and unpublished author settings not fully matched
+VK_UP_official,VK_UP,LLN,paper_plan1_post_cos,recall,3,0.008444444444444444,0.026,-0.017555555555555553,source and unpublished author settings not fully matched
+VK_UP_official,VK_UP,LLN,paper_plan1_post_cos,ndcg,3,0.006092640684819707,0.0192,-0.01310735931518029,source and unpublished author settings not fully matched
+VK_UP_official,VK_UP,LLN,paper_mcts,recall,3,0.008444444444444444,0.0248,-0.016355555555555554,source and unpublished author settings not fully matched
+VK_UP_official,VK_UP,LLN,paper_mcts,ndcg,3,0.006081761268721145,0.0187,-0.012618238731278857,source and unpublished author settings not fully matched
+YAMBDA_allow_repeats,YAMBDA,GTS,paper_static_dot,recall,3,0.01001909854494281,0.0306,-0.02058090145505719,different action space: allows history items
+YAMBDA_allow_repeats,YAMBDA,GTS,paper_static_dot,ndcg,3,0.10413760177271252,0.0623,0.041837601772712514,different action space: allows history items
+YAMBDA_allow_repeats,YAMBDA,GTS,paper_plan1_pre_dot,recall,3,0.010084458022066993,0.0301,-0.020015541977933003,different action space: allows history items
+YAMBDA_allow_repeats,YAMBDA,GTS,paper_plan1_pre_dot,ndcg,3,0.1043769237009413,0.0609,0.0434769237009413,different action space: allows history items
+YAMBDA_allow_repeats,YAMBDA,GTS,paper_plan1_pre_cos,recall,3,0.009446265166897392,0.0256,-0.01615373483310261,different action space: allows history items
+YAMBDA_allow_repeats,YAMBDA,GTS,paper_plan1_pre_cos,ndcg,3,0.1107206607177928,0.0628,0.0479206607177928,different action space: allows history items
+YAMBDA_allow_repeats,YAMBDA,GTS,paper_plan1_post_dot,recall,3,0.01001909854494281,0.0301,-0.020080901455057188,different action space: allows history items
+YAMBDA_allow_repeats,YAMBDA,GTS,paper_plan1_post_dot,ndcg,3,0.10410530677939261,0.0609,0.04320530677939261,different action space: allows history items
+YAMBDA_allow_repeats,YAMBDA,GTS,paper_plan1_post_cos,recall,3,0.009446265166897392,0.0256,-0.01615373483310261,different action space: allows history items
+YAMBDA_allow_repeats,YAMBDA,GTS,paper_plan1_post_cos,ndcg,3,0.11071532535862864,0.0628,0.04791532535862865,different action space: allows history items
+YAMBDA_allow_repeats,YAMBDA,GTS,paper_mcts,recall,3,0.009380905689773211,0.0256,-0.016219094310226792,different action space: allows history items
+YAMBDA_allow_repeats,YAMBDA,GTS,paper_mcts,ndcg,3,0.11056389757697094,0.0628,0.04776389757697094,different action space: allows history items
+YAMBDA_allow_repeats,YAMBDA,LLN,paper_static_dot,recall,3,0.015333333333333332,0.0138,0.0015333333333333327,different action space: allows history items
+YAMBDA_allow_repeats,YAMBDA,LLN,paper_static_dot,ndcg,3,0.011847223602054846,0.0112,0.0006472236020548458,different action space: allows history items
+YAMBDA_allow_repeats,YAMBDA,LLN,paper_plan1_pre_dot,recall,3,0.015333333333333332,0.0132,0.0021333333333333326,different action space: allows history items
+YAMBDA_allow_repeats,YAMBDA,LLN,paper_plan1_pre_dot,ndcg,3,0.011847223602054846,0.0106,0.0012472236020548456,different action space: allows history items
+YAMBDA_allow_repeats,YAMBDA,LLN,paper_plan1_pre_cos,recall,3,0.018555555555555558,0.0177,0.0008555555555555573,different action space: allows history items
+YAMBDA_allow_repeats,YAMBDA,LLN,paper_plan1_pre_cos,ndcg,3,0.01302932016518298,0.0147,-0.001670679834817019,different action space: allows history items
+YAMBDA_allow_repeats,YAMBDA,LLN,paper_plan1_post_dot,recall,3,0.015333333333333332,0.0132,0.0021333333333333326,different action space: allows history items
+YAMBDA_allow_repeats,YAMBDA,LLN,paper_plan1_post_dot,ndcg,3,0.011847223602054846,0.0106,0.0012472236020548456,different action space: allows history items
+YAMBDA_allow_repeats,YAMBDA,LLN,paper_plan1_post_cos,recall,3,0.018555555555555558,0.0177,0.0008555555555555573,different action space: allows history items
+YAMBDA_allow_repeats,YAMBDA,LLN,paper_plan1_post_cos,ndcg,3,0.01302932016518298,0.0147,-0.001670679834817019,different action space: allows history items
+YAMBDA_allow_repeats,YAMBDA,LLN,paper_mcts,recall,3,0.018555555555555558,0.0179,0.0006555555555555585,different action space: allows history items
+YAMBDA_allow_repeats,YAMBDA,LLN,paper_mcts,ndcg,3,0.013040199581281539,0.0148,-0.0017598004187184615,different action space: allows history items
+YAMBDA_daily_allow,YAMBDA,GTS,paper_static_dot,recall,3,0.011127222576960041,0.0306,-0.019472777423039957,different action space: allows history items
+YAMBDA_daily_allow,YAMBDA,GTS,paper_static_dot,ndcg,3,0.025779409687149285,0.0623,-0.036520590312850716,different action space: allows history items
+YAMBDA_daily_allow,YAMBDA,GTS,paper_plan1_pre_dot,recall,3,0.011127222576960041,0.0301,-0.018972777423039957,different action space: allows history items
+YAMBDA_daily_allow,YAMBDA,GTS,paper_plan1_pre_dot,ndcg,3,0.025779409687149285,0.0609,-0.03512059031285072,different action space: allows history items
+YAMBDA_daily_allow,YAMBDA,GTS,paper_plan1_pre_cos,recall,3,0.010654149032258345,0.0256,-0.014945850967741656,different action space: allows history items
+YAMBDA_daily_allow,YAMBDA,GTS,paper_plan1_pre_cos,ndcg,3,0.026408367709713016,0.0628,-0.03639163229028698,different action space: allows history items
+YAMBDA_daily_allow,YAMBDA,GTS,paper_plan1_post_dot,recall,3,0.011127222576960041,0.0301,-0.018972777423039957,different action space: allows history items
+YAMBDA_daily_allow,YAMBDA,GTS,paper_plan1_post_dot,ndcg,3,0.025779409687149285,0.0609,-0.03512059031285072,different action space: allows history items
+YAMBDA_daily_allow,YAMBDA,GTS,paper_plan1_post_cos,recall,3,0.010654149032258345,0.0256,-0.014945850967741656,different action space: allows history items
+YAMBDA_daily_allow,YAMBDA,GTS,paper_plan1_post_cos,ndcg,3,0.0264025156313676,0.0628,-0.036397484368632396,different action space: allows history items
+YAMBDA_daily_allow,YAMBDA,GTS,paper_mcts,recall,3,0.010654149032258345,0.0256,-0.014945850967741656,different action space: allows history items
+YAMBDA_daily_allow,YAMBDA,GTS,paper_mcts,ndcg,3,0.0264025156313676,0.0628,-0.036397484368632396,different action space: allows history items
+YAMBDA_daily_exclude,YAMBDA,GTS,paper_static_dot,recall,3,0.0009147652017067825,0.0306,-0.029685234798293218,source and unpublished author settings not fully matched
+YAMBDA_daily_exclude,YAMBDA,GTS,paper_static_dot,ndcg,3,0.003060161859760678,0.0623,-0.05923983814023932,source and unpublished author settings not fully matched
+YAMBDA_daily_exclude,YAMBDA,GTS,paper_plan1_pre_dot,recall,3,0.0009147652017067825,0.0301,-0.029185234798293217,source and unpublished author settings not fully matched
+YAMBDA_daily_exclude,YAMBDA,GTS,paper_plan1_pre_dot,ndcg,3,0.003060161859760678,0.0609,-0.057839838140239325,source and unpublished author settings not fully matched
+YAMBDA_daily_exclude,YAMBDA,GTS,paper_plan1_pre_cos,recall,3,0.0015386431565125723,0.0256,-0.024061356843487428,source and unpublished author settings not fully matched
+YAMBDA_daily_exclude,YAMBDA,GTS,paper_plan1_pre_cos,ndcg,3,0.006707478612215254,0.0628,-0.05609252138778474,source and unpublished author settings not fully matched
+YAMBDA_daily_exclude,YAMBDA,GTS,paper_plan1_post_dot,recall,3,0.0009147652017067825,0.0301,-0.029185234798293217,source and unpublished author settings not fully matched
+YAMBDA_daily_exclude,YAMBDA,GTS,paper_plan1_post_dot,ndcg,3,0.003060161859760678,0.0609,-0.057839838140239325,source and unpublished author settings not fully matched
+YAMBDA_daily_exclude,YAMBDA,GTS,paper_plan1_post_cos,recall,3,0.0015386431565125723,0.0256,-0.024061356843487428,source and unpublished author settings not fully matched
+YAMBDA_daily_exclude,YAMBDA,GTS,paper_plan1_post_cos,ndcg,3,0.006707478612215254,0.0628,-0.05609252138778474,source and unpublished author settings not fully matched
+YAMBDA_daily_exclude,YAMBDA,GTS,paper_mcts,recall,3,0.0015386431565125723,0.0256,-0.024061356843487428,source and unpublished author settings not fully matched
+YAMBDA_daily_exclude,YAMBDA,GTS,paper_mcts,ndcg,3,0.006707478612215254,0.0628,-0.05609252138778474,source and unpublished author settings not fully matched
+ML-1M_validation_selected,ML-1M,GTS,paper_static_dot,recall,3,0.0441862596704869,0.0429,0.0012862596704869,source and unpublished author settings not fully matched
+ML-1M_validation_selected,ML-1M,GTS,paper_static_dot,ndcg,3,0.1320795544800353,0.1446,-0.012520445519964701,source and unpublished author settings not fully matched
+ML-1M_validation_selected,ML-1M,GTS,paper_plan1_pre_dot,recall,3,0.04415757179457681,0.0436,0.0005575717945768069,source and unpublished author settings not fully matched
+ML-1M_validation_selected,ML-1M,GTS,paper_plan1_pre_dot,ndcg,3,0.13199513403023824,0.1345,-0.002504865969761766,source and unpublished author settings not fully matched
+ML-1M_validation_selected,ML-1M,GTS,paper_plan1_pre_cos,recall,3,0.02669616243047666,0.0453,-0.01860383756952334,source and unpublished author settings not fully matched
+ML-1M_validation_selected,ML-1M,GTS,paper_plan1_pre_cos,ndcg,3,0.10488646670036221,0.1552,-0.050313533299637794,source and unpublished author settings not fully matched
+ML-1M_validation_selected,ML-1M,GTS,paper_plan1_post_dot,recall,3,0.04432274996395269,0.0436,0.0007227499639526902,source and unpublished author settings not fully matched
+ML-1M_validation_selected,ML-1M,GTS,paper_plan1_post_dot,ndcg,3,0.1323146576138554,0.1345,-0.0021853423861445953,source and unpublished author settings not fully matched
+ML-1M_validation_selected,ML-1M,GTS,paper_plan1_post_cos,recall,3,0.026229096039297985,0.0453,-0.019070903960702015,source and unpublished author settings not fully matched
+ML-1M_validation_selected,ML-1M,GTS,paper_plan1_post_cos,ndcg,3,0.10478703690044618,0.1552,-0.05041296309955383,source and unpublished author settings not fully matched
+ML-1M_validation_selected,ML-1M,GTS,paper_mcts,recall,3,0.026953656479327376,0.0429,-0.015946343520672625,source and unpublished author settings not fully matched
+ML-1M_validation_selected,ML-1M,GTS,paper_mcts,ndcg,3,0.10437491392239918,0.1484,-0.04402508607760082,source and unpublished author settings not fully matched
+ML-1M_validation_selected,ML-1M,LLN,paper_static_dot,recall,3,0.06755555555555555,0.0694,-0.001844444444444454,source and unpublished author settings not fully matched
+ML-1M_validation_selected,ML-1M,LLN,paper_static_dot,ndcg,3,0.05167461577754575,0.0567,-0.00502538422245425,source and unpublished author settings not fully matched
+ML-1M_validation_selected,ML-1M,LLN,paper_plan1_pre_dot,recall,3,0.068,0.063,0.0050000000000000044,source and unpublished author settings not fully matched
+ML-1M_validation_selected,ML-1M,LLN,paper_plan1_pre_dot,ndcg,3,0.05188581508095078,0.0513,0.0005858150809507842,source and unpublished author settings not fully matched
+ML-1M_validation_selected,ML-1M,LLN,paper_plan1_pre_cos,recall,3,0.05466666666666667,0.0762,-0.021533333333333335,source and unpublished author settings not fully matched
+ML-1M_validation_selected,ML-1M,LLN,paper_plan1_pre_cos,ndcg,3,0.041108783189358754,0.0612,-0.020091216810641244,source and unpublished author settings not fully matched
+ML-1M_validation_selected,ML-1M,LLN,paper_plan1_post_dot,recall,3,0.06844444444444443,0.063,0.005444444444444432,source and unpublished author settings not fully matched
+ML-1M_validation_selected,ML-1M,LLN,paper_plan1_post_dot,ndcg,3,0.052480461339563834,0.0513,0.001180461339563836,source and unpublished author settings not fully matched
+ML-1M_validation_selected,ML-1M,LLN,paper_plan1_post_cos,recall,3,0.05644444444444444,0.0762,-0.01975555555555556,source and unpublished author settings not fully matched
+ML-1M_validation_selected,ML-1M,LLN,paper_plan1_post_cos,ndcg,3,0.04200239345949752,0.0612,-0.019197606540502475,source and unpublished author settings not fully matched
+ML-1M_validation_selected,ML-1M,LLN,paper_mcts,recall,3,0.055999999999999994,0.0764,-0.0204,source and unpublished author settings not fully matched
+ML-1M_validation_selected,ML-1M,LLN,paper_mcts,ndcg,3,0.04199987515346778,0.0611,-0.019100124846532222,source and unpublished author settings not fully matched

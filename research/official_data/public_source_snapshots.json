@@ -1,0 +1,55 @@
+{
+  "files": {
+    "outputs/official_data/source_audit/KuaiRec_README.md": {
+      "sha256": "163f14d59a92a85ed5e57a0c74427d784526aa196e9bea662b002bf431b720ba",
+      "bytes": 35503
+    },
+    "outputs/official_data/source_audit/VK_README.md": {
+      "sha256": "3b4c3fb2cb2853526cec6145e8e5f20fabb9efbd33ae024f9f96948237f3538e",
+      "bytes": 11516
+    },
+    "outputs/official_data/source_audit/VK_blobs.json": {
+      "sha256": "7f90491b5528cc9b396c5dd90ea29c53ea08be8afbcafa2c2547d225b08042ee",
+      "bytes": 65032
+    },
+    "outputs/official_data/source_audit/VK_info.json": {
+      "sha256": "931ac9882ada3a2b8e9d5d84ced4da35474e780738810651f50dee18994e6e02",
+      "bytes": 16957
+    },
+    "outputs/official_data/source_audit/YAMBDA_README.md": {
+      "sha256": "6cad3edc2f564137e2440df0b30ca1b3563a16802ae39c82e198b2b7dfcfcf32",
+      "bytes": 11927
+    },
+    "outputs/official_data/source_audit/YAMBDA_info.json": {
+      "sha256": "31ddd92a3dae2f6471ee4825c2009c75c94b17b6ceaa12541ae2e30c25a42f26",
+      "bytes": 5745
+    },
+    "outputs/official_data/source_audit/yambda_official_code/README.md": {
+      "sha256": "5f07a403d9091431f3d849740a585b594fec646697866a0cb534a3498f98a39a",
+      "bytes": 2116
+    },
+    "outputs/official_data/source_audit/yambda_official_code/constants.py": {
+      "sha256": "9cb1475346a88e46d68754f74af356173d4dad377f42a1e1fff827cb4b934c29",
+      "bytes": 587
+    },
+    "outputs/official_data/source_audit/yambda_official_code/models_bpr_als_main.py": {
+      "sha256": "6b350deba99aa0aba96fb40d4052022e572ec6f796b9919735458c9417c47f65",
+      "bytes": 9451
+    },
+    "outputs/official_data/source_audit/yambda_official_code/yambda_evaluation_ranking.py": {
+      "sha256": "db26b2ee81a276fc7a162af579a85c1260e1184d61953d7800e8b47da6d53802",
+      "bytes": 5204
+    },
+    "outputs/official_data/source_audit/yambda_official_code/yambda_processing_timesplit.py": {
+      "sha256": "254797eeae7a2af5a458a6da63e42a070f9336d762f61826b8fb47c79a2a9016",
+      "bytes": 7435
+    }
+  },
+  "article": {
+    "path": "outputs/author_reproduction/inspection/arxiv_main.tex",
+    "sha256": "166c015b72b45d105f597484533396ad5bb477a1b36d0b850936596f23e53636"
+  },
+  "yambda_revision": "4dcfdd370180347ac75f6ece07d76cac196e3da4",
+  "vk_revision": "084a18386e149a454dd6dbe0123478e75c6b09ce",
+  "kuai_release": "https://zenodo.org/records/18164998"
+}

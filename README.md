@@ -2,6 +2,18 @@
 
 **Arina Romashkina — Central University**
 
+## Official-data reproduction continuation (December 16–17, 2026)
+
+[Findings (Russian)](research/official_data/findings_ru.md) ·
+[Article and baseline comparison tables](research/official_data/tables_ru.md) ·
+[Protocol and commands](research/official_data/README.md)
+
+Complete official VK slices replace the earlier small approximations. Both
+KuaiRec matrices are verified against the official release. Separate diagnostics
+test YAMBDA repeat rules/time boundaries and validation-selected ML-1M factors.
+Exact article reproduction remains unconfirmed; allowing music repeats differs
+from the article's action space and is reported as a protocol diagnostic.
+
 ## Archive versus article-formula runs (December 16, 2026)
 
 [Findings and benchmark tables (Russian)](research/archive_comparison/findings_ru.md) ·

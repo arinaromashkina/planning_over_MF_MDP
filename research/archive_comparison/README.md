@@ -98,3 +98,9 @@ rankings and `tie_audit.json` show that changing NumPy changes 8/150 heldout
 target sets; every changed set exchanges events sharing one timestamp. The
 archive uses an unstable timestamp sort. Neither tested NumPy version fully
 recovers the saved ML-100k notebook table.
+
+## Continuation on official data
+
+See [official-source findings](../official_data/findings_ru.md) and
+[commands](../official_data/README.md). That series replaces the small VK
+approximations and retains this earlier series unchanged as a reference.

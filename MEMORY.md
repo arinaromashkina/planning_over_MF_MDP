@@ -1,3 +1,70 @@
+## Official-source continuation completed; verified 2026-12-17
+
+Owner requested proper official datasets to reproduce arXiv:2607.02115v2.
+All70 new tasks completed with exit0:36 source comparisons,6 YAM repeat-policy,
+6 YAM daily-boundary,16 ML validation-only fits,6 selected-profile comparisons.
+No running research jobs remain from these queues. No GRPO/H14 jobs started.
+Code commit ecffdc2 on h9/self-loop-transitions. Report:
+research/official_data/findings_ru.md; full tables and aggregate CSVs alongside.
+Server /root/work/mf-mdp-official-data, .venv and vendor_archive symlink to the
+previous archive-comparison project. Raw evidence in outputs/main_20261216,
+repeats_20261216,yambda_daily_20261216,ml_validation_grid_20261216,
+ml_selected_20261216. Downloaded JSON/JSONL: outputs/official_data/server/.
+
+Official VK revision084a18386e149a454dd6dbe0123478e75c6b09ce,55 upstream LFS
+SHA256s checked. Complete ur0.01_ip0.01 -> VK_IP:191625941raw/78957721positive
+rows,98585positive users,196265items. Complete up0.01_ir0.01 -> VK_UP:
+38404921raw/12207489positive rows,100000users,121789items. Positive watch>=.8,
+duration>0,no dislike; uint8-safe integer comparison. Weeks0-24/25/26 forGTS,
+original row ordinal retained before filtering. Exact author slices unconfirmed.
+GTS eligible users64421/87366, replacing previous IP8/UP93 test-population limits.
+Training uses full prepared data, evaluation still fixed150test/50valid users,
+three seeds, original counted iALS d48/alpha40/reg.1/10iterations. Main runner
+and archive source unchanged. Candidate pool5000, full-catalog precision.
+
+Both KuaiRec CSVs exactly match official Zenodo18164998 ZIP: small4.68M/big12.53M.
+Predeclared2x2 small/big x watch>=.8/>2, keep milliseconds, drop undated rows.
+Primary small/>2 chosen from documentation before results, not test closeness.
+Primary MCTS LLN .03822/.02818;GTS .00778/.00431; article .1107/.0800 and
+.0288/.0328. Big/>2 LLN .01700/.01175; more data did not recover publication.
+Preserving milliseconds leaves small/>=.8 aggregate metrics unchanged.
+Native archive sorts NaN time last;46.8-48.4% targets in its sampled Kuai cohorts
+are undated. This is an archive issue, NOT established article behavior.
+
+YAMBDA was already complete official50M listens:46467212raw->27575850positive
+at80%,9198users/610922items. Official benchmark allows prior tracks; article
+section2.1 explicitly permits only UNCONSUMED actions. Allow-repeat diagnostic
+is a DIFFERENT protocol, never count numerical closeness as reproduction.
+Same saved factors/cohorts: LLN MCTS .01856/.01304 versus prior 0.00556/0.00495;
+article .0179/.0148. Ordinary cosine also .01856/.01303 under allow-repeat.
+Daily official boundaries retain80% threshold and our fixed-before-validation
+factors; no benchmark50%/binary-train/final-refit substitution. GTS MCTS:
+exclude .00153864/.00670748; allow 0.01065415/0.02640252. Original GTS
+exclude .0057/.0507;allow .0094/.1106;article .0256/.0628. None recovers both.
+
+ML grid8 profiles/protocol: d64/128,alpha10/40,reg.1/1,20iterations,seed0,
+up to1000valid users; choose Static-dot validation nDCG. LLN winner128/10/1;
+GTS64/10/.1. Reuse chosen seed0 factors, train seeds1/2, same150test users.
+Selected LLN dot .06756/.05167,cos .05600/.04213,tree .05600/.04200.
+Selected GTS dot .04419/.13208,cos .02670/.10498,tree .02695/.10437.
+Old profiles remain visible; dot-optimal settings did not recover planner gain.
+
+Official VK MCTS: IP LLN .00222/.00174,GTS .00109/.00284;
+UP LLN .00844/.00608,GTS .00695/.00584. Baseline already below publication.
+Only13.33% of IP LLN target pairs and4.80% of GTS target pairs are in the pool.
+All20 MCTS-vs-cosine paired CI95s in the primary10conditions include0 (both
+metrics). Average seeds per user before10000user bootstrap; no equivalence claim.
+Actual searched length10 on VK; UP LLN97.8% same sets as cosine,83.8% same order.
+
+Verified159090ranking rows (108000new plus previous),11904MF-validation rows,
+652transferred artifact hashes,713source records and70prepared input manifests.
+21local math/metrics/reproduction tests+9remote data/integration tests passed.
+Default evaluate_profile parity matches prior smoke rankings/metrics exactly.
+Source auditor records one non-runtime change: daily boundary test added after
+main launch. No unresolved runtime-source hashes. No raw datasets/factors/user
+predictions committed. Exact article result remains UNREPRODUCED; missing author
+splits/MF settings/target filtering/validation grids are documented, not guessed.
+
 ## Actual archive versus article-formula benchmark series completed — 2026-12-16
 
 Owner requested execution of the supplied archive AND article-formula code on
