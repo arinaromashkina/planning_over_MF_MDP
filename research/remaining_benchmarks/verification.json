@@ -1,0 +1,36 @@
+{
+  "partial": false,
+  "hashes": 618,
+  "source_records": 794,
+  "ranking_rows": 1074000,
+  "jobs": {
+    "training": 30,
+    "evaluation": 24
+  },
+  "auxiliary_source_revisions": {
+    "experiments/remaining_benchmarks/launch_training.py": {
+      "0228b5faef33a04fc568567334625822a83971c8b722caf9fb09b721d4d5e459": "f91e36727e0686d5147edc26e6242599fa9e39657fc426ecbd54f4dee20ab6f2"
+    },
+    "experiments/remaining_benchmarks/finish.py": {
+      "b4ffaa67da08ede0ba41681b50eeda9da3fc640bf1af5ec2724b9d359a757a76": "8a925e58b12662e19bbbd1bc067ec2efcc5e0cf6fdbc8b04a21e9e6f18cc1c66"
+    },
+    "experiments/remaining_benchmarks/summarize.py": {
+      "a07f9a3ec92d0c025ce16735cde335bf224d1c070359039c5f41c70a4b703479": "9e458461ad9b2e09f64f13a70fb4bf3a30b5529c6eafd2956a77ae1e36756ddf",
+      "472ad0ce1194b3cb8ac4e6c5272e78c7911b1600d9237ebecc47830b2dca00b1": "9e458461ad9b2e09f64f13a70fb4bf3a30b5529c6eafd2956a77ae1e36756ddf"
+    },
+    "experiments/remaining_benchmarks/launch_evaluation.py": {
+      "9ca32b6b65b154e40e27348e901e3febac8cd20901a807be22d79ea2afd4a8fd": "a6cec6651e7a30ea7549f6bfdb71692daaf5d9ff87b99656c5e3c4806bc8b186"
+    },
+    "experiments/planning_gain/summarize.py": {
+      "8832199953e2d95c384fe75462ef2014431cb1173954692ed630aac62e9d8782": "4f1f7027b5b07371249e360e4c9439cacda4cc1383dfb023d88e2b15256ed26a"
+    },
+    "experiments/planning_gain/reference.py": {
+      "8d8b8659256e9bc7e497e3719b4b54b80cebf99f1a7bd78d346fb40b2dc77630": "098fe3441960c28357d593d0b3718aa69bf7f5ab5c638ba2644b6413e8313eb0"
+    },
+    "experiments/planning_gain/audit.py": {
+      "2ccca7a35fbdc6528216925077346fc0f16a87ad575fdd48babbfc5029ffb667": "fbc8df986ba04372a622c2fea992a6c7e7213d63450617762851b1792b9fd240"
+    }
+  },
+  "test_jobs": 18,
+  "summarizer_sha256": "9e458461ad9b2e09f64f13a70fb4bf3a30b5529c6eafd2956a77ae1e36756ddf"
+}

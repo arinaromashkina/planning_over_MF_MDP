@@ -1,0 +1,366 @@
+{
+  "scope": "Post-hoc descriptive diagnostic; no selections or rankings changed.",
+  "source_sha256": "838269aad9547655a6d2f3e83f918f00370992599454460787c07259a5756876",
+  "contrasts": [
+    {
+      "condition": "YAMBDA_LLN",
+      "baseline": "greedy",
+      "metric": "recall",
+      "users": 2000,
+      "nonzero_users": 6,
+      "positive_users": 4,
+      "negative_users": 2,
+      "difference": 4.166666666666665e-05
+    },
+    {
+      "condition": "YAMBDA_LLN",
+      "baseline": "greedy",
+      "metric": "ndcg",
+      "users": 2000,
+      "nonzero_users": 17,
+      "positive_users": 11,
+      "negative_users": 6,
+      "difference": 4.887518970753342e-05
+    },
+    {
+      "condition": "YAMBDA_LLN",
+      "baseline": "plan1_matched",
+      "metric": "recall",
+      "users": 2000,
+      "nonzero_users": 19,
+      "positive_users": 8,
+      "negative_users": 11,
+      "difference": -0.00024166666666666672
+    },
+    {
+      "condition": "YAMBDA_LLN",
+      "baseline": "plan1_matched",
+      "metric": "ndcg",
+      "users": 2000,
+      "nonzero_users": 37,
+      "positive_users": 17,
+      "negative_users": 20,
+      "difference": -0.00012009685431989702
+    },
+    {
+      "condition": "YAMBDA_LLN",
+      "baseline": "static_dot",
+      "metric": "recall",
+      "users": 2000,
+      "nonzero_users": 21,
+      "positive_users": 10,
+      "negative_users": 11,
+      "difference": -0.00016666666666666674
+    },
+    {
+      "condition": "YAMBDA_LLN",
+      "baseline": "static_dot",
+      "metric": "ndcg",
+      "users": 2000,
+      "nonzero_users": 43,
+      "positive_users": 20,
+      "negative_users": 23,
+      "difference": -5.55830884545707e-05
+    },
+    {
+      "condition": "YAMBDA_GTS",
+      "baseline": "greedy",
+      "metric": "recall",
+      "users": 2000,
+      "nonzero_users": 10,
+      "positive_users": 6,
+      "negative_users": 4,
+      "difference": 4.958566985681919e-05
+    },
+    {
+      "condition": "YAMBDA_GTS",
+      "baseline": "greedy",
+      "metric": "ndcg",
+      "users": 2000,
+      "nonzero_users": 88,
+      "positive_users": 44,
+      "negative_users": 44,
+      "difference": 0.00012801415116109183
+    },
+    {
+      "condition": "YAMBDA_GTS",
+      "baseline": "plan1_matched",
+      "metric": "recall",
+      "users": 2000,
+      "nonzero_users": 108,
+      "positive_users": 47,
+      "negative_users": 61,
+      "difference": 0.00013048829956488348
+    },
+    {
+      "condition": "YAMBDA_GTS",
+      "baseline": "plan1_matched",
+      "metric": "ndcg",
+      "users": 2000,
+      "nonzero_users": 255,
+      "positive_users": 121,
+      "negative_users": 134,
+      "difference": -4.557947229967254e-05
+    },
+    {
+      "condition": "YAMBDA_GTS",
+      "baseline": "static_dot",
+      "metric": "recall",
+      "users": 2000,
+      "nonzero_users": 116,
+      "positive_users": 47,
+      "negative_users": 69,
+      "difference": 0.0002869052220800372
+    },
+    {
+      "condition": "YAMBDA_GTS",
+      "baseline": "static_dot",
+      "metric": "ndcg",
+      "users": 2000,
+      "nonzero_users": 274,
+      "positive_users": 124,
+      "negative_users": 150,
+      "difference": -0.00013851655023184017
+    },
+    {
+      "condition": "VK_UP_LLN",
+      "baseline": "greedy",
+      "metric": "recall",
+      "users": 2000,
+      "nonzero_users": 3,
+      "positive_users": 0,
+      "negative_users": 3,
+      "difference": -0.00013333333333333334
+    },
+    {
+      "condition": "VK_UP_LLN",
+      "baseline": "greedy",
+      "metric": "ndcg",
+      "users": 2000,
+      "nonzero_users": 54,
+      "positive_users": 27,
+      "negative_users": 27,
+      "difference": -7.823032227057042e-05
+    },
+    {
+      "condition": "VK_UP_LLN",
+      "baseline": "plan1_matched",
+      "metric": "recall",
+      "users": 2000,
+      "nonzero_users": 27,
+      "positive_users": 9,
+      "negative_users": 18,
+      "difference": -0.00030000000000000003
+    },
+    {
+      "condition": "VK_UP_LLN",
+      "baseline": "plan1_matched",
+      "metric": "ndcg",
+      "users": 2000,
+      "nonzero_users": 79,
+      "positive_users": 32,
+      "negative_users": 47,
+      "difference": -0.00018063400929222264
+    },
+    {
+      "condition": "VK_UP_LLN",
+      "baseline": "popularity",
+      "metric": "recall",
+      "users": 2000,
+      "nonzero_users": 167,
+      "positive_users": 85,
+      "negative_users": 82,
+      "difference": -0.0032666666666666673
+    },
+    {
+      "condition": "VK_UP_LLN",
+      "baseline": "popularity",
+      "metric": "ndcg",
+      "users": 2000,
+      "nonzero_users": 167,
+      "positive_users": 85,
+      "negative_users": 82,
+      "difference": -0.0016282804381923866
+    },
+    {
+      "condition": "VK_UP_GTS",
+      "baseline": "greedy",
+      "metric": "recall",
+      "users": 2000,
+      "nonzero_users": 1,
+      "positive_users": 0,
+      "negative_users": 1,
+      "difference": -5.555555555555555e-05
+    },
+    {
+      "condition": "VK_UP_GTS",
+      "baseline": "greedy",
+      "metric": "ndcg",
+      "users": 2000,
+      "nonzero_users": 20,
+      "positive_users": 9,
+      "negative_users": 11,
+      "difference": 0.00010372599111404255
+    },
+    {
+      "condition": "VK_UP_GTS",
+      "baseline": "plan1_matched",
+      "metric": "recall",
+      "users": 2000,
+      "nonzero_users": 9,
+      "positive_users": 1,
+      "negative_users": 8,
+      "difference": -0.0005812289562289562
+    },
+    {
+      "condition": "VK_UP_GTS",
+      "baseline": "plan1_matched",
+      "metric": "ndcg",
+      "users": 2000,
+      "nonzero_users": 39,
+      "positive_users": 16,
+      "negative_users": 23,
+      "difference": -0.0001636753632648086
+    },
+    {
+      "condition": "VK_UP_GTS",
+      "baseline": "pool_cosine",
+      "metric": "recall",
+      "users": 2000,
+      "nonzero_users": 97,
+      "positive_users": 45,
+      "negative_users": 52,
+      "difference": -0.0025998241546035658
+    },
+    {
+      "condition": "VK_UP_GTS",
+      "baseline": "pool_cosine",
+      "metric": "ndcg",
+      "users": 2000,
+      "nonzero_users": 117,
+      "positive_users": 56,
+      "negative_users": 61,
+      "difference": -0.0010255067396829148
+    },
+    {
+      "condition": "VK_IP_LLN",
+      "baseline": "greedy",
+      "metric": "recall",
+      "users": 2000,
+      "nonzero_users": 6,
+      "positive_users": 1,
+      "negative_users": 5,
+      "difference": -0.00016666666666666666
+    },
+    {
+      "condition": "VK_IP_LLN",
+      "baseline": "greedy",
+      "metric": "ndcg",
+      "users": 2000,
+      "nonzero_users": 13,
+      "positive_users": 3,
+      "negative_users": 10,
+      "difference": -0.00024730740329407305
+    },
+    {
+      "condition": "VK_IP_LLN",
+      "baseline": "plan1_matched",
+      "metric": "recall",
+      "users": 2000,
+      "nonzero_users": 27,
+      "positive_users": 9,
+      "negative_users": 18,
+      "difference": -0.00046666666666666666
+    },
+    {
+      "condition": "VK_IP_LLN",
+      "baseline": "plan1_matched",
+      "metric": "ndcg",
+      "users": 2000,
+      "nonzero_users": 49,
+      "positive_users": 21,
+      "negative_users": 28,
+      "difference": -0.0005040843740035135
+    },
+    {
+      "condition": "VK_IP_LLN",
+      "baseline": "static_dot",
+      "metric": "recall",
+      "users": 2000,
+      "nonzero_users": 37,
+      "positive_users": 9,
+      "negative_users": 28,
+      "difference": -0.001066666666666667
+    },
+    {
+      "condition": "VK_IP_LLN",
+      "baseline": "static_dot",
+      "metric": "ndcg",
+      "users": 2000,
+      "nonzero_users": 60,
+      "positive_users": 18,
+      "negative_users": 42,
+      "difference": -0.0012140180058909653
+    },
+    {
+      "condition": "VK_IP_GTS",
+      "baseline": "greedy",
+      "metric": "recall",
+      "users": 2000,
+      "nonzero_users": 2,
+      "positive_users": 2,
+      "negative_users": 0,
+      "difference": 0.00019999999999999998
+    },
+    {
+      "condition": "VK_IP_GTS",
+      "baseline": "greedy",
+      "metric": "ndcg",
+      "users": 2000,
+      "nonzero_users": 5,
+      "positive_users": 4,
+      "negative_users": 1,
+      "difference": 0.00011336274620497042
+    },
+    {
+      "condition": "VK_IP_GTS",
+      "baseline": "plan1_matched",
+      "metric": "recall",
+      "users": 2000,
+      "nonzero_users": 6,
+      "positive_users": 6,
+      "negative_users": 0,
+      "difference": 0.0007445402298850574
+    },
+    {
+      "condition": "VK_IP_GTS",
+      "baseline": "plan1_matched",
+      "metric": "ndcg",
+      "users": 2000,
+      "nonzero_users": 19,
+      "positive_users": 12,
+      "negative_users": 7,
+      "difference": 0.0003079371284027311
+    },
+    {
+      "condition": "VK_IP_GTS",
+      "baseline": "static_dot",
+      "metric": "recall",
+      "users": 2000,
+      "nonzero_users": 8,
+      "positive_users": 4,
+      "negative_users": 4,
+      "difference": 0.0004901475637276854
+    },
+    {
+      "condition": "VK_IP_GTS",
+      "baseline": "static_dot",
+      "metric": "ndcg",
+      "users": 2000,
+      "nonzero_users": 28,
+      "positive_users": 13,
+      "negative_users": 15,
+      "difference": 0.00015882701370719142
+    }
+  ]
+}

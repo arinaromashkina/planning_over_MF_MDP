@@ -1,0 +1,45 @@
+{
+  "numerical_failures": [
+    {
+      "job": "YAMBDA_GTS_profile5",
+      "exit_code": 1,
+      "elapsed_s": 30.24860192000051,
+      "error": {
+        "epoch": 10,
+        "loss": 0.004610246513038874,
+        "iteration_seconds": 1.3256187438964844,
+        "item_normal_equation_residual": {
+          "n": 64,
+          "median": 1.8600895798493183e-07,
+          "max": 0.004931646297342105,
+          "p95": 2.927114545792355e-07
+        }
+      },
+      "retry_config_sha256": "301c2a7ac6d41c633564069b7e5d197ae97bb62d71f8db183f379210f5bff08d",
+      "identical_config": true,
+      "retry_exit_code": 0
+    },
+    {
+      "job": "YAMBDA_LLN_profile5",
+      "exit_code": 1,
+      "elapsed_s": 34.11991658899933,
+      "error": {
+        "epoch": 10,
+        "loss": 0.0055993772111833096,
+        "iteration_seconds": 1.7951428890228271,
+        "item_normal_equation_residual": {
+          "n": 64,
+          "median": 2.1221339836923763e-07,
+          "max": 0.01202704090899288,
+          "p95": 3.315837313610042e-07
+        }
+      },
+      "retry_config_sha256": "2120c88522ccec919099aaf9436869614fc192df68ead1538ebc1ac1874b2fd0",
+      "identical_config": true,
+      "retry_exit_code": 0
+    }
+  ],
+  "interpretation": "Root cause not established; unchanged retries passed the original sampled checks. No failed checkpoint entered model selection.",
+  "runtime_tests": "One dense-solve adapter test and two unchanged kernel tests passed before evaluation; runtime mathematics unchanged.",
+  "hardware": "NVIDIA L4, eight CPU cores; H14 remained stopped."
+}

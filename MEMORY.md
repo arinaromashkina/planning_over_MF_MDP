@@ -1,3 +1,60 @@
+## Remaining benchmarks completed — 2026-12-18
+
+Owner requested the same reward-matched nDCG/Recall comparisons on YAMBDA,
+VK_IP and VK_UP, both LLN/GTS. COMPLETE. Server /root/work/mf-mdp-remaining-benchmarks,
+venv symlink to planning-gain. Branch h9/self-loop-transitions; launch/source
+commits75f0810,b148fcf pushed; final report committed afterwards. No H14 resumed.
+All queues exit0:30new fits,24evaluations(6validation+18test),3reportingsteps.
+Server audit60configs/6prepared inputs/36best-factor files. Server and local
+summarizers independently recomputed1,074,000ranking rows; hashes648/618
+(local omits30new factor files; reused6factor originals checked by server audit).
+
+Main docs research/remaining_benchmarks/findings_ru.md and tables_ru.md;
+protocol/README contain commands. Raw JSON evidence (no factors) is ignored at
+outputs/remaining_benchmarks/server. Aggregates90rows, per-seed270rows, all paired
+CIs and source provenance tracked. source_snapshot is from server audit time;
+auxiliary launcher/report-helper revisions are recorded in verification.json.
+Numerical runtime shared/run/kernel and original train/backend stayed unchanged.
+
+Full official prepared data; all-catalog training/Gram, top5000 actions, exclude
+history, all-target denominators. Profiles0reused,1/2/5new, checkpoints1/5/10/20/40/80;
+MF validation-dot selection on1000users. Test2000users/cohort seed20261219,
+factor seeds0/1/2. Eight static controls including same-pool norm/popularity/cosine
+preregistered. Search pool unionroot top50dot/top50matchedPlan1, post-dot reward,
+matched first-positive transition, gamma.95, eta0; beam8/32, MCTSwidth3/10,
+sims256/1024. This differs from main article configuration; exact reproduction
+remains unconfirmed. Exploratory paired bootstrap10000, average seeds per user.
+
+Selected MF: YAM LLN d128/a5/reg10/20epochs, GTSsame10epochs; VK_UP LLN
+ d64/a5/reg1/1epoch, GTSd64/a20/reg1/80epochs; VK_IP LLN d64/a5/reg1/1epoch,
+GTSprior d48/a40/reg.1/1epoch. Selected trees: MCTS3/256 for bothYAM andVK_IPLLN,
+MCTS3/1024 forVK_UPLLN, beam8 forbothVK GTS. Best-static by validation: dot for
+bothYAM/bothVK_IP; popularityVK_UPLLN; pool_cosineVK_UPGTS.
+
+No selected-tree advantage over validation-best static established in any of6
+conditions. VK_IPGTS Beam nDCG.003101582 vsgreedy.002988219: delta+.000113363,
+CI[.0000015,.0002708], ~3.8%. POST-HOC effect-support diagnostic finds only5of2000
+users change nDCG (4positive/1negative); this is weak exploratory evidence.
+VersusPlan1 both Recall/nDCG CIspositive; versusdot nDCGdelta+.000158827,
+CI[-.0000740,.0005292], inconclusive. VK_IPLLN tree worse than dot,Plan1,greedy
+in nDCG; VK_UPLLN worse than popularity in both metrics. YAM primary intervals
+all include0. VK_UPGTS Recall worse thanPlan1, no nDCGgain overgreedy established.
+
+YAM LLN available target pairs13.45%, seen57.76%; YAMGTSavailable9.99%;
+VK_IPGTSavailable4.95%. Small absolute metrics partly reflect candidate/history
+restrictions. Further tests should use a wider fixed cohort for weakVK_IPGTS
+signal; do not claim article gain or silently change repeat rules/denominators.
+
+Two first YAMprofile5 attempts failed numerical residual checks at epoch10
+(.012027/.004932 vs.002); identical-config retries completed under original
+threshold. No failed checkpoint entered selection. Cause not established.
+execution_notes.json verifies byte-identical configs; originals in server
+outputs/failed_attempts. Numerical-only CG64/128 probes were not selectable.
+Resume helpers preserve successful jobs and permit one unchanged numerical retry.
+Reporting initially stopped on historical non-runtime planning_gain audit/
+summarize/reference hashes; verifier records these separately while enforcing
+all numerical runtime hashes. No tests/rankings/selection rules changed.
+
 ## Full-cohort replication and deeper search completed — 2026-12-17
 
 Owner said continue. Completed a new exploratory followup rather than waiting

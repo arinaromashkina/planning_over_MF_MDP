@@ -46,12 +46,19 @@ def main():
     def verify(path, fitting):
         assert read(path / "status.json")["stage"] == "completed", path
         cfg = read(path / "config.json")
+        required = ('train.py','backend.py') if fitting else (
+            'experiments/remaining_benchmarks/shared.py','experiments/remaining_benchmarks/run.py',
+            'experiments/planning_followup/kernel.py','experiments/planning_gain/train.py',
+            'experiments/planning_gain/backend.py','experiments/archive_comparison/common.py',
+            'experiments/archive_comparison/matched.py','src/mf_mdp/mdp.py','src/mf_mdp/study/metrics.py')
+        assert set(required) <= set(cfg['sources'])
         for name, digest in cfg["sources"].items():
             source = ROOT / ("experiments/planning_gain/" + name if fitting else name)
             auxiliary = (not fitting and name.startswith('experiments/remaining_benchmarks/')
                          and Path(name).name not in ('shared.py','run.py'))
+            auxiliary |= fitting and name in ('audit.py','summarize.py','reference.py')
             if auxiliary and source.exists() and sha(source) != digest:
-                proof['auxiliary_source_revisions'].setdefault(name, {})[digest] = sha(source)
+                proof['auxiliary_source_revisions'].setdefault(str(source.relative_to(ROOT)), {})[digest] = sha(source)
                 continue
             assert source.exists() and sha(source) == digest, source
             proof["source_records"] += 1

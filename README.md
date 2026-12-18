@@ -2,6 +2,19 @@
 
 **Arina Romashkina — Central University**
 
+## YAMBDA and official VK benchmarks (December 18, 2026)
+
+[Findings (Russian)](research/remaining_benchmarks/findings_ru.md) ·
+[Complete baseline and planner tables](research/remaining_benchmarks/tables_ru.md) ·
+[Protocol and commands](research/remaining_benchmarks/README.md)
+
+Completed all six dataset/protocol conditions on 2000 shared test users and three
+factor seeds: 30 new fits, 6 planner validations and 18 tests. No condition establishes
+a tree gain over its validation-selected static baseline. VK_IP GTS has a small
+exploratory Beam nDCG gain over greedy, supported by changes for only 5 of 2000 users;
+its gain over dot remains inconclusive. All 1,074,000 saved ranking rows were
+independently checked. Exact article results remain unreproduced.
+
 ## Full-cohort replication and deeper search (December 17, 2026)
 
 [Findings (Russian)](research/planning_followup/findings_ru.md) ·

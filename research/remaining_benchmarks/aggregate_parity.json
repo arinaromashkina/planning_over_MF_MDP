@@ -1,0 +1,12 @@
+{
+  "server_and_local_identical": true,
+  "sha256": {
+    "curves.csv": "da7daa61f8df37ff3fef19f6413ab45b17ade3ea659dabab78ab262961bb33b3",
+    "aggregate.csv": "25dd3aff8479f3a5f2e991c4eb3654fa3a6ebb3c4dc2d34c3fa65f0962474e55",
+    "paired.csv": "20a157bc0925c2fb3aff9965f15cfa1dd0f6b979f8faca1758f8c53e605659df",
+    "mf_choices.csv": "4196199e6b5124e5ad4c3991c643118830ec16a9b0ae869abe7dc4d0353dd9cf",
+    "tree_diagnostics.csv": "428df1a27a6c24be50be0f3bdd6ced3c7642ab2f0d7ff5160087e6608dd25800",
+    "coverage.csv": "1a4ee5eb40ea2aeb1930963df2dec02a0de80ac91b7b652f27717d5765fec4ff",
+    "per_seed.csv": "8ab3f418e93d4d4fd405c9e1ea89d7ad94b44fde8c63196a7c9c0adcd3bb6f22"
+  }
+}

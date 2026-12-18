@@ -1,0 +1,2211 @@
+{
+  "configs": 60,
+  "inputs": {
+    "YAMBDA_LLN": {
+      "manifest_sha256": "8bbd393c481871c89941338bf413ae28ab6e0d49e97904583fe860942b45ba65",
+      "n_files": 11,
+      "metadata": {
+        "dataset": "YAMBDA",
+        "protocol": "LLN",
+        "n_users": 9198,
+        "n_items": 610922,
+        "positive_events": 27575850,
+        "train_events": 27484759,
+        "train_unique_pairs": 8606593,
+        "active_items": 609320,
+        "candidate_items": 5000,
+        "valid_events": 45341,
+        "test_events": 45750,
+        "eligible": {
+          "valid": 9005,
+          "test": 9005
+        },
+        "cutoff": {
+          "n_valid": 5,
+          "n_test": 5,
+          "ties": "stable source order"
+        },
+        "source": {
+          "path": "/root/work/mf-mdp-study-v1/data/public/yambda/flat/50m/listens.parquet",
+          "sha256": "eed9cbd094af1e189507d2f8132a0dc9653b90e65480125c7cdccd601e0592d1",
+          "positive": "played_ratio_pct>=80",
+          "revision": "4dcfdd370180347ac75f6ece07d76cac196e3da4",
+          "variant": "complete official50m listens source; no user subsampling",
+          "positive_rows_before_time_filter": 27575850,
+          "excluded_missing_user_item_or_time": 0
+        },
+        "feedback": "counts per user-item, c=1+40*count, binary target p=1",
+        "targets": "all distinct holdout positives, including seen and out-of-pool targets",
+        "factor_catalog": "full positive-event catalog; candidate cap does not reduce precision Gram",
+        "source_code_sha256": "d4a73b4979ab174680104c9e0e1aba035aeeaa4f23ed78b6d5a2b10083b11d7b"
+      }
+    },
+    "YAMBDA_GTS": {
+      "manifest_sha256": "22288fa19b92fde1d47f872f452ee08280c7faba4fd44299ef72cd13087ed42e",
+      "n_files": 11,
+      "metadata": {
+        "dataset": "YAMBDA",
+        "protocol": "GTS",
+        "n_users": 9198,
+        "n_items": 610922,
+        "positive_events": 27575850,
+        "train_events": 22060686,
+        "train_unique_pairs": 7031394,
+        "active_items": 540746,
+        "candidate_items": 5000,
+        "valid_events": 2757586,
+        "test_events": 2757578,
+        "eligible": {
+          "valid": 7633,
+          "test": 8226
+        },
+        "cutoff": {
+          "train_cutoff": 22157385,
+          "valid_cutoff": 24153550,
+          "order": "global timestamp quantiles .8/.9"
+        },
+        "source": {
+          "path": "/root/work/mf-mdp-study-v1/data/public/yambda/flat/50m/listens.parquet",
+          "sha256": "eed9cbd094af1e189507d2f8132a0dc9653b90e65480125c7cdccd601e0592d1",
+          "positive": "played_ratio_pct>=80",
+          "revision": "4dcfdd370180347ac75f6ece07d76cac196e3da4",
+          "variant": "complete official50m listens source; no user subsampling",
+          "positive_rows_before_time_filter": 27575850,
+          "excluded_missing_user_item_or_time": 0
+        },
+        "feedback": "counts per user-item, c=1+40*count, binary target p=1",
+        "targets": "all distinct holdout positives, including seen and out-of-pool targets",
+        "factor_catalog": "full positive-event catalog; candidate cap does not reduce precision Gram",
+        "source_code_sha256": "d4a73b4979ab174680104c9e0e1aba035aeeaa4f23ed78b6d5a2b10083b11d7b"
+      }
+    },
+    "VK_UP_LLN": {
+      "manifest_sha256": "2b03768e4f1685a0a86a2b113ae5ecc7a5e1156ee478f5b63587b2f8ed8e8dfe",
+      "n_files": 13,
+      "metadata": {
+        "dataset": "VK_UP",
+        "protocol": "LLN",
+        "n_users": 100000,
+        "n_items": 121789,
+        "positive_events": 12207489,
+        "train_events": 11207523,
+        "train_unique_pairs": 11207523,
+        "active_items": 118424,
+        "candidate_items": 5000,
+        "valid_events": 499968,
+        "test_events": 499998,
+        "eligible": {
+          "valid": 99981,
+          "test": 99981
+        },
+        "cutoff": {
+          "n_valid": 5,
+          "n_test": 5,
+          "ties": "stable source order"
+        },
+        "source": {
+          "repo": "deepvk/VK-LSVD",
+          "revision": "084a18386e149a454dd6dbe0123478e75c6b09ce",
+          "subset": "up0.01_ir0.01",
+          "variant": "complete_official_published_slice; article's exact slice unconfirmed",
+          "positive": "timespent/duration>=0.8, duration>0, no explicit dislike",
+          "time": "official weekly files and original row order; not numeric wall-clock timestamps",
+          "upstream_files": [
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_00.parquet",
+              "bytes": 5032145,
+              "sha256": "796500dfb8017c45fe65bec16df9de1d073606b99ddddc419a1f51450995ad6a",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_02.parquet",
+              "bytes": 8221425,
+              "sha256": "a94c445254c98cf655492c83d2fbdf816d2d8af903eab3e24fff92a0aceb3266",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_01.parquet",
+              "bytes": 7515291,
+              "sha256": "4340d176105698fdf074e73c3681a000109d0d7f31b2c2fd61b53648223b2505",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/test/week_26.parquet",
+              "bytes": 8330983,
+              "sha256": "e540f80917fa7e065a9905a47611955820dddb8fcd7f45385ccb53d6a961fdb7",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_04.parquet",
+              "bytes": 8940256,
+              "sha256": "ba26af4d9e028b619bb04383bfe06bc1dac903726baf92b96c695ddf07ddb1d3",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_03.parquet",
+              "bytes": 8145657,
+              "sha256": "dcc125bb6be55ba7ba251ffbab02bda0550601643057627c1b86c2398574ccb7",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_05.parquet",
+              "bytes": 6151764,
+              "sha256": "590fb153ac6e18c5a92bb62d51db0b7885625bf5e53d243f8390f718966deff1",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_06.parquet",
+              "bytes": 7794956,
+              "sha256": "76834d61deb725555725eb4fa8da413c178440dc081dfe27749cf259a1832096",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_07.parquet",
+              "bytes": 10085511,
+              "sha256": "471ff3012e6145db8e1a7327acab14ca334dd99f73fa59b8cc9bb2e63ba81370",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_09.parquet",
+              "bytes": 10619164,
+              "sha256": "4bf144ee25849696b3b36ee16a9362b7c4596e2ec817419ed590ab57ef9ee9b1",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_08.parquet",
+              "bytes": 10733410,
+              "sha256": "e9f8836ae412023f3d6dcd5f6a0707a483ff5abf42ed64e0aa8da409e8a4c850",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_10.parquet",
+              "bytes": 10098259,
+              "sha256": "fa1d98e1e54ecf3fa654a5fd58e304610dc91968498fba9c99c781bd1a88bf6b",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_12.parquet",
+              "bytes": 10346188,
+              "sha256": "c5d75c21e98e9f0ee2a98764121d0dfdb6a0986e8b3e5dcacb620cbecdd42b63",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_11.parquet",
+              "bytes": 9980270,
+              "sha256": "fd045dce780595433da0c89c083d62cc577adb4bd5452ded3d5b83cfe0ba3b8d",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_13.parquet",
+              "bytes": 11163515,
+              "sha256": "de2acacc08000d6106ed71282404b0821616bd8df648fc7b15fd181160e95776",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_14.parquet",
+              "bytes": 10780027,
+              "sha256": "d80be86f41bf187370b0e5737bd4e6a61b349bacbc1a9d0695bc1446a2b2c4a9",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_16.parquet",
+              "bytes": 9833265,
+              "sha256": "b69146156be4ff837ee8f5549805195081cf64d9f78fd3b911bab8bc4b428007",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_17.parquet",
+              "bytes": 9952655,
+              "sha256": "1c34f1b26c19c18c3af415129b3e50aaa362e8fd109e8e419c15e3fac6aff153",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_15.parquet",
+              "bytes": 10545294,
+              "sha256": "a21d4b9dc4b6129846463b1cb7663e6d33460ab2f8eefcea3a03482584dfeb8d",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_18.parquet",
+              "bytes": 9856733,
+              "sha256": "b61ff772adae206aff60f659076d8f47c82b0f739e8b9ce7b0404b4fe90c435d",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_20.parquet",
+              "bytes": 9323002,
+              "sha256": "98e41f0e7adc04a7a2a85d750feaea62524d13690a9fc43fe4dbd5e2c7d7ce58",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_19.parquet",
+              "bytes": 9253322,
+              "sha256": "98fe5f5e03e2fdf2866574146208c6351177102595484e3dec87ea572d974a5b",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_21.parquet",
+              "bytes": 10149034,
+              "sha256": "5c3a1bc3e623d90eab7c2965eb6c6f3e9ed424068eb5ca1e42fcdf80f6456b15",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_22.parquet",
+              "bytes": 9852895,
+              "sha256": "e7fb8dfd2cfd0c3f6e605f6cef9ff17f8fb2634fc128bfd4cbb15dabfa6347e9",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_24.parquet",
+              "bytes": 9485940,
+              "sha256": "2d315e0aa318e18fac4ea45323ac545eac77c1b429e831d94d1e4c4a0ffc95a5",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_23.parquet",
+              "bytes": 10600864,
+              "sha256": "2b10ef2b96784fb2e4246d8b966ceed12e35a45bd3edd6a5ff24f490426cab5c",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/validation/week_25.parquet",
+              "bytes": 9946866,
+              "sha256": "74322f7ebc25d63a7ad6087120f72679d68d38b06ad2485205df3291c76b4081",
+              "status": "downloaded_and_verified"
+            }
+          ],
+          "metadata_file": {
+            "path": "metadata/items_metadata.parquet",
+            "bytes": 155747843,
+            "sha256": "607ffd09d3fb6627f7eec07ed53583d45c47263a2e6538e4deee66cd8a22e51e",
+            "status": "verified_copy"
+          },
+          "counts": {
+            "raw_rows": 38404921,
+            "positive_rows": 12207489,
+            "invalid_duration": 0,
+            "explicit_dislike": 10194
+          },
+          "weeks": [
+            {
+              "week": 0,
+              "rows": 765158,
+              "positive_rows": 245207
+            },
+            {
+              "week": 1,
+              "rows": 1140448,
+              "positive_rows": 361151
+            },
+            {
+              "week": 2,
+              "rows": 1245923,
+              "positive_rows": 401645
+            },
+            {
+              "week": 3,
+              "rows": 1238891,
+              "positive_rows": 400354
+            },
+            {
+              "week": 4,
+              "rows": 1363033,
+              "positive_rows": 488808
+            },
+            {
+              "week": 5,
+              "rows": 921073,
+              "positive_rows": 304893
+            },
+            {
+              "week": 6,
+              "rows": 1178675,
+              "positive_rows": 396080
+            },
+            {
+              "week": 7,
+              "rows": 1526896,
+              "positive_rows": 506284
+            },
+            {
+              "week": 8,
+              "rows": 1629895,
+              "positive_rows": 529410
+            },
+            {
+              "week": 9,
+              "rows": 1613540,
+              "positive_rows": 556234
+            },
+            {
+              "week": 10,
+              "rows": 1537682,
+              "positive_rows": 512756
+            },
+            {
+              "week": 11,
+              "rows": 1515865,
+              "positive_rows": 501789
+            },
+            {
+              "week": 12,
+              "rows": 1582009,
+              "positive_rows": 494569
+            },
+            {
+              "week": 13,
+              "rows": 1700784,
+              "positive_rows": 564091
+            },
+            {
+              "week": 14,
+              "rows": 1638807,
+              "positive_rows": 516611
+            },
+            {
+              "week": 15,
+              "rows": 1603813,
+              "positive_rows": 497887
+            },
+            {
+              "week": 16,
+              "rows": 1484948,
+              "positive_rows": 464025
+            },
+            {
+              "week": 17,
+              "rows": 1502764,
+              "positive_rows": 478489
+            },
+            {
+              "week": 18,
+              "rows": 1509427,
+              "positive_rows": 449644
+            },
+            {
+              "week": 19,
+              "rows": 1406996,
+              "positive_rows": 408954
+            },
+            {
+              "week": 20,
+              "rows": 1406185,
+              "positive_rows": 420299
+            },
+            {
+              "week": 21,
+              "rows": 1543021,
+              "positive_rows": 479133
+            },
+            {
+              "week": 22,
+              "rows": 1494808,
+              "positive_rows": 456102
+            },
+            {
+              "week": 23,
+              "rows": 1617706,
+              "positive_rows": 494151
+            },
+            {
+              "week": 24,
+              "rows": 1444100,
+              "positive_rows": 436937
+            },
+            {
+              "week": 25,
+              "rows": 1516831,
+              "positive_rows": 469289
+            },
+            {
+              "week": 26,
+              "rows": 1275643,
+              "positive_rows": 372697
+            }
+          ],
+          "events_sha256": "03261b8632bcd1b2d073b8b3a96915ab95be9610ef98772243863d265eb902d8",
+          "preparer_sha256": "d2133ca94632701c94c7d2b4e0411a3a806a7ed54275cf480c7c5fcee7a5828a",
+          "condition": "VK_UP_official"
+        },
+        "feedback": "counts per user-item, c=1+40*count, binary target p=1",
+        "targets": "all distinct holdout positives, including seen and out-of-pool targets",
+        "factor_catalog": "full positive-event catalog; candidate cap does not reduce precision Gram",
+        "source_code_sha256": "d4a73b4979ab174680104c9e0e1aba035aeeaa4f23ed78b6d5a2b10083b11d7b"
+      }
+    },
+    "VK_UP_GTS": {
+      "manifest_sha256": "76318fc3dbd836304ab07b574604280e1c3f8438d6ec5db099385e51d9138a1a",
+      "n_files": 13,
+      "metadata": {
+        "dataset": "VK_UP",
+        "protocol": "GTS",
+        "n_users": 100000,
+        "n_items": 121789,
+        "positive_events": 12207489,
+        "train_events": 11365503,
+        "train_unique_pairs": 11365503,
+        "active_items": 117912,
+        "candidate_items": 5000,
+        "valid_events": 469289,
+        "test_events": 372697,
+        "eligible": {
+          "valid": 91406,
+          "test": 87366
+        },
+        "cutoff": {
+          "train_cutoff": 24999999999,
+          "valid_cutoff": 25999999999,
+          "order": "official weeks0-24/25/26, not wall-clock GTS"
+        },
+        "source": {
+          "repo": "deepvk/VK-LSVD",
+          "revision": "084a18386e149a454dd6dbe0123478e75c6b09ce",
+          "subset": "up0.01_ir0.01",
+          "variant": "complete_official_published_slice; article's exact slice unconfirmed",
+          "positive": "timespent/duration>=0.8, duration>0, no explicit dislike",
+          "time": "official weekly files and original row order; not numeric wall-clock timestamps",
+          "upstream_files": [
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_00.parquet",
+              "bytes": 5032145,
+              "sha256": "796500dfb8017c45fe65bec16df9de1d073606b99ddddc419a1f51450995ad6a",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_02.parquet",
+              "bytes": 8221425,
+              "sha256": "a94c445254c98cf655492c83d2fbdf816d2d8af903eab3e24fff92a0aceb3266",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_01.parquet",
+              "bytes": 7515291,
+              "sha256": "4340d176105698fdf074e73c3681a000109d0d7f31b2c2fd61b53648223b2505",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/test/week_26.parquet",
+              "bytes": 8330983,
+              "sha256": "e540f80917fa7e065a9905a47611955820dddb8fcd7f45385ccb53d6a961fdb7",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_04.parquet",
+              "bytes": 8940256,
+              "sha256": "ba26af4d9e028b619bb04383bfe06bc1dac903726baf92b96c695ddf07ddb1d3",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_03.parquet",
+              "bytes": 8145657,
+              "sha256": "dcc125bb6be55ba7ba251ffbab02bda0550601643057627c1b86c2398574ccb7",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_05.parquet",
+              "bytes": 6151764,
+              "sha256": "590fb153ac6e18c5a92bb62d51db0b7885625bf5e53d243f8390f718966deff1",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_06.parquet",
+              "bytes": 7794956,
+              "sha256": "76834d61deb725555725eb4fa8da413c178440dc081dfe27749cf259a1832096",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_07.parquet",
+              "bytes": 10085511,
+              "sha256": "471ff3012e6145db8e1a7327acab14ca334dd99f73fa59b8cc9bb2e63ba81370",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_09.parquet",
+              "bytes": 10619164,
+              "sha256": "4bf144ee25849696b3b36ee16a9362b7c4596e2ec817419ed590ab57ef9ee9b1",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_08.parquet",
+              "bytes": 10733410,
+              "sha256": "e9f8836ae412023f3d6dcd5f6a0707a483ff5abf42ed64e0aa8da409e8a4c850",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_10.parquet",
+              "bytes": 10098259,
+              "sha256": "fa1d98e1e54ecf3fa654a5fd58e304610dc91968498fba9c99c781bd1a88bf6b",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_12.parquet",
+              "bytes": 10346188,
+              "sha256": "c5d75c21e98e9f0ee2a98764121d0dfdb6a0986e8b3e5dcacb620cbecdd42b63",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_11.parquet",
+              "bytes": 9980270,
+              "sha256": "fd045dce780595433da0c89c083d62cc577adb4bd5452ded3d5b83cfe0ba3b8d",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_13.parquet",
+              "bytes": 11163515,
+              "sha256": "de2acacc08000d6106ed71282404b0821616bd8df648fc7b15fd181160e95776",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_14.parquet",
+              "bytes": 10780027,
+              "sha256": "d80be86f41bf187370b0e5737bd4e6a61b349bacbc1a9d0695bc1446a2b2c4a9",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_16.parquet",
+              "bytes": 9833265,
+              "sha256": "b69146156be4ff837ee8f5549805195081cf64d9f78fd3b911bab8bc4b428007",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_17.parquet",
+              "bytes": 9952655,
+              "sha256": "1c34f1b26c19c18c3af415129b3e50aaa362e8fd109e8e419c15e3fac6aff153",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_15.parquet",
+              "bytes": 10545294,
+              "sha256": "a21d4b9dc4b6129846463b1cb7663e6d33460ab2f8eefcea3a03482584dfeb8d",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_18.parquet",
+              "bytes": 9856733,
+              "sha256": "b61ff772adae206aff60f659076d8f47c82b0f739e8b9ce7b0404b4fe90c435d",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_20.parquet",
+              "bytes": 9323002,
+              "sha256": "98e41f0e7adc04a7a2a85d750feaea62524d13690a9fc43fe4dbd5e2c7d7ce58",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_19.parquet",
+              "bytes": 9253322,
+              "sha256": "98fe5f5e03e2fdf2866574146208c6351177102595484e3dec87ea572d974a5b",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_21.parquet",
+              "bytes": 10149034,
+              "sha256": "5c3a1bc3e623d90eab7c2965eb6c6f3e9ed424068eb5ca1e42fcdf80f6456b15",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_22.parquet",
+              "bytes": 9852895,
+              "sha256": "e7fb8dfd2cfd0c3f6e605f6cef9ff17f8fb2634fc128bfd4cbb15dabfa6347e9",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_24.parquet",
+              "bytes": 9485940,
+              "sha256": "2d315e0aa318e18fac4ea45323ac545eac77c1b429e831d94d1e4c4a0ffc95a5",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/train/week_23.parquet",
+              "bytes": 10600864,
+              "sha256": "2b10ef2b96784fb2e4246d8b966ceed12e35a45bd3edd6a5ff24f490426cab5c",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/up0.01_ir0.01/validation/week_25.parquet",
+              "bytes": 9946866,
+              "sha256": "74322f7ebc25d63a7ad6087120f72679d68d38b06ad2485205df3291c76b4081",
+              "status": "downloaded_and_verified"
+            }
+          ],
+          "metadata_file": {
+            "path": "metadata/items_metadata.parquet",
+            "bytes": 155747843,
+            "sha256": "607ffd09d3fb6627f7eec07ed53583d45c47263a2e6538e4deee66cd8a22e51e",
+            "status": "verified_copy"
+          },
+          "counts": {
+            "raw_rows": 38404921,
+            "positive_rows": 12207489,
+            "invalid_duration": 0,
+            "explicit_dislike": 10194
+          },
+          "weeks": [
+            {
+              "week": 0,
+              "rows": 765158,
+              "positive_rows": 245207
+            },
+            {
+              "week": 1,
+              "rows": 1140448,
+              "positive_rows": 361151
+            },
+            {
+              "week": 2,
+              "rows": 1245923,
+              "positive_rows": 401645
+            },
+            {
+              "week": 3,
+              "rows": 1238891,
+              "positive_rows": 400354
+            },
+            {
+              "week": 4,
+              "rows": 1363033,
+              "positive_rows": 488808
+            },
+            {
+              "week": 5,
+              "rows": 921073,
+              "positive_rows": 304893
+            },
+            {
+              "week": 6,
+              "rows": 1178675,
+              "positive_rows": 396080
+            },
+            {
+              "week": 7,
+              "rows": 1526896,
+              "positive_rows": 506284
+            },
+            {
+              "week": 8,
+              "rows": 1629895,
+              "positive_rows": 529410
+            },
+            {
+              "week": 9,
+              "rows": 1613540,
+              "positive_rows": 556234
+            },
+            {
+              "week": 10,
+              "rows": 1537682,
+              "positive_rows": 512756
+            },
+            {
+              "week": 11,
+              "rows": 1515865,
+              "positive_rows": 501789
+            },
+            {
+              "week": 12,
+              "rows": 1582009,
+              "positive_rows": 494569
+            },
+            {
+              "week": 13,
+              "rows": 1700784,
+              "positive_rows": 564091
+            },
+            {
+              "week": 14,
+              "rows": 1638807,
+              "positive_rows": 516611
+            },
+            {
+              "week": 15,
+              "rows": 1603813,
+              "positive_rows": 497887
+            },
+            {
+              "week": 16,
+              "rows": 1484948,
+              "positive_rows": 464025
+            },
+            {
+              "week": 17,
+              "rows": 1502764,
+              "positive_rows": 478489
+            },
+            {
+              "week": 18,
+              "rows": 1509427,
+              "positive_rows": 449644
+            },
+            {
+              "week": 19,
+              "rows": 1406996,
+              "positive_rows": 408954
+            },
+            {
+              "week": 20,
+              "rows": 1406185,
+              "positive_rows": 420299
+            },
+            {
+              "week": 21,
+              "rows": 1543021,
+              "positive_rows": 479133
+            },
+            {
+              "week": 22,
+              "rows": 1494808,
+              "positive_rows": 456102
+            },
+            {
+              "week": 23,
+              "rows": 1617706,
+              "positive_rows": 494151
+            },
+            {
+              "week": 24,
+              "rows": 1444100,
+              "positive_rows": 436937
+            },
+            {
+              "week": 25,
+              "rows": 1516831,
+              "positive_rows": 469289
+            },
+            {
+              "week": 26,
+              "rows": 1275643,
+              "positive_rows": 372697
+            }
+          ],
+          "events_sha256": "03261b8632bcd1b2d073b8b3a96915ab95be9610ef98772243863d265eb902d8",
+          "preparer_sha256": "d2133ca94632701c94c7d2b4e0411a3a806a7ed54275cf480c7c5fcee7a5828a",
+          "condition": "VK_UP_official"
+        },
+        "feedback": "counts per user-item, c=1+40*count, binary target p=1",
+        "targets": "all distinct holdout positives, including seen and out-of-pool targets",
+        "factor_catalog": "full positive-event catalog; candidate cap does not reduce precision Gram",
+        "source_code_sha256": "d4a73b4979ab174680104c9e0e1aba035aeeaa4f23ed78b6d5a2b10083b11d7b"
+      }
+    },
+    "VK_IP_LLN": {
+      "manifest_sha256": "15d6c456ae16a377251df4b47bda5d580cef38dd916ddd9624877d79404456e5",
+      "n_files": 13,
+      "metadata": {
+        "dataset": "VK_IP",
+        "protocol": "LLN",
+        "n_users": 98585,
+        "n_items": 196265,
+        "positive_events": 78957721,
+        "train_events": 78025346,
+        "train_unique_pairs": 78025346,
+        "active_items": 196265,
+        "candidate_items": 5000,
+        "valid_events": 453618,
+        "test_events": 478757,
+        "eligible": {
+          "valid": 87533,
+          "test": 87533
+        },
+        "cutoff": {
+          "n_valid": 5,
+          "n_test": 5,
+          "ties": "stable source order"
+        },
+        "source": {
+          "repo": "deepvk/VK-LSVD",
+          "revision": "084a18386e149a454dd6dbe0123478e75c6b09ce",
+          "subset": "ur0.01_ip0.01",
+          "variant": "complete_official_published_slice; article's exact slice unconfirmed",
+          "positive": "timespent/duration>=0.8, duration>0, no explicit dislike",
+          "time": "official weekly files and original row order; not numeric wall-clock timestamps",
+          "upstream_files": [
+            {
+              "path": "subsamples/ur0.01_ip0.01/test/week_26.parquet",
+              "bytes": 28351582,
+              "sha256": "15ae943f287637a949f743640b98bb74cd3c76bbc021343e558238e7a79512db",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_00.parquet",
+              "bytes": 22380132,
+              "sha256": "335d63ddeaeeee1b2f55d6db73284f025215c7054ec887a9f9d0d3efaadecdab",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_01.parquet",
+              "bytes": 33832123,
+              "sha256": "2bc9d81539fed8c16262dee5eaa65e96d8930fe263735c6590c0e1bfa6fc4adf",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_02.parquet",
+              "bytes": 34753240,
+              "sha256": "cc763018c482dfe11c9e5d1e75002c04f9f264af90ddcc465ba21753c31b7323",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_03.parquet",
+              "bytes": 32908463,
+              "sha256": "176e6cb57f0ddb35f2ebb8b17ac5090758c6041d9709637ffa8525a7c597cd63",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_04.parquet",
+              "bytes": 36291764,
+              "sha256": "44982dd2e7f5cd7ca818ea60ff86ada152045963d36f823cc1d804c5ca309e21",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_06.parquet",
+              "bytes": 31709918,
+              "sha256": "e80204d87550b5fdb4a951434fab44f1fcb2377893b84eac69d3b97d5ba571e9",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_05.parquet",
+              "bytes": 23864671,
+              "sha256": "e8911db3e5da0473ae7f54ba084a5b82f648ed9cb493048b540832c2ee665320",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_07.parquet",
+              "bytes": 44329232,
+              "sha256": "823d5a8495805ca299ca4dd43b21ee06f2cd02111bd6465231b8237ba98e02da",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_09.parquet",
+              "bytes": 48915190,
+              "sha256": "4a45dd238e69691c9c1dd7736d6723d0f6507b3ef92672dc2c71d7095e30e91a",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_10.parquet",
+              "bytes": 50118827,
+              "sha256": "81eaedd12a82e66c7cd068f009efb9554d64b4c33320feb5a84aecd4e5a97cea",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_08.parquet",
+              "bytes": 46844695,
+              "sha256": "cecff536c7681d220c783b84acf4baee3729fad8dc8b9fa4ad2535b216400ea8",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_11.parquet",
+              "bytes": 50714307,
+              "sha256": "0f79885a37341953a4f9459bb1318cfdb54140739529dacbe31294470547200e",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_12.parquet",
+              "bytes": 48246569,
+              "sha256": "a9f6c5aad8c4e1709e43516ca8f92760cb823582806b02dbe0f50ec467c195bb",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_15.parquet",
+              "bytes": 53637176,
+              "sha256": "f9954c195d87441641c53718a7595c4419222b6d0019d1939cc141776cc1734f",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_13.parquet",
+              "bytes": 49637009,
+              "sha256": "612e2a1d81b3c2211323febd18bf9fdff0dd000c755860dd85e481f570f741e9",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_14.parquet",
+              "bytes": 50184647,
+              "sha256": "663a3a2b48044802ca72d18146dfe15bfaef7ba527188ef4dd0d9068dd5d6366",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_16.parquet",
+              "bytes": 54713095,
+              "sha256": "4a775a94464946ad9914dcdfa0210614fc1ba9f6b167e3a2f23626964fa11056",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_17.parquet",
+              "bytes": 54701549,
+              "sha256": "904ec1947cd55c5e903dff0937ec482038ad1ac0dd77818f36f4d37cd61fa7d7",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_18.parquet",
+              "bytes": 64215343,
+              "sha256": "fea8b63a15e999b8af0b55170d82293fdf73c15e9c8e20e9fc031b998de5765f",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_19.parquet",
+              "bytes": 41456834,
+              "sha256": "4c97a3f7e9eec2532e944c68b16d22eb31bf3f439390480b4be1bb18f08f6ae3",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_20.parquet",
+              "bytes": 41552966,
+              "sha256": "327adbacd95d7c3fef4a101b8845e4805704fcc25b156297c364b65b8bbeeb3b",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_21.parquet",
+              "bytes": 51306081,
+              "sha256": "2c2ba2443ee7f58beb271ae2878b51bf7ead6589e7bbca1e2255f13bec3a13ba",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_22.parquet",
+              "bytes": 53791251,
+              "sha256": "9053a5f811cab9ba0f9a02153c40720647ac2c8a3de73b4dfd4ebe6eda6187e6",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_23.parquet",
+              "bytes": 57714383,
+              "sha256": "885cbe76fb4d5688a473b86c8a85e45a07f3b4e6fdbebe0848323b19c01c6010",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/validation/week_25.parquet",
+              "bytes": 34604327,
+              "sha256": "67d0f329590d0dbda13186d99dcb0e6039f89663a081394264a39aafd2d83275",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_24.parquet",
+              "bytes": 53407927,
+              "sha256": "ce650be6a451691dfe0d95b664ea3552617edee8f16a73a25faa19ed3382e1c2",
+              "status": "downloaded_and_verified"
+            }
+          ],
+          "metadata_file": {
+            "path": "metadata/items_metadata.parquet",
+            "bytes": 155747843,
+            "sha256": "607ffd09d3fb6627f7eec07ed53583d45c47263a2e6538e4deee66cd8a22e51e",
+            "status": "verified_copy"
+          },
+          "counts": {
+            "raw_rows": 191625941,
+            "positive_rows": 78957721,
+            "invalid_duration": 0,
+            "explicit_dislike": 54597
+          },
+          "weeks": [
+            {
+              "week": 0,
+              "rows": 3683148,
+              "positive_rows": 1472381
+            },
+            {
+              "week": 1,
+              "rows": 5539786,
+              "positive_rows": 2128240
+            },
+            {
+              "week": 2,
+              "rows": 5672800,
+              "positive_rows": 2205887
+            },
+            {
+              "week": 3,
+              "rows": 5403947,
+              "positive_rows": 2124757
+            },
+            {
+              "week": 4,
+              "rows": 5922456,
+              "positive_rows": 2480563
+            },
+            {
+              "week": 5,
+              "rows": 3851521,
+              "positive_rows": 1561306
+            },
+            {
+              "week": 6,
+              "rows": 5175695,
+              "positive_rows": 2184930
+            },
+            {
+              "week": 7,
+              "rows": 7237601,
+              "positive_rows": 3038893
+            },
+            {
+              "week": 8,
+              "rows": 7674834,
+              "positive_rows": 3226727
+            },
+            {
+              "week": 9,
+              "rows": 8036534,
+              "positive_rows": 3541664
+            },
+            {
+              "week": 10,
+              "rows": 8159120,
+              "positive_rows": 3489856
+            },
+            {
+              "week": 11,
+              "rows": 8153854,
+              "positive_rows": 3390821
+            },
+            {
+              "week": 12,
+              "rows": 7691412,
+              "positive_rows": 3165904
+            },
+            {
+              "week": 13,
+              "rows": 7997238,
+              "positive_rows": 3348470
+            },
+            {
+              "week": 14,
+              "rows": 8168935,
+              "positive_rows": 3457383
+            },
+            {
+              "week": 15,
+              "rows": 8668200,
+              "positive_rows": 3668079
+            },
+            {
+              "week": 16,
+              "rows": 8748487,
+              "positive_rows": 3796206
+            },
+            {
+              "week": 17,
+              "rows": 8736851,
+              "positive_rows": 3863219
+            },
+            {
+              "week": 18,
+              "rows": 10290264,
+              "positive_rows": 4346312
+            },
+            {
+              "week": 19,
+              "rows": 6633494,
+              "positive_rows": 2538639
+            },
+            {
+              "week": 20,
+              "rows": 6658100,
+              "positive_rows": 2619560
+            },
+            {
+              "week": 21,
+              "rows": 8106849,
+              "positive_rows": 3266941
+            },
+            {
+              "week": 22,
+              "rows": 8434649,
+              "positive_rows": 3325132
+            },
+            {
+              "week": 23,
+              "rows": 9057896,
+              "positive_rows": 3604077
+            },
+            {
+              "week": 24,
+              "rows": 8361468,
+              "positive_rows": 3365768
+            },
+            {
+              "week": 25,
+              "rows": 5283157,
+              "positive_rows": 2078265
+            },
+            {
+              "week": 26,
+              "rows": 4277645,
+              "positive_rows": 1667741
+            }
+          ],
+          "events_sha256": "30a313cf2d682f5ec006372d3987fd986ae7595a0adfb763f641f02d816a2a7b",
+          "preparer_sha256": "d2133ca94632701c94c7d2b4e0411a3a806a7ed54275cf480c7c5fcee7a5828a",
+          "condition": "VK_IP_official"
+        },
+        "feedback": "counts per user-item, c=1+40*count, binary target p=1",
+        "targets": "all distinct holdout positives, including seen and out-of-pool targets",
+        "factor_catalog": "full positive-event catalog; candidate cap does not reduce precision Gram",
+        "source_code_sha256": "d4a73b4979ab174680104c9e0e1aba035aeeaa4f23ed78b6d5a2b10083b11d7b"
+      }
+    },
+    "VK_IP_GTS": {
+      "manifest_sha256": "07c2736b159f0b9c22c7f28a30247eaf3395a2e83206d8036171d2b59dca5683",
+      "n_files": 13,
+      "metadata": {
+        "dataset": "VK_IP",
+        "protocol": "GTS",
+        "n_users": 98585,
+        "n_items": 196265,
+        "positive_events": 78957721,
+        "train_events": 75211715,
+        "train_unique_pairs": 75211715,
+        "active_items": 196264,
+        "candidate_items": 5000,
+        "valid_events": 2078265,
+        "test_events": 1667741,
+        "eligible": {
+          "valid": 67108,
+          "test": 64421
+        },
+        "cutoff": {
+          "train_cutoff": 24999999999,
+          "valid_cutoff": 25999999999,
+          "order": "official weeks0-24/25/26, not wall-clock GTS"
+        },
+        "source": {
+          "repo": "deepvk/VK-LSVD",
+          "revision": "084a18386e149a454dd6dbe0123478e75c6b09ce",
+          "subset": "ur0.01_ip0.01",
+          "variant": "complete_official_published_slice; article's exact slice unconfirmed",
+          "positive": "timespent/duration>=0.8, duration>0, no explicit dislike",
+          "time": "official weekly files and original row order; not numeric wall-clock timestamps",
+          "upstream_files": [
+            {
+              "path": "subsamples/ur0.01_ip0.01/test/week_26.parquet",
+              "bytes": 28351582,
+              "sha256": "15ae943f287637a949f743640b98bb74cd3c76bbc021343e558238e7a79512db",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_00.parquet",
+              "bytes": 22380132,
+              "sha256": "335d63ddeaeeee1b2f55d6db73284f025215c7054ec887a9f9d0d3efaadecdab",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_01.parquet",
+              "bytes": 33832123,
+              "sha256": "2bc9d81539fed8c16262dee5eaa65e96d8930fe263735c6590c0e1bfa6fc4adf",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_02.parquet",
+              "bytes": 34753240,
+              "sha256": "cc763018c482dfe11c9e5d1e75002c04f9f264af90ddcc465ba21753c31b7323",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_03.parquet",
+              "bytes": 32908463,
+              "sha256": "176e6cb57f0ddb35f2ebb8b17ac5090758c6041d9709637ffa8525a7c597cd63",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_04.parquet",
+              "bytes": 36291764,
+              "sha256": "44982dd2e7f5cd7ca818ea60ff86ada152045963d36f823cc1d804c5ca309e21",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_06.parquet",
+              "bytes": 31709918,
+              "sha256": "e80204d87550b5fdb4a951434fab44f1fcb2377893b84eac69d3b97d5ba571e9",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_05.parquet",
+              "bytes": 23864671,
+              "sha256": "e8911db3e5da0473ae7f54ba084a5b82f648ed9cb493048b540832c2ee665320",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_07.parquet",
+              "bytes": 44329232,
+              "sha256": "823d5a8495805ca299ca4dd43b21ee06f2cd02111bd6465231b8237ba98e02da",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_09.parquet",
+              "bytes": 48915190,
+              "sha256": "4a45dd238e69691c9c1dd7736d6723d0f6507b3ef92672dc2c71d7095e30e91a",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_10.parquet",
+              "bytes": 50118827,
+              "sha256": "81eaedd12a82e66c7cd068f009efb9554d64b4c33320feb5a84aecd4e5a97cea",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_08.parquet",
+              "bytes": 46844695,
+              "sha256": "cecff536c7681d220c783b84acf4baee3729fad8dc8b9fa4ad2535b216400ea8",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_11.parquet",
+              "bytes": 50714307,
+              "sha256": "0f79885a37341953a4f9459bb1318cfdb54140739529dacbe31294470547200e",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_12.parquet",
+              "bytes": 48246569,
+              "sha256": "a9f6c5aad8c4e1709e43516ca8f92760cb823582806b02dbe0f50ec467c195bb",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_15.parquet",
+              "bytes": 53637176,
+              "sha256": "f9954c195d87441641c53718a7595c4419222b6d0019d1939cc141776cc1734f",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_13.parquet",
+              "bytes": 49637009,
+              "sha256": "612e2a1d81b3c2211323febd18bf9fdff0dd000c755860dd85e481f570f741e9",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_14.parquet",
+              "bytes": 50184647,
+              "sha256": "663a3a2b48044802ca72d18146dfe15bfaef7ba527188ef4dd0d9068dd5d6366",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_16.parquet",
+              "bytes": 54713095,
+              "sha256": "4a775a94464946ad9914dcdfa0210614fc1ba9f6b167e3a2f23626964fa11056",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_17.parquet",
+              "bytes": 54701549,
+              "sha256": "904ec1947cd55c5e903dff0937ec482038ad1ac0dd77818f36f4d37cd61fa7d7",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_18.parquet",
+              "bytes": 64215343,
+              "sha256": "fea8b63a15e999b8af0b55170d82293fdf73c15e9c8e20e9fc031b998de5765f",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_19.parquet",
+              "bytes": 41456834,
+              "sha256": "4c97a3f7e9eec2532e944c68b16d22eb31bf3f439390480b4be1bb18f08f6ae3",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_20.parquet",
+              "bytes": 41552966,
+              "sha256": "327adbacd95d7c3fef4a101b8845e4805704fcc25b156297c364b65b8bbeeb3b",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_21.parquet",
+              "bytes": 51306081,
+              "sha256": "2c2ba2443ee7f58beb271ae2878b51bf7ead6589e7bbca1e2255f13bec3a13ba",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_22.parquet",
+              "bytes": 53791251,
+              "sha256": "9053a5f811cab9ba0f9a02153c40720647ac2c8a3de73b4dfd4ebe6eda6187e6",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_23.parquet",
+              "bytes": 57714383,
+              "sha256": "885cbe76fb4d5688a473b86c8a85e45a07f3b4e6fdbebe0848323b19c01c6010",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/validation/week_25.parquet",
+              "bytes": 34604327,
+              "sha256": "67d0f329590d0dbda13186d99dcb0e6039f89663a081394264a39aafd2d83275",
+              "status": "downloaded_and_verified"
+            },
+            {
+              "path": "subsamples/ur0.01_ip0.01/train/week_24.parquet",
+              "bytes": 53407927,
+              "sha256": "ce650be6a451691dfe0d95b664ea3552617edee8f16a73a25faa19ed3382e1c2",
+              "status": "downloaded_and_verified"
+            }
+          ],
+          "metadata_file": {
+            "path": "metadata/items_metadata.parquet",
+            "bytes": 155747843,
+            "sha256": "607ffd09d3fb6627f7eec07ed53583d45c47263a2e6538e4deee66cd8a22e51e",
+            "status": "verified_copy"
+          },
+          "counts": {
+            "raw_rows": 191625941,
+            "positive_rows": 78957721,
+            "invalid_duration": 0,
+            "explicit_dislike": 54597
+          },
+          "weeks": [
+            {
+              "week": 0,
+              "rows": 3683148,
+              "positive_rows": 1472381
+            },
+            {
+              "week": 1,
+              "rows": 5539786,
+              "positive_rows": 2128240
+            },
+            {
+              "week": 2,
+              "rows": 5672800,
+              "positive_rows": 2205887
+            },
+            {
+              "week": 3,
+              "rows": 5403947,
+              "positive_rows": 2124757
+            },
+            {
+              "week": 4,
+              "rows": 5922456,
+              "positive_rows": 2480563
+            },
+            {
+              "week": 5,
+              "rows": 3851521,
+              "positive_rows": 1561306
+            },
+            {
+              "week": 6,
+              "rows": 5175695,
+              "positive_rows": 2184930
+            },
+            {
+              "week": 7,
+              "rows": 7237601,
+              "positive_rows": 3038893
+            },
+            {
+              "week": 8,
+              "rows": 7674834,
+              "positive_rows": 3226727
+            },
+            {
+              "week": 9,
+              "rows": 8036534,
+              "positive_rows": 3541664
+            },
+            {
+              "week": 10,
+              "rows": 8159120,
+              "positive_rows": 3489856
+            },
+            {
+              "week": 11,
+              "rows": 8153854,
+              "positive_rows": 3390821
+            },
+            {
+              "week": 12,
+              "rows": 7691412,
+              "positive_rows": 3165904
+            },
+            {
+              "week": 13,
+              "rows": 7997238,
+              "positive_rows": 3348470
+            },
+            {
+              "week": 14,
+              "rows": 8168935,
+              "positive_rows": 3457383
+            },
+            {
+              "week": 15,
+              "rows": 8668200,
+              "positive_rows": 3668079
+            },
+            {
+              "week": 16,
+              "rows": 8748487,
+              "positive_rows": 3796206
+            },
+            {
+              "week": 17,
+              "rows": 8736851,
+              "positive_rows": 3863219
+            },
+            {
+              "week": 18,
+              "rows": 10290264,
+              "positive_rows": 4346312
+            },
+            {
+              "week": 19,
+              "rows": 6633494,
+              "positive_rows": 2538639
+            },
+            {
+              "week": 20,
+              "rows": 6658100,
+              "positive_rows": 2619560
+            },
+            {
+              "week": 21,
+              "rows": 8106849,
+              "positive_rows": 3266941
+            },
+            {
+              "week": 22,
+              "rows": 8434649,
+              "positive_rows": 3325132
+            },
+            {
+              "week": 23,
+              "rows": 9057896,
+              "positive_rows": 3604077
+            },
+            {
+              "week": 24,
+              "rows": 8361468,
+              "positive_rows": 3365768
+            },
+            {
+              "week": 25,
+              "rows": 5283157,
+              "positive_rows": 2078265
+            },
+            {
+              "week": 26,
+              "rows": 4277645,
+              "positive_rows": 1667741
+            }
+          ],
+          "events_sha256": "30a313cf2d682f5ec006372d3987fd986ae7595a0adfb763f641f02d816a2a7b",
+          "preparer_sha256": "d2133ca94632701c94c7d2b4e0411a3a806a7ed54275cf480c7c5fcee7a5828a",
+          "condition": "VK_IP_official"
+        },
+        "feedback": "counts per user-item, c=1+40*count, binary target p=1",
+        "targets": "all distinct holdout positives, including seen and out-of-pool targets",
+        "factor_catalog": "full positive-event catalog; candidate cap does not reduce precision Gram",
+        "source_code_sha256": "d4a73b4979ab174680104c9e0e1aba035aeeaa4f23ed78b6d5a2b10083b11d7b"
+      }
+    }
+  },
+  "factors": {
+    "/root/work/mf-mdp-planning-gain/outputs/training_20261217/YAMBDA_LLN_profile0/best_factors.npy": {
+      "sha256": "bf0ba14399580a59852bc819672769a0ed12b24cc057dc5b27b53bc28955d2f9",
+      "shape": [
+        610922,
+        48
+      ],
+      "cold_items": 1602,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-remaining-benchmarks/outputs/training/YAMBDA_LLN_profile1/best_factors.npy": {
+      "sha256": "ce0b02264b97bd167c26c65ec901463fa891f339efcd8c4ddb83c835b679eac2",
+      "shape": [
+        610922,
+        64
+      ],
+      "cold_items": 1602,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-remaining-benchmarks/outputs/training/YAMBDA_LLN_profile2/best_factors.npy": {
+      "sha256": "5542f188faeb80b0382a419753fe6b6532af12aa812b95b60e7c746a59d36ec1",
+      "shape": [
+        610922,
+        64
+      ],
+      "cold_items": 1602,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-remaining-benchmarks/outputs/training/YAMBDA_LLN_profile5/best_factors.npy": {
+      "sha256": "f27416290ddda8f3bc02730ec1ee9bde301e9a26d5dd7eac78c688a231504644",
+      "shape": [
+        610922,
+        128
+      ],
+      "cold_items": 1602,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-remaining-benchmarks/outputs/training/YAMBDA_LLN_fit_seed1/best_factors.npy": {
+      "sha256": "9120233c273f92d4c5d1e2f409138f9e10fe60342c9dd6775f2973c533bebb43",
+      "shape": [
+        610922,
+        128
+      ],
+      "cold_items": 1602,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-remaining-benchmarks/outputs/training/YAMBDA_LLN_fit_seed2/best_factors.npy": {
+      "sha256": "8afc5fb9774a145d79783c721170b0b6e90f34413bafeea825f49a31d4c1cd1e",
+      "shape": [
+        610922,
+        128
+      ],
+      "cold_items": 1602,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-gain/outputs/training_20261217/YAMBDA_GTS_profile0/best_factors.npy": {
+      "sha256": "1f585ac554787947bea72e03c2829067de5ec09811eda80e9ac23c3378a0bd8e",
+      "shape": [
+        610922,
+        48
+      ],
+      "cold_items": 70176,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-remaining-benchmarks/outputs/training/YAMBDA_GTS_profile1/best_factors.npy": {
+      "sha256": "86c5b68058d241815b4d54c2ad91802bba3e38bc0a2dacee24850d3bcb4d2edb",
+      "shape": [
+        610922,
+        64
+      ],
+      "cold_items": 70176,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-remaining-benchmarks/outputs/training/YAMBDA_GTS_profile2/best_factors.npy": {
+      "sha256": "d8f8cf80ef7d02597a31896bdab62e7d9d513d4d52c2acd88e4d16dba46c5966",
+      "shape": [
+        610922,
+        64
+      ],
+      "cold_items": 70176,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-remaining-benchmarks/outputs/training/YAMBDA_GTS_profile5/best_factors.npy": {
+      "sha256": "1fe820a8a25a0cf347a2fd616892bcc9acf8e4506275fb714c0efb57d47bf2db",
+      "shape": [
+        610922,
+        128
+      ],
+      "cold_items": 70176,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-remaining-benchmarks/outputs/training/YAMBDA_GTS_fit_seed1/best_factors.npy": {
+      "sha256": "c960483aac6f57573335f06632dd71ff87df666e0161430f6c1a6478a5c18564",
+      "shape": [
+        610922,
+        128
+      ],
+      "cold_items": 70176,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-remaining-benchmarks/outputs/training/YAMBDA_GTS_fit_seed2/best_factors.npy": {
+      "sha256": "b0787dc63e986946b7a70c6ffa6049f7dcf0acacd2c0629ebbe288a64c4bf109",
+      "shape": [
+        610922,
+        128
+      ],
+      "cold_items": 70176,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-gain/outputs/training_20261217/VK_UP_LLN_profile0/best_factors.npy": {
+      "sha256": "177bd3cd99adac24b13c9d59c9674fbc7b675467a1173a0af17aa39b34f149d3",
+      "shape": [
+        121789,
+        48
+      ],
+      "cold_items": 3365,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-remaining-benchmarks/outputs/training/VK_UP_LLN_profile1/best_factors.npy": {
+      "sha256": "1dcf3d335b189aa624ab0d22f249ecac19fc1cc97f2ff2c9827df258d6896a33",
+      "shape": [
+        121789,
+        64
+      ],
+      "cold_items": 3365,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-remaining-benchmarks/outputs/training/VK_UP_LLN_profile2/best_factors.npy": {
+      "sha256": "8f48822ee7cac03ea555e41803fe7b5647c34af1224d4efb6c3b584ce701bd4a",
+      "shape": [
+        121789,
+        64
+      ],
+      "cold_items": 3365,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-remaining-benchmarks/outputs/training/VK_UP_LLN_profile5/best_factors.npy": {
+      "sha256": "32b0b1e9a659f9dcbbfbf54766eecaa591dde93db168ae61d2b58f712dff9061",
+      "shape": [
+        121789,
+        128
+      ],
+      "cold_items": 3365,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-remaining-benchmarks/outputs/training/VK_UP_LLN_fit_seed1/best_factors.npy": {
+      "sha256": "818412a1d0d6738c30e338dec81ce45c16e35e299b1e5126fe388aced3eeafef",
+      "shape": [
+        121789,
+        64
+      ],
+      "cold_items": 3365,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-remaining-benchmarks/outputs/training/VK_UP_LLN_fit_seed2/best_factors.npy": {
+      "sha256": "63401ef351fdacccb9325c38fe3f313d7cdb26d630ab9daeead1d97f4aabab09",
+      "shape": [
+        121789,
+        64
+      ],
+      "cold_items": 3365,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-gain/outputs/training_20261217/VK_UP_GTS_profile0/best_factors.npy": {
+      "sha256": "2b07e3ef95feae27f62407eb789215658f2b7e9ec2b3ca6bf599cf4373a77f85",
+      "shape": [
+        121789,
+        48
+      ],
+      "cold_items": 3877,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-remaining-benchmarks/outputs/training/VK_UP_GTS_profile1/best_factors.npy": {
+      "sha256": "c7d36a0f4ef82c3097e62b05943b7c8628add6da993962d19297185e76caf157",
+      "shape": [
+        121789,
+        64
+      ],
+      "cold_items": 3877,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-remaining-benchmarks/outputs/training/VK_UP_GTS_profile2/best_factors.npy": {
+      "sha256": "34234fb94e56f6068013775f0a5182dd4298374b38b02689b7e871e80465e589",
+      "shape": [
+        121789,
+        64
+      ],
+      "cold_items": 3877,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-remaining-benchmarks/outputs/training/VK_UP_GTS_profile5/best_factors.npy": {
+      "sha256": "151879c84d50fee107951db920892aeea3758e51cb8699fc3992932d938247c6",
+      "shape": [
+        121789,
+        128
+      ],
+      "cold_items": 3877,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-remaining-benchmarks/outputs/training/VK_UP_GTS_fit_seed1/best_factors.npy": {
+      "sha256": "79ad9049668eff4d3e5a61d0567c962388a4036608370207463f99ed7be048aa",
+      "shape": [
+        121789,
+        64
+      ],
+      "cold_items": 3877,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-remaining-benchmarks/outputs/training/VK_UP_GTS_fit_seed2/best_factors.npy": {
+      "sha256": "762a76b4ff77c77b8cc3922308f446408dc55996ecd39b9478fda48760573ef0",
+      "shape": [
+        121789,
+        64
+      ],
+      "cold_items": 3877,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-gain/outputs/training_20261217/VK_IP_LLN_profile0/best_factors.npy": {
+      "sha256": "b45d20d8943e5ee9802c1cf0c20c366f321a48f4455617eba8e00358007edabe",
+      "shape": [
+        196265,
+        48
+      ],
+      "cold_items": 0,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-remaining-benchmarks/outputs/training/VK_IP_LLN_profile1/best_factors.npy": {
+      "sha256": "03f48eed599072a8a0f3a4c56f9fcdeeaff0bd81fba154be0d31a03e6124d68a",
+      "shape": [
+        196265,
+        64
+      ],
+      "cold_items": 0,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-remaining-benchmarks/outputs/training/VK_IP_LLN_profile2/best_factors.npy": {
+      "sha256": "2db7127e2a97ede3e34dfacd7d33c7bd83a3dd6579cb8a3fb5e4db353bb5f019",
+      "shape": [
+        196265,
+        64
+      ],
+      "cold_items": 0,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-remaining-benchmarks/outputs/training/VK_IP_LLN_profile5/best_factors.npy": {
+      "sha256": "16ffdd2973ff441758d13af95576fae4319df6fe987141e580cd0d65395dbf09",
+      "shape": [
+        196265,
+        128
+      ],
+      "cold_items": 0,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-remaining-benchmarks/outputs/training/VK_IP_LLN_fit_seed1/best_factors.npy": {
+      "sha256": "1c2091627464a510930eb1c1c98741562aaffa92538140564cc1d0beaf6d1799",
+      "shape": [
+        196265,
+        64
+      ],
+      "cold_items": 0,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-remaining-benchmarks/outputs/training/VK_IP_LLN_fit_seed2/best_factors.npy": {
+      "sha256": "9689e29cbaa3ff08d6a47e20a220a78ae441bbad2310a41e2ec378dcfbb2de63",
+      "shape": [
+        196265,
+        64
+      ],
+      "cold_items": 0,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-planning-gain/outputs/training_20261217/VK_IP_GTS_profile0/best_factors.npy": {
+      "sha256": "bfa36142c679257d0c964dbfa3e53fc7bec98574c801a39254a1952c98b557f7",
+      "shape": [
+        196265,
+        48
+      ],
+      "cold_items": 1,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-remaining-benchmarks/outputs/training/VK_IP_GTS_profile1/best_factors.npy": {
+      "sha256": "92eb5174e91fd3b61b8a0d4e489d1235dd197c3384670f8e76287ad9e248a36f",
+      "shape": [
+        196265,
+        64
+      ],
+      "cold_items": 1,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-remaining-benchmarks/outputs/training/VK_IP_GTS_profile2/best_factors.npy": {
+      "sha256": "91b6cff37d4fdc7f3952d2d9e1af2297881a3c11ed5074d2f40dd32051135998",
+      "shape": [
+        196265,
+        64
+      ],
+      "cold_items": 1,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-remaining-benchmarks/outputs/training/VK_IP_GTS_profile5/best_factors.npy": {
+      "sha256": "4bafe701a6e50c167466d1f8baaeb4e91bb45bc47815ca53f4d25f5e97f8b8aa",
+      "shape": [
+        196265,
+        128
+      ],
+      "cold_items": 1,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-remaining-benchmarks/outputs/training/VK_IP_GTS_fit_seed1/best_factors.npy": {
+      "sha256": "daaf98666093b27f0d69e2229fb4c0f21c0d6d3e0874ac512bea0074c096714b",
+      "shape": [
+        196265,
+        48
+      ],
+      "cold_items": 1,
+      "max_cold_factor": 0.0
+    },
+    "/root/work/mf-mdp-remaining-benchmarks/outputs/training/VK_IP_GTS_fit_seed2/best_factors.npy": {
+      "sha256": "b9c312457b97e3fdf8b1b89e3b83c192fbb54e26338054d0197b67737e54c2c8",
+      "shape": [
+        196265,
+        48
+      ],
+      "cold_items": 1,
+      "max_cold_factor": 0.0
+    }
+  },
+  "numerical_checks": [
+    {
+      "job": "YAMBDA_LLN_profile0",
+      "epoch": 10,
+      "max_residual": 4.6323099199687413e-07,
+      "relative_loss_discrepancy": 7.861200083053465e-07
+    },
+    {
+      "job": "YAMBDA_LLN_profile0",
+      "epoch": 80,
+      "max_residual": 4.867980132238052e-07,
+      "relative_loss_discrepancy": 8.527373520293117e-07
+    },
+    {
+      "job": "YAMBDA_LLN_profile1",
+      "epoch": 10,
+      "max_residual": 3.5812393026578776e-07,
+      "relative_loss_discrepancy": 1.6165684293757833e-06
+    },
+    {
+      "job": "YAMBDA_LLN_profile1",
+      "epoch": 80,
+      "max_residual": 3.146999513943931e-07,
+      "relative_loss_discrepancy": 9.180924564604365e-07
+    },
+    {
+      "job": "YAMBDA_LLN_profile2",
+      "epoch": 10,
+      "max_residual": 3.425306380408341e-07,
+      "relative_loss_discrepancy": 4.097240456603309e-07
+    },
+    {
+      "job": "YAMBDA_LLN_profile2",
+      "epoch": 80,
+      "max_residual": 3.3971528364821495e-07,
+      "relative_loss_discrepancy": 2.7251389787446527e-07
+    },
+    {
+      "job": "YAMBDA_LLN_profile5",
+      "epoch": 10,
+      "max_residual": 3.1980264222793116e-07,
+      "relative_loss_discrepancy": 2.390545705670027e-06
+    },
+    {
+      "job": "YAMBDA_LLN_profile5",
+      "epoch": 80,
+      "max_residual": 3.231483448081412e-07,
+      "relative_loss_discrepancy": 2.589380636379601e-06
+    },
+    {
+      "job": "YAMBDA_LLN_fit_seed1",
+      "epoch": 10,
+      "max_residual": 3.460804700628627e-07,
+      "relative_loss_discrepancy": 1.679389423625773e-06
+    },
+    {
+      "job": "YAMBDA_LLN_fit_seed1",
+      "epoch": 20,
+      "max_residual": 0.0010047473081612492,
+      "relative_loss_discrepancy": 2.38872916078542e-06
+    },
+    {
+      "job": "YAMBDA_LLN_fit_seed2",
+      "epoch": 10,
+      "max_residual": 3.3149575947974294e-07,
+      "relative_loss_discrepancy": 2.1435658539937943e-06
+    },
+    {
+      "job": "YAMBDA_LLN_fit_seed2",
+      "epoch": 20,
+      "max_residual": 3.1836393282800136e-07,
+      "relative_loss_discrepancy": 2.508237023817556e-06
+    },
+    {
+      "job": "YAMBDA_GTS_profile0",
+      "epoch": 10,
+      "max_residual": 6.49383709660459e-07,
+      "relative_loss_discrepancy": 4.980812449011563e-07
+    },
+    {
+      "job": "YAMBDA_GTS_profile0",
+      "epoch": 80,
+      "max_residual": 6.468579462855973e-07,
+      "relative_loss_discrepancy": 1.5521420443001535e-06
+    },
+    {
+      "job": "YAMBDA_GTS_profile1",
+      "epoch": 10,
+      "max_residual": 3.522952695325422e-07,
+      "relative_loss_discrepancy": 8.672905364250147e-07
+    },
+    {
+      "job": "YAMBDA_GTS_profile1",
+      "epoch": 80,
+      "max_residual": 2.544337191961084e-07,
+      "relative_loss_discrepancy": 1.227652241197441e-06
+    },
+    {
+      "job": "YAMBDA_GTS_profile2",
+      "epoch": 10,
+      "max_residual": 3.3693134218758994e-07,
+      "relative_loss_discrepancy": 5.24228918517677e-07
+    },
+    {
+      "job": "YAMBDA_GTS_profile2",
+      "epoch": 80,
+      "max_residual": 3.1916655732061237e-07,
+      "relative_loss_discrepancy": 8.346602621511524e-07
+    },
+    {
+      "job": "YAMBDA_GTS_profile5",
+      "epoch": 10,
+      "max_residual": 3.029844695513323e-07,
+      "relative_loss_discrepancy": 2.0835319364283554e-06
+    },
+    {
+      "job": "YAMBDA_GTS_profile5",
+      "epoch": 80,
+      "max_residual": 3.063358351670074e-07,
+      "relative_loss_discrepancy": 2.2545971960351446e-06
+    },
+    {
+      "job": "YAMBDA_GTS_fit_seed1",
+      "epoch": 10,
+      "max_residual": 2.702680203819259e-06,
+      "relative_loss_discrepancy": 2.3948856275190196e-06
+    },
+    {
+      "job": "YAMBDA_GTS_fit_seed2",
+      "epoch": 10,
+      "max_residual": 3.6259608129276164e-07,
+      "relative_loss_discrepancy": 2.1911216647075168e-06
+    },
+    {
+      "job": "VK_UP_LLN_profile0",
+      "epoch": 10,
+      "max_residual": 2.6745023402410844e-07,
+      "relative_loss_discrepancy": 4.205330309118354e-07
+    },
+    {
+      "job": "VK_UP_LLN_profile0",
+      "epoch": 80,
+      "max_residual": 2.8216695350092994e-07,
+      "relative_loss_discrepancy": 2.410947261499437e-07
+    },
+    {
+      "job": "VK_UP_LLN_profile1",
+      "epoch": 10,
+      "max_residual": 4.0397046205531895e-07,
+      "relative_loss_discrepancy": 7.454512607409406e-07
+    },
+    {
+      "job": "VK_UP_LLN_profile1",
+      "epoch": 80,
+      "max_residual": 5.001317384579145e-07,
+      "relative_loss_discrepancy": 1.8449845264765543e-07
+    },
+    {
+      "job": "VK_UP_LLN_profile2",
+      "epoch": 10,
+      "max_residual": 3.036058288598645e-07,
+      "relative_loss_discrepancy": 2.499392787099609e-07
+    },
+    {
+      "job": "VK_UP_LLN_profile2",
+      "epoch": 80,
+      "max_residual": 3.5064153140813225e-07,
+      "relative_loss_discrepancy": 9.061298772144595e-08
+    },
+    {
+      "job": "VK_UP_LLN_profile5",
+      "epoch": 10,
+      "max_residual": 4.2979493692072317e-07,
+      "relative_loss_discrepancy": 1.0726654328997542e-05
+    },
+    {
+      "job": "VK_UP_LLN_profile5",
+      "epoch": 80,
+      "max_residual": 4.3627798129485203e-07,
+      "relative_loss_discrepancy": 6.042691276015805e-06
+    },
+    {
+      "job": "VK_UP_LLN_fit_seed1",
+      "epoch": 1,
+      "max_residual": 3.2271094127758286e-06,
+      "relative_loss_discrepancy": 2.3604103145726287e-07
+    },
+    {
+      "job": "VK_UP_LLN_fit_seed2",
+      "epoch": 1,
+      "max_residual": 2.381956941210959e-06,
+      "relative_loss_discrepancy": 5.269662921421347e-08
+    },
+    {
+      "job": "VK_UP_GTS_profile0",
+      "epoch": 10,
+      "max_residual": 2.688492346287488e-07,
+      "relative_loss_discrepancy": 5.530540832244661e-07
+    },
+    {
+      "job": "VK_UP_GTS_profile0",
+      "epoch": 80,
+      "max_residual": 2.8655697969716025e-07,
+      "relative_loss_discrepancy": 1.3437527452478125e-07
+    },
+    {
+      "job": "VK_UP_GTS_profile1",
+      "epoch": 10,
+      "max_residual": 3.2886298375437936e-07,
+      "relative_loss_discrepancy": 9.415274050829716e-08
+    },
+    {
+      "job": "VK_UP_GTS_profile1",
+      "epoch": 80,
+      "max_residual": 5.99895266030389e-07,
+      "relative_loss_discrepancy": 3.1774111878676604e-07
+    },
+    {
+      "job": "VK_UP_GTS_profile2",
+      "epoch": 10,
+      "max_residual": 2.6842273482960967e-07,
+      "relative_loss_discrepancy": 1.2378389985760062e-06
+    },
+    {
+      "job": "VK_UP_GTS_profile2",
+      "epoch": 80,
+      "max_residual": 3.54940789760593e-07,
+      "relative_loss_discrepancy": 1.059777631950684e-07
+    },
+    {
+      "job": "VK_UP_GTS_profile5",
+      "epoch": 10,
+      "max_residual": 4.7388299495939686e-07,
+      "relative_loss_discrepancy": 1.4631164147212672e-05
+    },
+    {
+      "job": "VK_UP_GTS_profile5",
+      "epoch": 80,
+      "max_residual": 3.964407723449767e-07,
+      "relative_loss_discrepancy": 7.948464485436425e-06
+    },
+    {
+      "job": "VK_UP_GTS_fit_seed1",
+      "epoch": 10,
+      "max_residual": 2.827848902492696e-07,
+      "relative_loss_discrepancy": 3.0560963643740225e-07
+    },
+    {
+      "job": "VK_UP_GTS_fit_seed1",
+      "epoch": 80,
+      "max_residual": 3.315308278593548e-07,
+      "relative_loss_discrepancy": 8.225742949753317e-09
+    },
+    {
+      "job": "VK_UP_GTS_fit_seed2",
+      "epoch": 10,
+      "max_residual": 3.6133932976303796e-07,
+      "relative_loss_discrepancy": 1.1382948783832898e-06
+    },
+    {
+      "job": "VK_UP_GTS_fit_seed2",
+      "epoch": 80,
+      "max_residual": 3.850814941228081e-07,
+      "relative_loss_discrepancy": 3.714813605494665e-07
+    },
+    {
+      "job": "VK_IP_LLN_profile0",
+      "epoch": 10,
+      "max_residual": 2.346054057643974e-07,
+      "relative_loss_discrepancy": 7.922342647089508e-07
+    },
+    {
+      "job": "VK_IP_LLN_profile0",
+      "epoch": 80,
+      "max_residual": 2.130462921464567e-07,
+      "relative_loss_discrepancy": 2.0873004838564527e-07
+    },
+    {
+      "job": "VK_IP_LLN_profile1",
+      "epoch": 10,
+      "max_residual": 4.3224021235362396e-07,
+      "relative_loss_discrepancy": 5.764018624840391e-07
+    },
+    {
+      "job": "VK_IP_LLN_profile1",
+      "epoch": 80,
+      "max_residual": 4.2836966605313075e-07,
+      "relative_loss_discrepancy": 9.144244638650069e-07
+    },
+    {
+      "job": "VK_IP_LLN_profile2",
+      "epoch": 10,
+      "max_residual": 2.675164998446087e-07,
+      "relative_loss_discrepancy": 1.0353785185068462e-06
+    },
+    {
+      "job": "VK_IP_LLN_profile2",
+      "epoch": 80,
+      "max_residual": 2.678172058789566e-07,
+      "relative_loss_discrepancy": 1.798936822653485e-07
+    },
+    {
+      "job": "VK_IP_LLN_profile5",
+      "epoch": 10,
+      "max_residual": 4.764986369843973e-07,
+      "relative_loss_discrepancy": 1.0247266970824162e-06
+    },
+    {
+      "job": "VK_IP_LLN_profile5",
+      "epoch": 80,
+      "max_residual": 4.990933137020041e-07,
+      "relative_loss_discrepancy": 7.905853786453361e-08
+    },
+    {
+      "job": "VK_IP_LLN_fit_seed1",
+      "epoch": 1,
+      "max_residual": 1.448233797044514e-06,
+      "relative_loss_discrepancy": 9.146041902193367e-07
+    },
+    {
+      "job": "VK_IP_LLN_fit_seed2",
+      "epoch": 1,
+      "max_residual": 1.2427928165051541e-06,
+      "relative_loss_discrepancy": 9.783043625535158e-08
+    },
+    {
+      "job": "VK_IP_GTS_profile0",
+      "epoch": 10,
+      "max_residual": 3.0715011830833434e-07,
+      "relative_loss_discrepancy": 3.465544758845733e-07
+    },
+    {
+      "job": "VK_IP_GTS_profile0",
+      "epoch": 80,
+      "max_residual": 2.5293705723042404e-07,
+      "relative_loss_discrepancy": 2.1840730790424852e-07
+    },
+    {
+      "job": "VK_IP_GTS_profile1",
+      "epoch": 10,
+      "max_residual": 5.363361374628012e-07,
+      "relative_loss_discrepancy": 3.508814910479504e-07
+    },
+    {
+      "job": "VK_IP_GTS_profile1",
+      "epoch": 80,
+      "max_residual": 4.486433643103535e-07,
+      "relative_loss_discrepancy": 6.862277363244726e-09
+    },
+    {
+      "job": "VK_IP_GTS_profile2",
+      "epoch": 10,
+      "max_residual": 3.41317674574897e-07,
+      "relative_loss_discrepancy": 7.559315416316896e-07
+    },
+    {
+      "job": "VK_IP_GTS_profile2",
+      "epoch": 80,
+      "max_residual": 2.856812252552309e-07,
+      "relative_loss_discrepancy": 6.350585964572794e-07
+    },
+    {
+      "job": "VK_IP_GTS_profile5",
+      "epoch": 10,
+      "max_residual": 7.876638724663765e-07,
+      "relative_loss_discrepancy": 5.8405212068922086e-08
+    },
+    {
+      "job": "VK_IP_GTS_profile5",
+      "epoch": 80,
+      "max_residual": 8.344125399612052e-07,
+      "relative_loss_discrepancy": 3.0938359520086656e-07
+    },
+    {
+      "job": "VK_IP_GTS_fit_seed1",
+      "epoch": 1,
+      "max_residual": 1.097831692261466e-06,
+      "relative_loss_discrepancy": 4.36241886374156e-07
+    },
+    {
+      "job": "VK_IP_GTS_fit_seed2",
+      "epoch": 1,
+      "max_residual": 1.1668994129819807e-06,
+      "relative_loss_discrepancy": 2.424268697254905e-07
+    }
+  ]
+}

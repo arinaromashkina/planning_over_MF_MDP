@@ -112,7 +112,7 @@ def main():
             for metric in ("recall", "ndcg"):
                 r = next(r for r in paired if (r["condition"], r["method"], r["baseline"], r["metric"]) ==
                          (condition, "selected_tree", baseline, metric))
-                cells.append(f"{float(r['difference']):+.5f} [{float(r['ci95_low']):+.5f}; {float(r['ci95_high']):+.5f}]")
+                cells.append(f"{float(r['difference']):+.7f} [{float(r['ci95_low']):+.7f}; {float(r['ci95_high']):+.7f}]")
             text.append(f"| {condition} | {NAMES[baseline]} | {' | '.join(cells)} |")
     text += ["", "## Ограничения достижимого результата", "",
         "Даже идеальная сортировка не найдёт целевые объекты, которых нет в разрешённой выдаче. "

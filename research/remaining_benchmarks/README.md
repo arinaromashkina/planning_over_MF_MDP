@@ -1,5 +1,15 @@
 # Reward-matched search on YAMBDA and the official VK benchmarks
 
+[Findings in Russian](findings_ru.md) · [Complete comparison tables](tables_ru.md) ·
+[Paired-effect figure](paired_effects.pdf)
+
+Completed December 18, 2026: 30 new fits, 6 planner validations and 18 tests; all
+queues exit0. Independent server and local verification recomputed 1,074,000
+ranking rows. No selected tree establishes a gain over its validation-selected
+static baseline. VK_IP GTS has a small exploratory Beam nDCG gain over greedy
+(five contributing users), without an established gain over dot. All negative
+conditions are retained.
+
 This continues [the ML-1M/KuaiRec followup](../planning_followup/README.md) on the
 three remaining datasets, under both LLN and GTS. Read the
 [registered protocol](PROTOCOL.md) for all grids, cohorts and selection rules.
@@ -121,3 +131,19 @@ rsync -az --include='*/' --include='*.json' --include='*.jsonl' \
 Preserve the server's verification report before local recomputation. Aggregated
 CSV, source/input hashes, figures and readable Russian tables are the shareable
 artifacts; raw per-user outputs stay in the ignored evidence directory.
+
+`source_snapshot.json` records sources at the server audit time. Later changes
+to report/resume helpers are distinguished from the unchanged numerical runtime
+in `verification.json`; historical non-runtime planning_gain audit/summarize/
+reference helpers are treated in the same way. `execution_notes.json` confirms
+that the two failed numerical attempts and successful retries had byte-identical
+configs. The failures remain preserved; their root cause is not established.
+
+The post-hoc descriptive check below counts users contributing to each primary
+contrast, without changing any selection or ranking. On VK_IP GTS, only five
+users change seed-averaged nDCG between Beam and greedy (four up, one down).
+
+```bash
+.venv/bin/python experiments/remaining_benchmarks/effect_support.py \
+  --input outputs/remaining_benchmarks/server --report research/remaining_benchmarks
+```

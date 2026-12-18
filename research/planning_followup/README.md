@@ -1,5 +1,8 @@
 # Frozen-rule replication and reward-matched search
 
+The completed [YAMBDA and official VK continuation](../remaining_benchmarks/README.md)
+extends this comparison to the other three datasets under both LLN and GTS.
+
 [Findings in Russian](findings_ru.md) · [Complete comparison tables](tables_ru.md) ·
 [Paired-effect figure](paired_effects.pdf)
 
