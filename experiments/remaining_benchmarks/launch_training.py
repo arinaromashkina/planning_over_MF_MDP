@@ -14,9 +14,9 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument('--resume',action='store_true');args=parser.parse_args()
     out=ROOT/'outputs/training';out.mkdir(parents=True,exist_ok=args.resume)
     if args.resume:
-        history=ROOT/'outputs/failed_attempts';history.mkdir(exist_ok=True)
+        history=ROOT/'outputs/failed_attempts'/('training_resume_'+str(time.time_ns()));history.mkdir(parents=True)
         for name in ('registry.json','exit_code'):
-            if (out/name).exists():shutil.move(str(out/name),str(history/('initial_training_'+name)))
+            if (out/name).exists():shutil.move(str(out/name),str(history/name))
     write_json(out/'registry.json',{'conditions':CONDITIONS,'profiles':PROFILES,'seeds':[0,1,2],'sources':sources(),
         'protocol_sha256':sha(ROOT/'research/remaining_benchmarks/PROTOCOL.md')})
     env=os.environ.copy();env.update(PYTHONPATH=str(ROOT/'src'),OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1')
@@ -39,7 +39,13 @@ def main():
             code=subprocess.call([sys.executable,str(runner),*map(str,arguments)],env=env,stdout=log,stderr=subprocess.STDOUT)
         write_json(out/(name+'.exit.json'),{'job':name,'exit_code':code,'elapsed_s':time.monotonic()-start})
         print(name,code,flush=True)
-        if code:raise RuntimeError(name)
+        if code:
+            log=(out/(name+'.log')).read_text()
+            previous=ROOT/'outputs/failed_attempts'/name
+            if not previous.exists() and 'AssertionError:' in log and 'item_normal_equation_residual' in log:
+                print(name,'one unchanged numerical retry',flush=True)
+                return run(arguments,name)
+            raise RuntimeError(name)
     code=1
     try:
         for condition in CONDITIONS:

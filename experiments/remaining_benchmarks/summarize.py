@@ -39,7 +39,7 @@ def main():
     args = parser.parse_args()
     out = args.output
     out.mkdir(parents=True, exist_ok=True)
-    proof = dict(partial=args.partial, hashes=0, source_records=0, ranking_rows=0, jobs={})
+    proof = dict(partial=args.partial, hashes=0, source_records=0, ranking_rows=0, jobs={}, auxiliary_source_revisions={})
     samples, choices, cohorts = {}, {}, {}
     per_seed, curves, diagnostics, coverage, mf_choices = [], [], [], [], []
 
@@ -48,6 +48,11 @@ def main():
         cfg = read(path / "config.json")
         for name, digest in cfg["sources"].items():
             source = ROOT / ("experiments/planning_gain/" + name if fitting else name)
+            auxiliary = (not fitting and name.startswith('experiments/remaining_benchmarks/')
+                         and Path(name).name not in ('shared.py','run.py'))
+            if auxiliary and source.exists() and sha(source) != digest:
+                proof['auxiliary_source_revisions'].setdefault(name, {})[digest] = sha(source)
+                continue
             assert source.exists() and sha(source) == digest, source
             proof["source_records"] += 1
         for manifest in (path / "manifest.json", *path.glob("*/manifest.json")):

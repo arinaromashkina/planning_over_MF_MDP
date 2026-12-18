@@ -66,6 +66,12 @@ the protocol. The diagnostic probes do not enter selection. `--resume` preserves
 completed fits, verifies their manifests and archives the failed fit before its
 retry. Wait for the old training exit marker to be archived before restarting
 dependent queues; otherwise they correctly stop on the stale failure marker.
+The December18 resume adds one automatic unchanged retry for a numerical
+residual failure, verifies/skips successful jobs, and permits six independent
+evaluation workers on the eight-core server. Ranking, fitting and selection
+implementations are unchanged. Historical launcher/report-helper hashes are
+retained in configs; the verifier distinguishes these auxiliary revisions from
+the unchanged numerical runtime sources (all of which must match exactly).
 
 ## Verification
 
