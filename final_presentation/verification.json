@@ -1,14 +1,14 @@
 {
   "passed": true,
-  "slide_count": 33,
-  "main_slides": 19,
-  "appendix_slides": 14,
-  "planned_duration_seconds": 840,
+  "slide_count": 31,
+  "main_slides": 16,
+  "appendix_slides": 15,
+  "planned_duration_seconds": 800,
   "verified_source_files": 9,
   "pilot_source_hashes_verified": 30,
-  "editable_tables": 22,
-  "editable_text_boxes": 253,
-  "equation_images": 7,
+  "editable_tables": 20,
+  "editable_text_boxes": 190,
+  "equation_images": 8,
   "checks": [
     "source hashes",
     "native PPTX and PDF text against slide specification",
@@ -20,9 +20,9 @@
   ],
   "rendering_limit": "PDF uses ReportLab; native PowerPoint/Keynote visual rendering was not available.",
   "artifact_sha256": {
-    "final_research.pptx": "1ac3ef4a11ad506bca813c18e1a711ec4534361758d1dc03b659d753129d42fc",
-    "final_research.pdf": "2dd07a71861beaf32d4bcb3717d72d20f94fefabb8156b49233140943ba5b3f8",
-    "speaker_notes_ru.md": "228e47b2b3c5f8f78b9fd72d6826788f41a8055f2721c22fb06a136f6cbc1c5e",
-    "slides.json": "4329a2ed7b17fe764873cad323977077c17bad8c08c1bc1ba4afb0af0a594d24"
+    "final_research.pptx": "46dd0e974b272c1bc254b052155c54e9ac64b255335a776180daa531dacca56b",
+    "final_research.pdf": "18e24316bcc8b7bf3b85d532b3cdfc65453d54f915fec8f68970ea8b7890d158",
+    "speaker_notes_ru.md": "8c76b11ab03bd767dfab049d14676be00df5db534a02626d57e2b32d3828d3cd",
+    "slides.json": "fb51df0aa91e39d1fc4a43b04f59c3c921faf4197c6f4f804a8e1d55c891f94a"
   }
 }

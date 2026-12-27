@@ -12,9 +12,9 @@
     "research/als_vs_ials/execution_notes.json": "7393340fc40c96120ca26b138ffc7b0f0c30d9f826866107832b49da2c2a3c4b"
   },
   "pilot_source_hashes_verified": 30,
-  "main_slides": 19,
-  "appendix_slides": 14,
-  "planned_duration_seconds": 840,
+  "main_slides": 16,
+  "appendix_slides": 15,
+  "planned_duration_seconds": 800,
   "metric_units": "Ranking metrics in fractions unless explicitly labeled percentage points",
   "used_records": [
     {
@@ -46,21 +46,6 @@
       "latency_s_sd": "0.0"
     },
     {
-      "source": "paired.csv",
-      "condition": "ML-1M_LLN",
-      "cohort": "full",
-      "method": "fixed:C3:full:dot",
-      "baseline": "fixed:A0:full:dot",
-      "metric": "ndcg",
-      "n_users": "2000",
-      "difference": "-0.00046056430341007447",
-      "ci95_low": "-0.002442779943671801",
-      "ci95_high": "0.0015613042239026184",
-      "users_improved": "439",
-      "users_worse": "469",
-      "unit": "seed-averaged users; paired bootstrap10000; exploratory unadjusted"
-    },
-    {
       "source": "aggregate.csv",
       "condition": "ML-1M_GTS",
       "cohort": "full",
@@ -87,21 +72,6 @@
       "ndcg_sd": "0.0022232188803274744",
       "latency_s": "0.0",
       "latency_s_sd": "0.0"
-    },
-    {
-      "source": "paired.csv",
-      "condition": "ML-1M_GTS",
-      "cohort": "full",
-      "method": "fixed:C3:full:dot",
-      "baseline": "fixed:A0:full:dot",
-      "metric": "ndcg",
-      "n_users": "980",
-      "difference": "0.020938462690756266",
-      "ci95_low": "0.013600642765744872",
-      "ci95_high": "0.028300117170604586",
-      "users_improved": "393",
-      "users_worse": "275",
-      "unit": "seed-averaged users; paired bootstrap10000; exploratory unadjusted"
     },
     {
       "source": "aggregate.csv",
@@ -132,21 +102,6 @@
       "latency_s_sd": "0.0"
     },
     {
-      "source": "paired.csv",
-      "condition": "KuaiRec_LLN",
-      "cohort": "full",
-      "method": "fixed:C3:full:dot",
-      "baseline": "fixed:A0:full:dot",
-      "metric": "ndcg",
-      "n_users": "1386",
-      "difference": "-0.03426839540301555",
-      "ci95_low": "-0.038319132469977694",
-      "ci95_high": "-0.030367487754985937",
-      "users_improved": "72",
-      "users_worse": "463",
-      "unit": "seed-averaged users; paired bootstrap10000; exploratory unadjusted"
-    },
-    {
       "source": "aggregate.csv",
       "condition": "KuaiRec_GTS",
       "cohort": "full",
@@ -173,21 +128,6 @@
       "ndcg_sd": "0.0034087019519248515",
       "latency_s": "0.0",
       "latency_s_sd": "0.0"
-    },
-    {
-      "source": "paired.csv",
-      "condition": "KuaiRec_GTS",
-      "cohort": "full",
-      "method": "fixed:C3:full:dot",
-      "baseline": "fixed:A0:full:dot",
-      "metric": "ndcg",
-      "n_users": "1377",
-      "difference": "0.011724158424694143",
-      "ci95_low": "0.009748023300629769",
-      "ci95_high": "0.013820070686149735",
-      "users_improved": "235",
-      "users_worse": "28",
-      "unit": "seed-averaged users; paired bootstrap10000; exploratory unadjusted"
     },
     {
       "source": "aggregate.csv",
@@ -218,21 +158,6 @@
       "latency_s_sd": "0.0"
     },
     {
-      "source": "paired.csv",
-      "condition": "YAMBDA_LLN",
-      "cohort": "full",
-      "method": "fixed:C3:full:dot",
-      "baseline": "fixed:A0:full:dot",
-      "metric": "ndcg",
-      "n_users": "2000",
-      "difference": "0.001691864612899403",
-      "ci95_low": "0.00017140570220724598",
-      "ci95_high": "0.0032483472491244354",
-      "users_improved": "60",
-      "users_worse": "42",
-      "unit": "seed-averaged users; paired bootstrap10000; exploratory unadjusted"
-    },
-    {
       "source": "aggregate.csv",
       "condition": "YAMBDA_GTS",
       "cohort": "full",
@@ -259,21 +184,6 @@
       "ndcg_sd": "0.00024867974875477977",
       "latency_s": "0.0",
       "latency_s_sd": "0.0"
-    },
-    {
-      "source": "paired.csv",
-      "condition": "YAMBDA_GTS",
-      "cohort": "full",
-      "method": "fixed:C3:full:dot",
-      "baseline": "fixed:A0:full:dot",
-      "metric": "ndcg",
-      "n_users": "2000",
-      "difference": "0.016826209511119804",
-      "ci95_low": "0.012794654435893737",
-      "ci95_high": "0.020871482505390188",
-      "users_improved": "576",
-      "users_worse": "370",
-      "unit": "seed-averaged users; paired bootstrap10000; exploratory unadjusted"
     },
     {
       "source": "aggregate.csv",
@@ -304,21 +214,6 @@
       "latency_s_sd": "0.0"
     },
     {
-      "source": "paired.csv",
-      "condition": "VK_UP_LLN",
-      "cohort": "full",
-      "method": "fixed:C3:full:dot",
-      "baseline": "fixed:A0:full:dot",
-      "metric": "ndcg",
-      "n_users": "2000",
-      "difference": "0.001492957685972736",
-      "ci95_low": "0.00048371629535754113",
-      "ci95_high": "0.0025308607662414455",
-      "users_improved": "105",
-      "users_worse": "72",
-      "unit": "seed-averaged users; paired bootstrap10000; exploratory unadjusted"
-    },
-    {
       "source": "aggregate.csv",
       "condition": "VK_UP_GTS",
       "cohort": "full",
@@ -345,21 +240,6 @@
       "ndcg_sd": "8.473103081982037e-05",
       "latency_s": "0.0",
       "latency_s_sd": "0.0"
-    },
-    {
-      "source": "paired.csv",
-      "condition": "VK_UP_GTS",
-      "cohort": "full",
-      "method": "fixed:C3:full:dot",
-      "baseline": "fixed:A0:full:dot",
-      "metric": "ndcg",
-      "n_users": "2000",
-      "difference": "0.0024798088109701886",
-      "ci95_low": "0.0011094040078136215",
-      "ci95_high": "0.0039327165523074525",
-      "users_improved": "65",
-      "users_worse": "30",
-      "unit": "seed-averaged users; paired bootstrap10000; exploratory unadjusted"
     },
     {
       "source": "aggregate.csv",
@@ -390,21 +270,6 @@
       "latency_s_sd": "0.0"
     },
     {
-      "source": "paired.csv",
-      "condition": "VK_IP_LLN",
-      "cohort": "full",
-      "method": "fixed:C3:full:dot",
-      "baseline": "fixed:A0:full:dot",
-      "metric": "ndcg",
-      "n_users": "2000",
-      "difference": "0.00015331461494853083",
-      "ci95_low": "-0.0011084020655095666",
-      "ci95_high": "0.001468064480725221",
-      "users_improved": "50",
-      "users_worse": "57",
-      "unit": "seed-averaged users; paired bootstrap10000; exploratory unadjusted"
-    },
-    {
       "source": "aggregate.csv",
       "condition": "VK_IP_GTS",
       "cohort": "full",
@@ -433,19 +298,18 @@
       "latency_s_sd": "0.0"
     },
     {
-      "source": "paired.csv",
-      "condition": "VK_IP_GTS",
-      "cohort": "full",
-      "method": "fixed:C3:full:dot",
-      "baseline": "fixed:A0:full:dot",
-      "metric": "ndcg",
-      "n_users": "2000",
-      "difference": "0.0005604522394776003",
-      "ci95_low": "-0.0003943802889901698",
-      "ci95_high": "0.0014985742647583566",
-      "users_improved": "69",
-      "users_worse": "58",
-      "unit": "seed-averaged users; paired bootstrap10000; exploratory unadjusted"
+      "source": "aggregate.csv",
+      "condition": "KuaiRec_LLN",
+      "cohort": "search",
+      "method": "fixed:A0:full:dot",
+      "n_users": "500",
+      "n_seeds": "3",
+      "recall": "0.07626666666666666",
+      "recall_sd": "0.0010066445913694344",
+      "ndcg": "0.06208292672048804",
+      "ndcg_sd": "0.0008453248801376989",
+      "latency_s": "0.0",
+      "latency_s_sd": "0.0"
     },
     {
       "source": "aggregate.csv",
@@ -504,20 +368,6 @@
       "latency_s_sd": "0.0022521784645773923"
     },
     {
-      "source": "aggregate.csv",
-      "condition": "KuaiRec_LLN",
-      "cohort": "search",
-      "method": "fixed:A0:full:dot",
-      "n_users": "500",
-      "n_seeds": "3",
-      "recall": "0.07626666666666666",
-      "recall_sd": "0.0010066445913694344",
-      "ndcg": "0.06208292672048804",
-      "ndcg_sd": "0.0008453248801376989",
-      "latency_s": "0.0",
-      "latency_s_sd": "0.0"
-    },
-    {
       "source": "paired.csv",
       "condition": "KuaiRec_LLN",
       "cohort": "search",
@@ -538,13 +388,6 @@
       "row": 0,
       "column": 2,
       "raw": "0.6934 ± 0.0000"
-    },
-    {
-      "source": "tables.json",
-      "table": "world",
-      "row": 1,
-      "column": 2,
-      "raw": "0.6424 ± 0.0006"
     },
     {
       "source": "tables.json",
@@ -611,10 +454,24 @@
     },
     {
       "source": "tables.json",
-      "table": "grpo",
+      "table": "dynamics",
+      "row": 0,
+      "column": 2,
+      "raw": "0.6727 ± 0.0267"
+    },
+    {
+      "source": "tables.json",
+      "table": "dynamics",
       "row": 1,
-      "column": 1,
-      "raw": "5.723 ± 0.000"
+      "column": 2,
+      "raw": "0.5864 ± 0.0108"
+    },
+    {
+      "source": "tables.json",
+      "table": "dynamics",
+      "row": 2,
+      "column": 2,
+      "raw": "0.6709 ± 0.0144"
     },
     {
       "source": "tables.json",
@@ -627,22 +484,8 @@
       "source": "tables.json",
       "table": "grpo",
       "row": 1,
-      "column": 3,
-      "raw": "1.400 ± 0.000"
-    },
-    {
-      "source": "tables.json",
-      "table": "grpo",
-      "row": 1,
       "column": 4,
       "raw": "23.074 ± 0.000"
-    },
-    {
-      "source": "tables.json",
-      "table": "grpo",
-      "row": 3,
-      "column": 1,
-      "raw": "4.007 ± 0.000"
     },
     {
       "source": "tables.json",
@@ -655,22 +498,8 @@
       "source": "tables.json",
       "table": "grpo",
       "row": 3,
-      "column": 3,
-      "raw": "0.624 ± 0.000"
-    },
-    {
-      "source": "tables.json",
-      "table": "grpo",
-      "row": 3,
       "column": 4,
       "raw": "8.045 ± 0.000"
-    },
-    {
-      "source": "tables.json",
-      "table": "grpo",
-      "row": 4,
-      "column": 1,
-      "raw": "3.331 ± 0.228"
     },
     {
       "source": "tables.json",
@@ -683,22 +512,8 @@
       "source": "tables.json",
       "table": "grpo",
       "row": 4,
-      "column": 3,
-      "raw": "2.661 ± 0.037"
-    },
-    {
-      "source": "tables.json",
-      "table": "grpo",
-      "row": 4,
       "column": 4,
       "raw": "39.525 ± 0.506"
-    },
-    {
-      "source": "tables.json",
-      "table": "grpo",
-      "row": 5,
-      "column": 1,
-      "raw": "2.132 ± 0.136"
     },
     {
       "source": "tables.json",
@@ -711,22 +526,8 @@
       "source": "tables.json",
       "table": "grpo",
       "row": 5,
-      "column": 3,
-      "raw": "2.327 ± 0.117"
-    },
-    {
-      "source": "tables.json",
-      "table": "grpo",
-      "row": 5,
       "column": 4,
       "raw": "34.786 ± 1.883"
-    },
-    {
-      "source": "tables.json",
-      "table": "grpo",
-      "row": 6,
-      "column": 1,
-      "raw": "3.422 ± 0.267"
     },
     {
       "source": "tables.json",
@@ -739,22 +540,8 @@
       "source": "tables.json",
       "table": "grpo",
       "row": 6,
-      "column": 3,
-      "raw": "2.678 ± 0.028"
-    },
-    {
-      "source": "tables.json",
-      "table": "grpo",
-      "row": 6,
       "column": 4,
       "raw": "39.688 ± 0.423"
-    },
-    {
-      "source": "tables.json",
-      "table": "grpo",
-      "row": 7,
-      "column": 1,
-      "raw": "4.189 ± 0.611"
     },
     {
       "source": "tables.json",
@@ -767,71 +554,8 @@
       "source": "tables.json",
       "table": "grpo",
       "row": 7,
-      "column": 3,
-      "raw": "2.729 ± 0.049"
-    },
-    {
-      "source": "tables.json",
-      "table": "grpo",
-      "row": 7,
       "column": 4,
       "raw": "40.452 ± 1.005"
-    },
-    {
-      "source": "tables.json",
-      "table": "grpo",
-      "row": 8,
-      "column": 1,
-      "raw": "4.174 ± 0.707"
-    },
-    {
-      "source": "tables.json",
-      "table": "grpo",
-      "row": 8,
-      "column": 2,
-      "raw": "9.467 ± 0.512"
-    },
-    {
-      "source": "tables.json",
-      "table": "grpo",
-      "row": 8,
-      "column": 3,
-      "raw": "2.733 ± 0.027"
-    },
-    {
-      "source": "tables.json",
-      "table": "grpo",
-      "row": 8,
-      "column": 4,
-      "raw": "40.568 ± 0.782"
-    },
-    {
-      "source": "aggregate.csv",
-      "condition": "ML-1M_LLN",
-      "cohort": "full",
-      "method": "cal:paper_unit:full:plan1",
-      "n_users": "2000",
-      "n_seeds": "3",
-      "recall": "0.07596666666666667",
-      "recall_sd": "0.002948445918332806",
-      "ndcg": "0.061406373581584094",
-      "ndcg_sd": "0.0006026797256829872",
-      "latency_s": "0.0",
-      "latency_s_sd": "0.0"
-    },
-    {
-      "source": "aggregate.csv",
-      "condition": "ML-1M_LLN",
-      "cohort": "full",
-      "method": "cal:paper_unit:full:dot",
-      "n_users": "2000",
-      "n_seeds": "3",
-      "recall": "0.07883333333333332",
-      "recall_sd": "0.0018583146486355097",
-      "ndcg": "0.06449825332811497",
-      "ndcg_sd": "0.001692346879386099",
-      "latency_s": "0.0",
-      "latency_s_sd": "0.0"
     },
     {
       "source": "aggregate.csv",
@@ -3519,6 +3243,132 @@
       "row": 8,
       "column": 4,
       "raw": "40.568 ± 0.782"
+    },
+    {
+      "source": "tables.json",
+      "table": "grpo",
+      "row": 0,
+      "column": 1,
+      "raw": "3.436 ± 0.000"
+    },
+    {
+      "source": "tables.json",
+      "table": "grpo",
+      "row": 0,
+      "column": 3,
+      "raw": "0.626 ± 0.000"
+    },
+    {
+      "source": "tables.json",
+      "table": "grpo",
+      "row": 1,
+      "column": 1,
+      "raw": "5.723 ± 0.000"
+    },
+    {
+      "source": "tables.json",
+      "table": "grpo",
+      "row": 1,
+      "column": 3,
+      "raw": "1.400 ± 0.000"
+    },
+    {
+      "source": "tables.json",
+      "table": "grpo",
+      "row": 2,
+      "column": 1,
+      "raw": "3.550 ± 0.000"
+    },
+    {
+      "source": "tables.json",
+      "table": "grpo",
+      "row": 2,
+      "column": 3,
+      "raw": "0.625 ± 0.000"
+    },
+    {
+      "source": "tables.json",
+      "table": "grpo",
+      "row": 3,
+      "column": 1,
+      "raw": "4.007 ± 0.000"
+    },
+    {
+      "source": "tables.json",
+      "table": "grpo",
+      "row": 3,
+      "column": 3,
+      "raw": "0.624 ± 0.000"
+    },
+    {
+      "source": "tables.json",
+      "table": "grpo",
+      "row": 4,
+      "column": 1,
+      "raw": "3.331 ± 0.228"
+    },
+    {
+      "source": "tables.json",
+      "table": "grpo",
+      "row": 4,
+      "column": 3,
+      "raw": "2.661 ± 0.037"
+    },
+    {
+      "source": "tables.json",
+      "table": "grpo",
+      "row": 5,
+      "column": 1,
+      "raw": "2.132 ± 0.136"
+    },
+    {
+      "source": "tables.json",
+      "table": "grpo",
+      "row": 5,
+      "column": 3,
+      "raw": "2.327 ± 0.117"
+    },
+    {
+      "source": "tables.json",
+      "table": "grpo",
+      "row": 6,
+      "column": 1,
+      "raw": "3.422 ± 0.267"
+    },
+    {
+      "source": "tables.json",
+      "table": "grpo",
+      "row": 6,
+      "column": 3,
+      "raw": "2.678 ± 0.028"
+    },
+    {
+      "source": "tables.json",
+      "table": "grpo",
+      "row": 7,
+      "column": 1,
+      "raw": "4.189 ± 0.611"
+    },
+    {
+      "source": "tables.json",
+      "table": "grpo",
+      "row": 7,
+      "column": 3,
+      "raw": "2.729 ± 0.049"
+    },
+    {
+      "source": "tables.json",
+      "table": "grpo",
+      "row": 8,
+      "column": 1,
+      "raw": "4.174 ± 0.707"
+    },
+    {
+      "source": "tables.json",
+      "table": "grpo",
+      "row": 8,
+      "column": 3,
+      "raw": "2.733 ± 0.027"
     }
   ]
 }

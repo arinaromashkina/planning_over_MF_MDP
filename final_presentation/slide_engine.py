@@ -28,9 +28,9 @@ from reportlab.pdfgen import canvas
 
 W, H = 960.0, 540.0
 COLORS = dict(
-    ink="#202B38", blue="#416FA4", navy="#213D60", orange="#C9732F",
-    teal="#167B73", red="#A94F59", gray="#657386", muted="#EEF2F7",
-    line="#D9E1EA", white="#FFFFFF", pale_orange="#FCF2E9",
+    ink="#171717", blue="#426FC2", navy="#244576", orange="#E87916",
+    teal="#167B73", red="#A94F59", gray="#626262", muted="#F2F2F2",
+    line="#B7B7B7", white="#FFFFFF", pale_orange="#FCF2E9",
     pale_teal="#EAF5F2", pale_red="#FAEDEF",
 )
 
@@ -119,8 +119,8 @@ class Slide:
                                   angle=angle, fill=color(ink)))
 
     def label(self, text: str, x: float, y: float, w: float, tone: str = "blue") -> None:
-        self.rect(x, y, w, 26, "pale_orange" if tone == "orange" else "muted")
-        self.text(text, x+8, y+5, w-16, 13, True, tone, max_h=20)
+        # Plain captions keep experimental scope visible without colored banners.
+        self.text(text, x, y+3, w, 15, False, "gray", max_h=22)
 
     def panel(self, heading: str, body: str, x: float, y: float, w: float,
               h: float, tone: str = "blue", body_size: float = 21) -> None:
@@ -130,8 +130,7 @@ class Slide:
         self.text(body, x+17, y+head_h+25, w-32, body_size, max_h=h-head_h-34)
 
     def takeaway(self, text: str, y: float = 454, tone: str = "blue", size: float = 20) -> None:
-        self.line(42, y-10, 918, y-10, tone, 1.6)
-        self.text(text, 42, y, 876, size, True, tone, max_h=44)
+        self.text(text, 42, y, 876, size, False, "ink", max_h=49)
 
     def equation(self, latex: str, x: float, y: float, w: float, h: float,
                  size: float = 28) -> None:
@@ -234,7 +233,7 @@ def table_cells(el: dict[str, Any]) -> list[dict[str, Any]]:
         height = el["head_h"] if r == 0 else el["row_h"]
         xx = el["x"]
         for c, (value, width) in enumerate(zip(row, el["widths"])):
-            fill = color("blue") if r == 0 else color("white" if r % 2 else "muted")
+            fill = color("white")
             accent = el["accents"].get(f"{r-1},{c}") if r else None
             size = el["size"]-1 if r == 0 else el["size"]
             lines = wrap(value, width-14, size, bool(r == 0 or accent))
@@ -242,7 +241,7 @@ def table_cells(el: dict[str, Any]) -> list[dict[str, Any]]:
             assert len(lines)*line_h <= height-3, (value, height, size, width)
             result.append(dict(r=r, c=c, x=xx, y=yy, w=width, h=height, fill=fill,
                 text="\n".join(lines), size=size, bold=bool(r == 0 or accent),
-                color=color("white" if r == 0 else accent or "ink"), leading=line_h,
+                color=color("ink"), leading=line_h,
                 text_y=yy+(height-len(lines)*line_h)/2,
                 align="center" if r == 0 else el["aligns"][c]))
             xx += width
@@ -263,7 +262,9 @@ def render(slides: list[Slide], output: Path, basename: str = "final_research") 
     pdf.setTitle(presentation.core_properties.title)
     pdf.setSubject(presentation.core_properties.subject)
     notes = ["# Сценарий научной защиты", "",
-             f"Основной рассказ: {main_count} слайдов, {sum(s.seconds for s in slides if not s.appendix)//60}–15 минут.",
+             f"Основной рассказ: {main_count} слайдов; плановый тайминг "
+             f"{sum(s.seconds for s in slides if not s.appendix)//60} мин "
+             f"{sum(s.seconds for s in slides if not s.appendix)%60} с.",
              "Приложение предназначено для вопросов; его не нужно читать подряд.", ""]
     manifests = []
     appendix_index = 0
@@ -272,18 +273,17 @@ def render(slides: list[Slide], output: Path, basename: str = "final_research") 
         elements = list(content.elements)
         if index != 1:
             header = Slide("")
-            header.rect(0,0,W,74,"muted")
-            header.text(content.title,42,23,876,30,False,"blue",max_h=42)
+            header.rect(0,0,W,61,"muted")
+            header.text(content.title,28,17,904,30,False,"blue",max_h=42)
             elements = header.elements+elements
         footer = Slide("")
-        footer.line(42,510,918,510)
-        footer.text(content.source or "Планирование рекомендаций на основе iALS",42,518,788,10,ink="gray",max_h=15)
+        # Source paths belong in speaker notes, not in the audience's visual flow.
         if content.appendix:
             appendix_index += 1
             counter = f"A{appendix_index} / {len(slides)-main_count}"
         else:
             counter = f"{index} / {main_count}"
-        footer.text(counter,846,517,72,12,ink="gray",align="right")
+        footer.text(counter,856,519,72,12,ink="ink",align="right")
         elements += footer.elements
         pdf.bookmarkPage(f"slide{index}")
         pdf.addOutlineEntry(content.title,f"slide{index}",0)
@@ -331,6 +331,9 @@ def render(slides: list[Slide], output: Path, basename: str = "final_research") 
             elif kind=="table":
                 shape=slide.shapes.add_table(len(el["rows"])+1,len(el["headers"]),Pt(el["x"]),Pt(el["y"]),Pt(el["w"]),Pt(el["h"]))
                 table=shape.table
+                table.first_row = False
+                table.horz_banding = False
+                table.vert_banding = False
                 for j,width in enumerate(el["widths"]):table.columns[j].width=Pt(width)
                 table.rows[0].height=Pt(el["head_h"])
                 for row in list(table.rows)[1:]:row.height=Pt(el["row_h"])
@@ -348,12 +351,22 @@ def render(slides: list[Slide], output: Path, basename: str = "final_research") 
                         p.line_spacing=Pt(cell["leading"]);p.space_after=p.space_before=Pt(0)
                     tcPr=target._tc.get_or_add_tcPr()
                     for edge in ("lnL","lnR","lnT","lnB"):
-                        ln=OxmlElement("a:"+edge);ln.set("w","6000")
-                        fill=OxmlElement("a:solidFill");rgb=OxmlElement("a:srgbClr");rgb.set("val",COLORS["line"][1:])
-                        fill.append(rgb);ln.append(fill);tcPr.append(ln)
-                    pdf.setFillColor(HexColor(cell["fill"]));pdf.setStrokeColor(HexColor(COLORS["line"]));pdf.setLineWidth(.5)
-                    pdf.rect(cell["x"],H-cell["y"]-cell["h"],cell["w"],cell["h"],fill=1,stroke=1)
+                        ln=OxmlElement("a:"+edge)
+                        rule = ((edge == "lnT" and cell["r"] == 0) or
+                                (edge == "lnB" and cell["r"] in (0, len(el["rows"]))))
+                        ln.set("w","12700" if rule else "0")
+                        if rule:
+                            fill=OxmlElement("a:solidFill");rgb=OxmlElement("a:srgbClr")
+                            rgb.set("val",COLORS["gray"][1:]);fill.append(rgb);ln.append(fill)
+                        else:
+                            ln.append(OxmlElement("a:noFill"))
+                        tcPr.append(ln)
+                    pdf.setFillColor(HexColor(cell["fill"]))
+                    pdf.rect(cell["x"],H-cell["y"]-cell["h"],cell["w"],cell["h"],fill=1,stroke=0)
                     pdf_text(pdf,{**cell,"x":cell["x"]+7,"y":cell["text_y"],"w":cell["w"]-14})
+                pdf.setStrokeColor(HexColor(COLORS["gray"]));pdf.setLineWidth(.8)
+                for yy in (el["y"], el["y"]+el["head_h"], el["y"]+el["h"]):
+                    pdf.line(el["x"],H-yy,el["x"]+el["w"],H-yy)
             else:raise ValueError(kind)
         note=f"{content.title}\n\n{content.notes}\n\nИсточники: {content.source}\n"
         equations=[el["latex"] for el in elements if el["type"]=="equation"]

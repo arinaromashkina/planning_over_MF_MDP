@@ -1,3 +1,24 @@
+## Presentation revised to match academic examples — 2026-12-28
+
+Owner found v1 vague and visually scattered; explicitly requested closer adherence
+to the examples. Reworked the main narrative and layout, not just colors.
+Current deliverables keep the same paths in final_presentation/:16main slides,
+planned13min20s,15backup slides. Main content is now in main_slides.py.
+Reference style: m1p_presentation_final.pdf (plain white, light gray title bar,
+blue regular title, orange section labels). Kiselev example guides the sequence:
+problem/goal → tasks → formal setting → method → hypothesis/evidence → conclusions.
+Avoid dashboard cards, colored banners, multiple competing callouts, repetitive
+takeaway bars and source paths in main-slide footers for this user's defenses.
+Sources remain in slide notes and final appendix.
+
+All work remains covered:exact iALS/confidence, outcome, Response/Hybrid/Neural
+models, GRPO versus static/tree/SFT/REINFORCE. Each main experiment now has one
+question, one readable table and one result. State “given/required/metric” clearly,
+and define what each model trains. Latest test and older validation pilots stay
+explicitly separate. All31 PDF pages visually checked; native PPTX/PDF text,
+tables, glyphs, geometry, notes and source hashes verified. No research jobs run.
+Original examples and user's PlanMCTSALS directory remain untouched.
+
 ## Final scientific presentation — 2026-12-27
 
 Owner requested a 12–15 minute scientific defense covering the whole project:
