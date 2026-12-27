@@ -1,3 +1,32 @@
+## Final scientific presentation — 2026-12-27
+
+Owner requested a 12–15 minute scientific defense covering the whole project:
+iALS/confidence, outcome, response/hybrid/neural world models and offline GRPO.
+Delivered `final_presentation/final_research.pptx`, `final_research.pdf`,
+`speaker_notes_ru.md`, README, builder and verification/source manifests.
+19 main slides (planned14min),14 backup slides. Editable native PPTX tables/text/
+diagrams; formula LaTeX retained in speaker notes. PDF rendered from shared slide
+geometry with ReportLab; native PowerPoint/Keynote rendering was unavailable.
+All33 PDF pages visually checked; automated text/geometry/font/notes checks pass.
+The author's example PDFs remain untouched in `final_presentation/examples/`.
+
+Narrative reformulates goal around measured component contributions. Main slides
+cover exact iALS transitions, five confidence schemes, latest five-dataset tests,
+tree versus greedy/static, learned response/order, outcome/no-update, world-model
+transitions, GRPO versus dot/MCTS/SFT/extra-SFT/REINFORCE, and article reproduction.
+No universal planning gain or full reproduction claimed. Clearly separate latest
+test series (3MFseeds, up-to2000full/search500) from earlier validation pilots
+(3model/policyseeds, fixedMF17, other thresholds/pools). GRPO is offline LIST
+policy training, replacing search at serving; GRPO-SIM is not completed.
+All ranking metrics converted to fractions except explicitly labeled paired GRPO
+effects in percentage points. All30 pilot-source hashes match the report.
+No research training or remote jobs launched for this presentation; H14 untouched.
+
+Rebuild: `.venv/bin/python final_presentation/build_presentation.py`, then
+`.venv/bin/python final_presentation/verify_presentation.py`. Renderer uses
+python-pptx1.0.2/reportlab4.2.5 installed in local.venv, plus existing plotting/
+PDF/image libraries. QA images live in ignored outputs/final_presentation/qa.
+
 ## ALS versus exact iALS comparison completed — 2026-12-27
 
 Owner requested old ALS states versus new iALS formulas, plus another bounded

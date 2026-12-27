@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "slide_count": 33,
+  "main_slides": 19,
+  "appendix_slides": 14,
+  "planned_duration_seconds": 840,
+  "verified_source_files": 9,
+  "pilot_source_hashes_verified": 30,
+  "editable_tables": 22,
+  "editable_text_boxes": 253,
+  "equation_images": 7,
+  "checks": [
+    "source hashes",
+    "native PPTX and PDF text against slide specification",
+    "PPTX shape bounds",
+    "PDF glyph bounds",
+    "Arial glyph coverage",
+    "speaker notes on every slide",
+    "slide counts and timing"
+  ],
+  "rendering_limit": "PDF uses ReportLab; native PowerPoint/Keynote visual rendering was not available.",
+  "artifact_sha256": {
+    "final_research.pptx": "1ac3ef4a11ad506bca813c18e1a711ec4534361758d1dc03b659d753129d42fc",
+    "final_research.pdf": "2dd07a71861beaf32d4bcb3717d72d20f94fefabb8156b49233140943ba5b3f8",
+    "speaker_notes_ru.md": "228e47b2b3c5f8f78b9fd72d6826788f41a8055f2721c22fb06a136f6cbc1c5e",
+    "slides.json": "4329a2ed7b17fe764873cad323977077c17bad8c08c1bc1ba4afb0af0a594d24"
+  }
+}
