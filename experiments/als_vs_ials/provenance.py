@@ -1,5 +1,8 @@
 """Export safe input identities and run manifests without user-level data."""
 import json
+import importlib.metadata
+import platform
+import sys
 from shared import ROOT, CONDITIONS, prepared, factor_path, sha, sources, write_json
 
 
@@ -8,7 +11,10 @@ def read(path):
 
 
 def main():
-    result = dict(inputs={}, factors={}, jobs={}, runtime_sources=sources())
+    result = dict(inputs={}, factors={}, jobs={}, runtime_sources=sources(),
+                  environment=dict(python=sys.version,platform=platform.platform(),
+                      packages={name:importlib.metadata.version(name) for name in
+                                ("numpy","scipy","implicit","pandas","pyarrow")}))
     for condition in CONDITIONS:
         path = prepared(condition)
         strength = ROOT/"data/strengths"/condition

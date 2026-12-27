@@ -36,11 +36,36 @@ def main():
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
-    evidence = dict(source="arXiv:2607.02115v2, Table 1, page 4",
+    ablation = text.split("Table 2: Ablation on the relevance similarity",1)[1]
+    ablation = ablation.split("only where validation",1)[0]
+    ablation_rows = []
+    for protocol in ("LLN","GTS"):
+        marker = "Protocol 1:" if protocol == "LLN" else "Protocol 2:"
+        segment = ablation.split(marker,1)[1]
+        if protocol == "LLN":
+            segment = segment.split("Protocol 2:",1)[0]
+        for dataset in ("ML-1M","KuaiRec","VK_IP","VK_UP","YAMBDA"):
+            part = segment.split(dataset,1)[1]
+            values = re.findall(r"(\.\d+)[∗\s]*±(\.\d+)",part)[:4]
+            assert len(values)==4
+            for j,similarity in enumerate(("dot","cos")):
+                recall,recall_sd=map(float,values[j])
+                ndcg,ndcg_sd=map(float,values[j+2])
+                row=dict(condition=dataset+"_"+protocol,similarity=similarity,
+                         recall=recall,recall_sd=recall_sd,ndcg=ndcg,ndcg_sd=ndcg_sd)
+                if similarity=="cos":
+                    reference=next(r for r in rows if r["condition"]==row["condition"] and r["method"]=="Plan-1")
+                    for key in ("recall","recall_sd","ndcg","ndcg_sd"):
+                        assert row[key]==reference[key]
+                ablation_rows.append(row)
+    with (args.output/"paper_similarity_reference.csv").open("w") as handle:
+        writer=csv.DictWriter(handle,fieldnames=list(ablation_rows[0]),lineterminator="\n")
+        writer.writeheader();writer.writerows(ablation_rows)
+    evidence = dict(source="arXiv:2607.02115v2, Table 1 page 4 and Table 2 page 5",
                     pdf_sha256=hashlib.sha256(args.pdf.read_bytes()).hexdigest(),
                     text_sha256=hashlib.sha256(args.text.read_bytes()).hexdigest(),
                     extractor_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-                    rows=len(rows))
+                    table1_rows=len(rows),table2_rows=len(ablation_rows))
     (args.output/"paper_reference_source.json").write_text(json.dumps(evidence, indent=2)+"\n")
 
 

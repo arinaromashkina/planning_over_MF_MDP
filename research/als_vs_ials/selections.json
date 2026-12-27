@@ -1,0 +1,192 @@
+{
+  "ML-1M_LLN": {
+    "calibration": {
+      "A0": {
+        "multiplier": 100.0,
+        "eta": 1.0
+      },
+      "paper_unit": {
+        "multiplier": 100.0,
+        "eta": 0.0
+      },
+      "C3": {
+        "multiplier": 100.0,
+        "eta": 0.0
+      }
+    },
+    "best_static": "fixed:A0:full:dot",
+    "best_pool_static": "fixed:A0:pool:dot",
+    "criterion": "seed0 validation mean user nDCG; ties first smaller multiplier/eta"
+  },
+  "ML-1M_GTS": {
+    "calibration": {
+      "A0": {
+        "multiplier": 100.0,
+        "eta": 0.0
+      },
+      "paper_unit": {
+        "multiplier": 100.0,
+        "eta": 0.0
+      },
+      "C3": {
+        "multiplier": 100.0,
+        "eta": 0.0
+      }
+    },
+    "best_static": "popularity",
+    "best_pool_static": "pool_popularity",
+    "criterion": "seed0 validation mean user nDCG; ties first smaller multiplier/eta"
+  },
+  "KuaiRec_LLN": {
+    "calibration": {
+      "A0": {
+        "multiplier": 10.0,
+        "eta": 0.0
+      },
+      "paper_unit": {
+        "multiplier": 100.0,
+        "eta": 0.1
+      },
+      "C3": {
+        "multiplier": 100.0,
+        "eta": 0.1
+      }
+    },
+    "best_static": "fixed:A0:full:dot",
+    "best_pool_static": "fixed:A0:pool:dot",
+    "criterion": "seed0 validation mean user nDCG; ties first smaller multiplier/eta"
+  },
+  "KuaiRec_GTS": {
+    "calibration": {
+      "A0": {
+        "multiplier": 100.0,
+        "eta": 0.0
+      },
+      "paper_unit": {
+        "multiplier": 0.1,
+        "eta": 0.0
+      },
+      "C3": {
+        "multiplier": 0.1,
+        "eta": 1.0
+      }
+    },
+    "best_static": "item_norm",
+    "best_pool_static": "pool_item_norm",
+    "criterion": "seed0 validation mean user nDCG; ties first smaller multiplier/eta"
+  },
+  "YAMBDA_LLN": {
+    "calibration": {
+      "A0": {
+        "multiplier": 10.0,
+        "eta": 0.0
+      },
+      "paper_unit": {
+        "multiplier": 100.0,
+        "eta": 1.0
+      },
+      "C3": {
+        "multiplier": 100.0,
+        "eta": 0.0
+      }
+    },
+    "best_static": "fixed:C1:full:dot",
+    "best_pool_static": "fixed:C0:pool:dot",
+    "criterion": "seed0 validation mean user nDCG; ties first smaller multiplier/eta"
+  },
+  "YAMBDA_GTS": {
+    "calibration": {
+      "A0": {
+        "multiplier": 100.0,
+        "eta": 1.0
+      },
+      "paper_unit": {
+        "multiplier": 100.0,
+        "eta": 0.1
+      },
+      "C3": {
+        "multiplier": 100.0,
+        "eta": 0.0
+      }
+    },
+    "best_static": "fixed:C3-bin:full:dot",
+    "best_pool_static": "fixed:C1:pool:cos",
+    "criterion": "seed0 validation mean user nDCG; ties first smaller multiplier/eta"
+  },
+  "VK_UP_LLN": {
+    "calibration": {
+      "A0": {
+        "multiplier": 100.0,
+        "eta": 0.0
+      },
+      "paper_unit": {
+        "multiplier": 100.0,
+        "eta": 0.0
+      },
+      "C3": {
+        "multiplier": 100.0,
+        "eta": 0.1
+      }
+    },
+    "best_static": "popularity",
+    "best_pool_static": "fixed:A0:pool:dot",
+    "criterion": "seed0 validation mean user nDCG; ties first smaller multiplier/eta"
+  },
+  "VK_UP_GTS": {
+    "calibration": {
+      "A0": {
+        "multiplier": 10.0,
+        "eta": 1.0
+      },
+      "paper_unit": {
+        "multiplier": 100.0,
+        "eta": 0.0
+      },
+      "C3": {
+        "multiplier": 100.0,
+        "eta": 1.0
+      }
+    },
+    "best_static": "fixed:C3-bin:full:dot",
+    "best_pool_static": "fixed:C3-bin:pool:dot",
+    "criterion": "seed0 validation mean user nDCG; ties first smaller multiplier/eta"
+  },
+  "VK_IP_LLN": {
+    "calibration": {
+      "A0": {
+        "multiplier": 100.0,
+        "eta": 0.0
+      },
+      "paper_unit": {
+        "multiplier": 100.0,
+        "eta": 0.0
+      },
+      "C3": {
+        "multiplier": 100.0,
+        "eta": 1.0
+      }
+    },
+    "best_static": "fixed:A0:full:dot",
+    "best_pool_static": "fixed:C3-bin:pool:dot",
+    "criterion": "seed0 validation mean user nDCG; ties first smaller multiplier/eta"
+  },
+  "VK_IP_GTS": {
+    "calibration": {
+      "A0": {
+        "multiplier": 10.0,
+        "eta": 1.0
+      },
+      "paper_unit": {
+        "multiplier": 10.0,
+        "eta": 0.0
+      },
+      "C3": {
+        "multiplier": 10.0,
+        "eta": 1.0
+      }
+    },
+    "best_static": "fixed:A0:full:dot",
+    "best_pool_static": "fixed:A0:pool:cos",
+    "criterion": "seed0 validation mean user nDCG; ties first smaller multiplier/eta"
+  }
+}

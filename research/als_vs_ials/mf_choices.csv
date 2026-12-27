@@ -1,0 +1,11 @@
+condition,factors,alpha,reg,seed,max_epochs,epoch
+ML-1M_LLN,64,5.0,1.0,0,80,5
+ML-1M_GTS,64,5.0,1.0,0,80,80
+KuaiRec_LLN,128,5.0,10.0,0,80,1
+KuaiRec_GTS,64,20.0,1.0,0,80,1
+YAMBDA_LLN,128,5.0,10.0,0,80,20
+YAMBDA_GTS,128,5.0,10.0,0,80,10
+VK_UP_LLN,64,5.0,1.0,0,80,1
+VK_UP_GTS,64,20.0,1.0,0,80,80
+VK_IP_LLN,64,5.0,1.0,0,80,1
+VK_IP_GTS,48,40.0,0.1,0,80,1

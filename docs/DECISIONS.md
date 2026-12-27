@@ -78,3 +78,24 @@ Format: date — decision — context/assumption — consequence.
 - 2026-11-11 — Item-solve bug found and fixed during validation: consumer indices for the item
   ALS block were read from the wrong column of the swapped pairs array (used item ids as user
   row indices). Objective now decreases monotonically under alternation; 12/12 tests green.
+- 2026-12-27 — The supplied archive trains iALS factors but uses history-only, event-weighted
+  user fold-in. Keep this A0 root separate from binary-history C0, the article's all-catalog
+  root plus unit-addition transition, and exact iALS pair replacement. A first standard
+  iALS positive replaces `(c,p)=(1,0)` with `(1+alpha,1)`, hence
+  `deltaA=alpha*vv'`, `deltab=(1+alpha)*v`, not unit additions to both.
+- 2026-12-27 — Compare all confidence states on identical previously validation-selected
+  item factors; this isolates fold-in and transition semantics, not separately retrained
+  MF objectives. Recover train-normalized historical strengths from the original public
+  events and prove exact parity with the frozen splits. Clipped KuaiRec `watch_ratio>2`
+  strengths are constant, so the C4-vs-C3 contrast is structurally unidentifiable there.
+- 2026-12-27 — Return to cosine relevance for a bounded reproduction attempt. Use the exact
+  restricted-action kernel including `W P² W'`, `W P u`, and `u'u`; updating only logits
+  and leverages is insufficient for post-transition cosine. Fix a common at-most150-item
+  pool and retain same-pool static/Plan-1 controls. The 500-user search group is nested
+  within the full test group; paired comparisons must explicitly use the same users.
+- 2026-12-27 — Keep original regularization in the primary confidence comparison. Separately
+  calibrate fold-in lambda and alignment eta on seed0 validation only, then freeze them
+  across all test seeds. This changes neither trained item factors nor target denominators.
+  The MCTS expansion/leaf assumptions are explicit in `research/als_vs_ials/PROTOCOL.md`
+  and `README.md`; numerical proximity to a published cell is not evidence that the
+  article's relative planning gain has been reproduced.

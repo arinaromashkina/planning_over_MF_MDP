@@ -50,6 +50,8 @@ def main():
     pairs = {(r["condition"], r["cohort"], r["method"], r["baseline"], r["metric"]):r
              for r in read_csv(root, "paired")}
     paper = {(r["condition"], r["method"]):r for r in read_csv(root, "paper_reference")}
+    similarity_paper = {(r["condition"],r["similarity"]):r
+                        for r in read_csv(root,"paper_similarity_reference")}
     mf = {r["condition"]:r for r in read_csv(root, "mf_choices")}
     def cell(condition, method, metric, scope="full", sd=True):
         row = aggregate[condition, scope, method]
@@ -106,7 +108,8 @@ def main():
         "**LLN:** последние пять событий — тест, предыдущие пять — validation. "
         "**GTS:** единые временные границы train/validation/test. В тесте история включает validation, "
         "а факторы обучены только на train. Все отложенные объекты остаются в знаменателе, "
-        "включая недоступные и уже просмотренные.", "",
+        "включая недоступные и уже просмотренные. Для VK время задано номером официальной недели "
+        "и порядком строк внутри файла: точных времён событий в этих исходниках нет.", "",
     ]
     text = intro + [
         "## 1. Бейзлайны и один шаг на полной тестовой группе", "",
@@ -168,6 +171,16 @@ def main():
         cells = [f"{selections[condition]['calibration'][v]['multiplier']:g}; "
                  f"{selections[condition]['calibration'][v]['eta']:g}" for v in ("A0", "paper_unit", "C3")]
         text.append(f"| {condition} | {' | '.join(cells)} |")
+    text += ["", "### Результаты всех трёх настроенных состояний", "",
+        "Полная тестовая группа. В каждой строке одинаковые факторы и выбранные λ/η; "
+        "обычный cosine показывает, нужен ли дополнительный воображаемый шаг.", "",
+        "| Условие | Состояние | dot nDCG | cosine nDCG | Plan-1 nDCG | Plan-1 Recall |",
+        "|---|---|---:|---:|---:|---:|"]
+    for condition in conditions:
+        for variant in ("A0","paper_unit","C3"):
+            cells = [cell(condition,f"cal:{variant}:full:{m}","ndcg") for m in ("dot","cos","plan1")]
+            cells += [cell(condition,f"cal:{variant}:full:plan1","recall")]
+            text.append(f"| {condition} | {SHORT[variant]} | {' | '.join(cells)} |")
     for metric, label in (("ndcg", "nDCG@10"), ("recall", "Recall@10")):
         text += ["", f"### {label}: сравнение с таблицей 1 статьи", "",
             "Все наши столбцы здесь посчитаны на одной группе из 500 пользователей. "
@@ -179,7 +192,19 @@ def main():
             cells += [cell(condition, f"cal:paper_unit:{scope}:{m}", metric, "search", False)
                       for scope, m in (("full", "dot"), ("full", "cos"), ("full", "plan1"), ("pool", "mcts"))]
             text.append(f"| {condition} | {' | '.join(cells)} |")
-    text += ["", "Наши четыре столбца используют состояние iALS и единичный переход статьи, "
+    text += ["", "### Таблица 2 статьи: dot против cosine внутри Plan-1", "",
+        "Наш контроль изолирует сходство: одно состояние iALS, единичный переход, исходная λ, "
+        "η=0 у обоих методов; оценка после перехода. Полная тестовая группа, три seeds. "
+        "Авторские λ/η неизвестны, поэтому это сравнение направления эффекта, а не идентичной конфигурации.", "",
+        "| Условие | Статья: dot Recall | Статья: cos Recall | Наш dot Recall | Наш cos Recall | Статья: dot nDCG | Статья: cos nDCG | Наш dot nDCG | Наш cos nDCG |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    for condition in conditions:
+        cells=[]
+        for metric in ("recall","ndcg"):
+            cells += [f"{float(similarity_paper[condition,s][metric]):.5f}" for s in ("dot","cos")]
+            cells += [cell(condition,f"fixed:paper_unit:full:plan1_{s}",metric,sd=False) for s in ("dot","cos")]
+        text.append(f"| {condition} | {' | '.join(cells)} |")
+    text += ["", "В сравнении с таблицей 1 наши четыре столбца используют состояние iALS и единичный переход статьи, "
         "с настройками λ/η, выбранными только на validation. Dot/cosine/Plan-1 оценивают весь разрешённый "
         "каталог; MCTS ограничен общим пулом. Поэтому вклад самого дерева проверяется в разделе 2.", "",
         "**Точное воспроизведение не подтверждено одним совпадением чисел.** Авторы не дали конфигурации "

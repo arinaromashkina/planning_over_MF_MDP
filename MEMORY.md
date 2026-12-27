@@ -1,3 +1,66 @@
+## ALS versus exact iALS comparison completed — 2026-12-27
+
+Owner requested old ALS states versus new iALS formulas, plus another bounded
+article-reproduction attempt. COMPLETE:40 evaluations (10validation+30test),
+all exits0; audit40/40; provenance/summarize/render exits0. Server workspace
+`/root/work/mf-mdp-als-vs-ials`, code/protocol commit4a60918 pushed on
+`h9/self-loop-transitions`; report committed separately afterwards.
+Reports `research/als_vs_ials/findings_ru.md`, `tables_ru.md`, `comparison_ru.pdf`.
+The PDF has five pages, with explicit baselines, confidence schemes, tree controls
+and article comparison. Both article tables extracted from the exact PDF/text;
+cosine means/SD cross-checked between Table1 and Table2.
+
+The archive already trains iALS but folds users in using history-only ridge with
+event multiplicities (A0). Distinguish binary history C0, constant-catalog C1,
+unit-increase C2, binary-standard C3-bin, count-standard C3, strength C4 and the
+article-unit control (C3 root, delta=kappa=1). Exact first-positive C3 uses
+delta=alpha,kappa=1+alpha. Fixed previously selected factors, not separately
+retrained confidence objectives. Reuse all five datasets, both LLN/GTS, seeds0/1/2.
+Full users<=2000, nested search500, validation<=1000. All-target denominators,
+same histories/actions, no seen recommendations. Previously explored test periods.
+
+Recovered original strengths with exact history/valid/test event/order/offset
+parity in all ten conditions; train-only normalization. KuaiRec clipped >2
+strength is identically1, so C4=C3. Relative strength SD≈2.5%YAMBDA,≈5%VK.
+VK time is official week plus row order, not observed within-week timestamps.
+
+Fixed-lambda formula comparisons; separate seed0-validation Plan1 nDCG selection
+of lambda multiplier{.1,1,10,100} and eta{0,.1,1} for A0/article-unit/C3.
+Cosine action kernel includes exact user norm updates. Search common union of
+C3-root top50dot/cos/Plan1; <=150 actions. Same-pool static/Plan1/greedy controls.
+MCTS256,width5,c_uct.1,gamma.95,horizon10; normalized reward, cosine-prior UCT,
+immediate-reward expansion and explicit closed-form heuristic leaf. Average
+selected C3 path:4.0268 searched positions+5.9732 greedy tail. Not exact author ANN
+or leaf reconstruction. Pre-transition reward controls retained too.
+
+Server independently verified5,469,331 raw rankings, original-input/factor/source
+hashes, frozen selections, cohort identities and algebraic identities. Compact
+audited arrays downloaded to `outputs/als_vs_ials/audit`; local aggregation/paired
+bootstrap recomputed, matching server to1.25e-16 at most. Server report preserved
+in `outputs/als_vs_ials/server_report`.25 formula tests passed. No raw interactions,
+checkpoints or user predictions committed. User's untracked `PlanMCTSALS/` preserved.
+
+Main nDCG results: C3 ordinary dot improves over A0 in6/10 exploratory paired CIs,
+loses KuaiLLN; remaining3 inconclusive. ML GTS .130241→.151179;
+KuaiGTS .006718→.018442; KuaiLLN .061948→.027679.
+Weighted Plan1 C4>C3 on ML:LLN .055598→.056207;GTS .092373→.093842,
+both nDCG CI95 positive. Other confidence results retained in full tables.
+Fixed C3 MCTS improves nDCG over greedy only on KuaiLLN:
+delta+.00171776 CI[.00040498,.00310801]; ordinary cosine/strong static higher.
+No tested MCTS variant/calibration establishes nDCG gain over validation-best static.
+
+Calibrated article-unit ML LLN Plan1 .061406 is close to article .0612, but its own
+dot .064498 is higher: numeric proximity does not reproduce the relative gain.
+Calibrated A0 VK_UP LLN Plan1 .00773395 beats own dot .00591092 and popularity
+.00544691 in paired nDCG; same-calibration ordinary cosine .00807439 is higher,
+Plan1-minus-cosine CI includes0. Do not attribute this gain to planning.
+No universal formula gain or full article reproduction claimed. Joint
+factor/fold-in validation selection is a next experiment, not completed here.
+
+H14 was unexpectedly active on arrival; six processes SIGSTOP-paused and verified
+still paused after evaluation:906,1226,1227,1230,1460,1481. Do not resume them.
+Pause record in remaining-benchmarks outputs/h14_paused_20261227T184030Z.json.
+
 ## Remaining benchmarks completed — 2026-12-18
 
 Owner requested the same reward-matched nDCG/Recall comparisons on YAMBDA,

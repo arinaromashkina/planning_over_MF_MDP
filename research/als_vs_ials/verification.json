@@ -1,0 +1,19 @@
+{
+  "partial": false,
+  "jobs": 40,
+  "ranking_rows": 5469331,
+  "summarizer_sha256": "a057ac2dbbdba715b38c25c6c1f9e2d7408cbdacf030c94d9d48592f66a45a4f",
+  "source_snapshot": {
+    "experiments/als_vs_ials/shared.py": "bd95d64551a68f9451eb4df99e0f518ca4f74c162b87efb1dedd757401eaa281",
+    "experiments/als_vs_ials/kernel.py": "939a2b8be9cb29a7cb1c72a94c09ac07198b6d64733544e984513a8afbb2a9ab",
+    "experiments/als_vs_ials/run.py": "dc098e776bc558952f9ad61c7b53da22b061898560161fa6953c359bef30ed89",
+    "experiments/als_vs_ials/prepare_strengths.py": "ebb41b3521651532cc07dafd19bdb307c794bc6cf8aafbed020990270f19e078",
+    "experiments/archive_comparison/common.py": "c807b21774befe484b57ad55512cab8fee90da07f719d8d55f99cf0fa31ec886",
+    "experiments/archive_comparison/matched.py": "553344420d07c136e0813a3f89916fa976dc9640953053e4535da038614ae558",
+    "src/mf_mdp/study/metrics.py": "3ca266163f4b0e85980afbd833fb9c9541f1ef33140e8754f10a35cb374e2f41",
+    "experiments/planning_gain/train.py": "85e8dbb7bf5527243dd8d7cc767188006f8108bd57738f50d0055e405ffa379e"
+  },
+  "test_jobs": 30,
+  "validation_jobs": 10,
+  "audit_sha256": "b739c2ce78487bd76d407fad1de9625b90b1737e31c40d922b16d31a7d305595"
+}

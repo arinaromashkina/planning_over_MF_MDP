@@ -1,0 +1,64 @@
+{
+  "evaluation_jobs": 40,
+  "validation_jobs": 10,
+  "test_jobs": 30,
+  "ranking_rows": 5469331,
+  "all_evaluation_exits": 0,
+  "local_server_summary_comparison": {
+    "paper_reference.csv": {
+      "rows": 30,
+      "max_numeric_difference": 0.0
+    },
+    "paired.csv": {
+      "rows": 2808,
+      "max_numeric_difference": 1.249000902703301e-16
+    },
+    "coverage.csv": {
+      "rows": 30,
+      "max_numeric_difference": 0.0
+    },
+    "aggregate.csv": {
+      "rows": 2030,
+      "max_numeric_difference": 0.0
+    },
+    "paper_similarity_reference.csv": {
+      "rows": 20,
+      "max_numeric_difference": 0.0
+    },
+    "tree_diagnostics.csv": {
+      "rows": 780,
+      "max_numeric_difference": 0.0
+    },
+    "mf_choices.csv": {
+      "rows": 10,
+      "max_numeric_difference": 0.0
+    },
+    "per_seed.csv": {
+      "rows": 6090,
+      "max_numeric_difference": 0.0
+    },
+    "intensity.csv": {
+      "rows": 10,
+      "max_numeric_difference": 0.0
+    }
+  },
+  "server_verification_sha256": "a2e8291791b08593e315d028025065b5dc32d966b73ee882a5ae4b253fc3d6a7",
+  "local_numpy": "2.4.6",
+  "local_matplotlib": "3.11.2",
+  "formula_tests": {
+    "passed": 25,
+    "command": "OPENBLAS_NUM_THREADS=1 PYTHONPATH=src .venv/bin/python -m pytest -q experiments/als_vs_ials/test_formulas.py tests/test_study_ials.py"
+  },
+  "runtime_source_commit": "4a60918",
+  "raw_ranking_audit_location": "server; local rerun checks compact audited arrays and paired summaries",
+  "H14": "six processes remain SIGSTOP-paused; verified after evaluation completion",
+  "pdf_pages": 5,
+  "pdf_all_text_within_page_bounds": true,
+  "report_helpers_sha256": {
+    "render.py": "fd38aa7fdd895f0b2e5279bee00eff7eeab26f5c3f5cab40c1d116add9a616dc",
+    "overview.py": "c979f3f64141f351237c919e82564e3e4fd5c6f63e5f91d549dae37c76c2077d",
+    "plot.py": "e7b05c667ccbe480b49d13468bd88d46982991dfa6bd80365bcbf7d5ac4c9796",
+    "reference.py": "c85701ab5b14d3918af0adce509231b39aadf8342e1050cea154ca45199d09ed",
+    "provenance.py": "4a4e0090de8a18ff478bc34042cd894608860e4087fd0081e54b2d50f3aab90f"
+  }
+}

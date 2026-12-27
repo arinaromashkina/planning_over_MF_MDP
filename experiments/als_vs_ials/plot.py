@@ -15,6 +15,8 @@ def main():
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
     root = args.report
+    proof = json.loads((root/"verification.json").read_text())
+    assert not proof["partial"] and proof["test_jobs"] == 30
     def rows(name):
         with (root/(name+".csv")).open() as handle:
             return list(csv.DictReader(handle))
@@ -23,6 +25,9 @@ def main():
     aggregate = {(r["condition"], r["cohort"], r["method"]):r for r in rows("aggregate")}
     paired = {(r["condition"],r["cohort"],r["method"],r["baseline"],r["metric"]):r for r in rows("paired")}
     paper = {(r["condition"],r["method"]):r for r in rows("paper_reference")}
+    depths=[float(r["searched_length"]) for r in rows("tree_diagnostics")
+            if r["method"]=="fixed:C3:pool:mcts" and r["baseline"]=="fixed:C3:pool:greedy"]
+    prefix=sum(depths)/len(depths)
     def value(c, m, metric, scope="full", sd=True):
         r = aggregate[c, scope, m]
         result = f"{float(r[metric]):.5f}"
@@ -35,7 +40,7 @@ def main():
         page_number += 1
         fig = plt.figure(figsize=(11.69,8.27))
         fig.text(.045,.95,title,fontsize=17,weight="bold",va="top")
-        fig.text(.045,.89,textwrap.fill(intro,155),fontsize=9.5,va="top",linespacing=1.5)
+        fig.text(.045,.89,textwrap.fill(intro,140),fontsize=9.5,va="top",linespacing=1.5)
         if len(panels)==1:
             boxes = [(.045,.22,.91,.49)]
         else:
@@ -53,7 +58,7 @@ def main():
                     cell.set_facecolor("#f0f3f7")
                 if c==0 and r:
                     cell.set_text_props(ha="left")
-        fig.text(.045,.065,textwrap.fill(footer,165),fontsize=8,va="top",color="#354458")
+        fig.text(.045,.08,textwrap.fill(footer,150),fontsize=8,va="top",color="#354458")
         fig.text(.95,.025,str(page_number),ha="right",fontsize=8)
         pdf.savefig(fig);plt.close(fig)
     with PdfPages(root/"comparison_ru.pdf") as pdf:
@@ -62,10 +67,14 @@ def main():
                    ("fixed:C3:full:cos","iALS: cosine"),("fixed:C3:full:plan1","iALS: Plan-1")]
         body = [[c.replace("_"," ")]+[value(c,m,"ndcg") for m,_ in methods] for c in conditions]
         page(pdf,"ALS по истории и новые формулы iALS",
-             "Вопрос: улучшится ли рекомендация, если иначе учитывать историю и заранее проигрывать будущие "
-             "взаимодействия? В архиве факторы уже обучены через iALS, но пользователь рассчитывается только "
-             "по положительной истории. Новые формулы учитывают весь каталог и точно меняют вес выбранного объекта. "
-             "Во всех сравнениях используем одни ранее обученные факторы: новой тренировки здесь нет.",
+             "Результат: новая формула состояния помогает не везде. Например, на ML-1M GTS nDCG обычного dot "
+             f"меняется с {value('ML-1M_GTS','fixed:A0:full:dot','ndcg',sd=False)} "
+             f"до {value('ML-1M_GTS','fixed:C3:full:dot','ndcg',sd=False)}, "
+             "а на KuaiRec LLN — "
+             f"с {value('KuaiRec_LLN','fixed:A0:full:dot','ndcg',sd=False)} "
+             f"до {value('KuaiRec_LLN','fixed:C3:full:dot','ndcg',sd=False)}. "
+             "В архиве факторы уже обучены через iALS; отличается расчёт пользователя. "
+             "Сейчас сравниваем состояния на одних готовых факторах, без нового обучения.",
              [("Сначала обычные бейзлайны: nDCG@10 на полной тестовой группе",
                ["Датасет / split"]+[label for _,label in methods],body)],
              "Среднее ± SD по трём инициализациям; выше лучше. До 2000 пользователей на условие. "
@@ -82,7 +91,8 @@ def main():
              "Стандартный iALS и точный новый переход. Здесь все методы используют одинаковые 500 пользователей "
              "и один пул до 150 кандидатов. Жадный метод выбирает объект и пересчитывает историю десять раз; "
              "MCTS сравнивает разные продолжения. Оба считают каждую воображаемую рекомендацию принятой.",
-             panels,"MCTS: 256 симуляций, ширина 5, горизонт 10, γ=0.95. Награда — cosine после перехода "
+             panels,f"MCTS: 256 симуляций, ширина 5, горизонт 10, γ=0.95; в среднем {prefix:.2f} позиции "
+             f"из дерева и {10-prefix:.2f} жадного дополнения. Награда — cosine после перехода "
              "плюс 0.1/(1+|сдвиг dot|). Рост nDCG без роста Recall может означать перестановку тех же объектов. "
              "Эти числа относятся к отдельной группе и не вычитаются из предыдущей таблицы.")
         variants=[("A0","Архив"),("C0","ALS"),("C1","Вес 1"),("C2","Вес 1+p"),

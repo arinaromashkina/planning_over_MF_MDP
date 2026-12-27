@@ -1,7 +1,8 @@
 {
-  "source": "arXiv:2607.02115v2, Table 1, page 4",
+  "source": "arXiv:2607.02115v2, Table 1 page 4 and Table 2 page 5",
   "pdf_sha256": "7d155351d90a69d230753dc8d3defd5a3daaf388a9d03d6f5f146f9c3a6251c9",
   "text_sha256": "b11592237b2cff4f4bf745bc4df2ac91e11d32c133806adaa2377f2652d3dbff",
-  "extractor_sha256": "b325706fb0614a2affb2aa597f4a47b261bb84a13eeefc813d132e08f6ab2be4",
-  "rows": 30
+  "extractor_sha256": "c85701ab5b14d3918af0adce509231b39aadf8342e1050cea154ca45199d09ed",
+  "table1_rows": 30,
+  "table2_rows": 20
 }

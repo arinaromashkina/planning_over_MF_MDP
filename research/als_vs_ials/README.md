@@ -1,5 +1,22 @@
 # History-only ALS states versus exact iALS transitions
 
+[Short Russian findings](findings_ru.md) · [Five-page PDF](comparison_ru.pdf) ·
+[Complete tables](tables_ru.md)
+
+Completed December27,2026:10validation and30test evaluations, all exits0.
+Independently checked5,469,331 rankings;25 formula tests passed. Local seed/user
+aggregation and paired bootstrap match the preserved server report to at most
+1.25e-16. See [execution notes](execution_notes.json) and
+[input/run provenance](provenance.json).
+
+State effects depend on the dataset. Standard iALS improves dot over the archive
+state in six conditions with positive exploratory paired nDCG intervals, but
+hurts KuaiRec LLN. Strength helps Plan-1 modestly on MovieLens. No tested MCTS
+variant establishes a gain over the validation-best static baseline. Calibrated
+VK_UP LLN Plan-1 beats dot/popularity, while its ordinary cosine is stronger.
+Numerical proximity to a published MovieLens cell does not reproduce its
+relative planning gain.
+
 The [registered protocol](PROTOCOL.md) separates a controlled formula comparison
 from a bounded attempt to reproduce arXiv:2607.02115v2. This series reuses the
 previously validated item factors for all five datasets, both LLN/GTS protocols,
@@ -32,6 +49,9 @@ would produce the best independently retrained representation.
 
 The original splits, thresholds, train-popularity action catalogs and all-target
 denominators remain unchanged. Prepared source arrays are never overwritten.
+VK's event ordering uses official week indices and stable within-file row order,
+not observed event timestamps; the within-week temporal order remains an
+approximation inherited from the existing preparation.
 `prepare_strengths.py` recovers the original event intensities, proves exact
 event/order/offset parity in all ten conditions, and uses the train mean alone
 for normalization. The test intensity is never used in state construction.
@@ -92,7 +112,9 @@ export PYTHONPATH=src
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 .venv/bin/python -m pytest -q \
   experiments/als_vs_ials/test_formulas.py tests/test_study_ials.py
+mkdir -p outputs
 .venv/bin/python experiments/als_vs_ials/prepare_strengths.py
+printf '%s\n' "$?" > outputs/prepare.exit
 # Each in a persistent session, after successful preparation:
 .venv/bin/python experiments/als_vs_ials/launch.py
 .venv/bin/python experiments/als_vs_ials/audit.py --watch
@@ -135,4 +157,6 @@ rsync -az root@176.53.248.106:/root/work/mf-mdp-als-vs-ials/outputs/audit/ \
 .venv/bin/python experiments/als_vs_ials/summarize.py \
   --input outputs/als_vs_ials/audit --output research/als_vs_ials
 .venv/bin/python experiments/als_vs_ials/render.py --report research/als_vs_ials
+.venv/bin/python experiments/als_vs_ials/overview.py --report research/als_vs_ials
+.venv/bin/python experiments/als_vs_ials/plot.py --report research/als_vs_ials
 ```
