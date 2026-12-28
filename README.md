@@ -12,7 +12,8 @@
 
 [**Презентация — PDF**](final_presentation/final_research.pdf) ·
 [**PowerPoint**](final_presentation/final_research.pptx) ·
-[**Приложение с таблицами**](final_presentation/appendix_research.pdf)
+[**Приложение с таблицами**](final_presentation/appendix_research.pdf) ·
+[**Текст выступления на 5 минут**](final_presentation/speech_5min_ru.md)
 
 ## Материалы к защите
 
