@@ -94,7 +94,7 @@ def verify_bundle(basename: str, spec_name: str, covered: set[int], out: Path) -
         sheet.save(out/f"contact_{start//9+1}.png")
     (out/"extracted_text.txt").write_text("\n\n".join(pdf_texts))
     if basename == "final_research":
-        assert len(spec)==16 and all(not s["appendix"] for s in spec)
+        assert len(spec)==18 and all(not s["appendix"] for s in spec)
         assert [s["title"] for s in spec[1:5]] == [
             "Проблема","Цель исследования","Постановка задачи","Описание метода"]
         assert not any("Гипотеза:" in e.get("text","") for s in spec for e in s["elements"])
@@ -103,11 +103,15 @@ def verify_bundle(basename: str, spec_name: str, covered: set[int], out: Path) -
             assert compact(phrase) in title, phrase
         assert source_images==1
         assert "Trapeznikov" in pdf_texts[4] and "Utushkin" in pdf_texts[4]
-        assert [s["title"] for s in spec[7:13]] == [
+        assert [s["title"] for s in spec[5:7]] == [
+            "Fold-in iALS: от функции потерь к состоянию", "Fold-in iALS: вывод обновления"]
+        assert [sum(e["type"] == "equation" for e in s["elements"]) for s in spec[5:7]] == [3, 4]
+        assert compact("δ = α, κ = 1 + α") in compact(pdf_texts[6])
+        assert [s["title"] for s in spec[9:15]] == [
             "Бейзлайны: рекомендации без планирования", "Обычные методы: результаты",
             "ALS и iALS: меняем только профиль", "Как сравниваем способы планирования",
             "Результаты планирования: GTS", "Результаты планирования: LLN"]
-        assert words <= 1000 and max(per_slide_words) <= 110, (words, per_slide_words)
+        assert words <= 1150 and max(per_slide_words) <= 110, (words, per_slide_words)
         verify_benchmark_tables(spec)
     else:
         assert len(spec)==19 and all(s["appendix"] for s in spec)
@@ -149,14 +153,15 @@ def main() -> None:
     sources=json.loads((HERE/"source_manifest.json").read_text())
     for path,digest in sources["sources"].items():
         assert hashlib.sha256((ROOT/path).read_bytes()).hexdigest()==digest,path
-    assert sources["planned_duration_seconds"]==885
+    assert sources["planned_duration_seconds"]==900
+    assert sources["formula_sources"] == ["ials_fold_in.pdf", "ials_fold_in.tex"]
     font=TTFont("/System/Library/Fonts/Supplemental/Arial.ttf")
     covered=set().union(*(set(table.cmap) for table in font["cmap"].tables))
     out=ROOT/"outputs/final_presentation/qa"
     main_result=verify_bundle("final_research","slides.json",covered,out/"main")
     backup_result=verify_bundle("appendix_research","appendix_research_slides.json",covered,out/"appendix")
     report=dict(passed=True,main=main_result,appendix=backup_result,
-                planned_duration_seconds=885,verified_source_files=len(sources["sources"]),
+                planned_duration_seconds=900,verified_source_files=len(sources["sources"]),
                 pilot_source_hashes_verified=sources["pilot_source_hashes_verified"],
                 checks=["source hashes","PPTX and PDF text against slide specifications",
                         "PPTX shape bounds","PDF glyph bounds","Arial glyph coverage",
@@ -165,6 +170,7 @@ def main() -> None:
                         "75 benchmark values match the common 500-user, three-seed CSV records",
                         "author, supervisors and course on the title slide",
                         "problem, goal, formal task and method precede experiments",
+                        "fold-in derivation and first-positive coefficients are in the main method",
                         "unchanged source figure embedded in PPTX with visible attribution"],
                 rendering_limit="PDF uses ReportLab; native PowerPoint/Keynote visual rendering was not available.",
                 artifact_sha256={name:hashlib.sha256((HERE/name).read_bytes()).hexdigest() for name in

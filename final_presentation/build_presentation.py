@@ -41,6 +41,8 @@ for relative, expected in OLD_SOURCES["sources"].items():
     assert actual == expected, f"Changed pilot source: {relative}"
 for name in ["verification.json", "provenance.json", "execution_notes.json"]:
     read(LATEST / name)
+for name in ["ials_fold_in.pdf", "ials_fold_in.tex"]:
+    SOURCES[name] = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
 
 
 def record(condition: str, method: str, cohort: str = "full") -> dict:
@@ -346,6 +348,7 @@ if __name__ == "__main__":
         supervisors=["Максим Утушкин", "Александр Дьяконов"],
         course="Научная студия",
         figure_sources=[FIGURE_SOURCE],
+        formula_sources=["ials_fold_in.pdf", "ials_fold_in.tex"],
         separate_appendix=True,
         used_records=USED,
     )

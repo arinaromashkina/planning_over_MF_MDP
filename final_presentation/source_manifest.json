@@ -12,12 +12,14 @@
     "final_presentation/figures/paper_figure_3.pdf": "b83e085d51af3f4991fd43f695d988912a3803b274954ea75135788ecf95ba3d",
     "research/als_vs_ials/verification.json": "a2e8291791b08593e315d028025065b5dc32d966b73ee882a5ae4b253fc3d6a7",
     "research/als_vs_ials/provenance.json": "d6894a3381006831723a4ca2395bbc43f9a4a317951521a12ddfed8b649bf3ba",
-    "research/als_vs_ials/execution_notes.json": "7393340fc40c96120ca26b138ffc7b0f0c30d9f826866107832b49da2c2a3c4b"
+    "research/als_vs_ials/execution_notes.json": "7393340fc40c96120ca26b138ffc7b0f0c30d9f826866107832b49da2c2a3c4b",
+    "ials_fold_in.pdf": "3a8007820594a62c5889e2e5f637f19ef9b2edb7419d00adef8de492cb2054df",
+    "ials_fold_in.tex": "92cef1e56b3495d859a7eb6c969120eaa4e61f4b7fa03b0e789385411e71eae7"
   },
   "pilot_source_hashes_verified": 30,
-  "main_slides": 16,
+  "main_slides": 18,
   "appendix_slides": 19,
-  "planned_duration_seconds": 885,
+  "planned_duration_seconds": 900,
   "metric_units": "Ranking metrics in fractions unless explicitly labeled percentage points",
   "author": "Ромашкина Арина",
   "supervisors": [
@@ -45,6 +47,10 @@
         "paper_figure_3.pdf": "b83e085d51af3f4991fd43f695d988912a3803b274954ea75135788ecf95ba3d"
       }
     }
+  ],
+  "formula_sources": [
+    "ials_fold_in.pdf",
+    "ials_fold_in.tex"
   ],
   "separate_appendix": true,
   "used_records": [

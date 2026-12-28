@@ -1,3 +1,25 @@
+## Fold-in derivation added to the main method — 2026-12-28
+
+User requested the derived fold-in in the presentation's method section.
+Read the exact ials_fold_in.pdf (one page) and its LaTeX source. Added main
+slides 6–7: weighted loss and stationarity → Au=b, P=A⁻¹, u=Pb; replacement
+of one confidence/preference pair → rank-one A update and exact Sherman–Morrison
+updates for P and u. Coefficients delta=c⁺−c, kappa=c⁺p⁺−cp and the first-positive
+standard-iALS case delta=alpha, kappa=1+alpha are explicit. The previously unseen
+item already has confidence 1 and target 0. Do not equate this with the paper's
+separate unit-observation addition. Notes include the algebra and applicability.
+
+Source and builder: final_presentation/fold_in_slides.py. Main deck now has
+18 slides, planned 15 minutes; appendix stays at 19 slides. Reduced repeated
+method narration to preserve the defense timing. Both README files and slide
+number references updated; source manifest also hashes the supplied PDF/TeX.
+All checks passed, including glyphs, geometry, source records and the new
+method sequence. New slides visually inspected; 25 formula tests pass.
+
+Work now takes place on main: the preceding user request fast-forwarded and
+pushed main to d5a2b2b. Use the main GitHub page for the defense. No research jobs
+launched; imported archive and examples remain untouched.
+
 ## Repository overview prepared for the defense — 2026-12-28
 
 Root README.md now leads with the final presentation, author/supervisors/course,
