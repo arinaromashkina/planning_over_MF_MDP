@@ -1,186 +1,186 @@
-# Beyond Predictive Accuracy: Evaluating Planning over Matrix-Factorization States
+# Планирование рекомендаций на основе iALS
 
-**Arina Romashkina — Central University**
+**Автор:** Ромашкина Арина
 
-## YAMBDA and official VK benchmarks (December 18, 2026)
+**Научные руководители:** Максим Утушкин и Александр Дьяконов
 
-[Findings (Russian)](research/remaining_benchmarks/findings_ru.md) ·
-[Complete baseline and planner tables](research/remaining_benchmarks/tables_ru.md) ·
-[Protocol and commands](research/remaining_benchmarks/README.md)
+**Курс:** «Научная студия»
 
-Completed all six dataset/protocol conditions on 2000 shared test users and three
-factor seeds: 30 new fits, 6 planner validations and 18 tests. No condition establishes
-a tree gain over its validation-selected static baseline. VK_IP GTS has a small
-exploratory Beam nDCG gain over greedy, supported by changes for only 5 of 2000 users;
-its gain over dot remains inconclusive. All 1,074,000 saved ranking rows were
-independently checked. Exact article results remain unreproduced.
+Исследование планирования списков рекомендаций поверх матричной факторизации:
+точные обновления iALS, учёт реакции пользователя, модели среды и offline-обучение
+политики через GRPO.
 
-## Full-cohort replication and deeper search (December 17, 2026)
+[**Презентация — PDF**](final_presentation/final_research.pdf) ·
+[**PowerPoint**](final_presentation/final_research.pptx) ·
+[**Приложение с таблицами**](final_presentation/appendix_research.pdf)
 
-[Findings (Russian)](research/planning_followup/findings_ru.md) ·
-[Complete tables](research/planning_followup/tables_ru.md) ·
-[Protocol and commands](research/planning_followup/README.md)
+## Материалы к защите
 
-The fixed Plan-1 versus dot gain persists on all1377 eligible KuaiRec GTS users,
-but an item-norm static control is stronger. Reward-matched deeper MCTS improves
-nDCG over greedy on matched500-user tests, with unchanged Recall; norm sorting
-still wins within the same candidate pool. Two predeclared rolling windows do
-not establish a general temporal gain. All24new fits,30tests and6additional pool
-controls completed and passed independent verification. These are exploratory
-results, with negative conditions and the26-user ML-1M early window retained.
+| Материал | Что внутри |
+|---|---|
+| [Презентация и сценарий выступления](final_presentation/README.md) | 16 основных слайдов, около 15 минут; отдельное приложение на 19 слайдов |
+| [Результаты ALS / iALS и планирования](research/als_vs_ials/findings_ru.md) · [PDF](research/als_vs_ials/comparison_ru.pdf) | Последняя test-серия: пять датасетов, два протокола, явные бейзлайны |
+| [Отчёт по моделям среды и GRPO](research/paper/benchmark_report_ru.pdf) · [Markdown](research/paper/benchmark_report_ru.md) | Отдельные validation-пилоты; 18 таблиц с описанием методов |
+| [Полные таблицы последней серии](research/als_vs_ials/tables_ru.md) | Recall, nDCG, разброс по инициализациям и парные доверительные интервалы |
 
-## Stronger iALS and planning gains (December 17, 2026)
+## Проблема и цель
 
-[Findings (Russian)](research/planning_gain/findings_ru.md) ·
-[Full baseline and planner tables](research/planning_gain/tables_ru.md) ·
-[Learning curves](research/planning_gain/learning_curves.pdf) ·
-[Protocol and commands](research/planning_gain/README.md)
+Реакция на рекомендацию даёт новую информацию об интересах пользователя.
+Поэтому при выборе объекта полезно учитывать, как изменится его профиль
+и какие рекомендации станут подходящими дальше.
 
-Completed learning curves on all five datasets and validation-selected MF/planner
-comparisons on ML-1M and KuaiRec. Static-dot means improve after tuning. On
-KuaiRec GTS, training-consistent one-step post-dot scoring improves Recall and
-nDCG over the selected dot baseline, with exploratory paired intervals above
-zero. The tested tree budgets do not establish an advantage over strong static
-baselines or matched greedy controls. This empirical study proceeds without
-unavailable author settings; it does not claim exact article reproduction.
+Исходный MF-MDP из [статьи Trapeznikov и Utushkin](https://arxiv.org/abs/2607.02115v2)
+планирует такую последовательность, но считает каждый воображаемый выбор принятым.
+Пользователь при этом может пропустить объект.
 
-## Official-data reproduction continuation (December 16–17, 2026)
+**Цель работы:** разработать и проверить планирование на основе iALS,
+учитывающее возможную реакцию пользователя и согласованное изменение его профиля.
 
-[Findings (Russian)](research/official_data/findings_ru.md) ·
-[Article and baseline comparison tables](research/official_data/tables_ru.md) ·
-[Protocol and commands](research/official_data/README.md)
+**Задача:** по истории пользователя и обученным векторам объектов построить
+список из 10 новых объектов без повторов. Качество оценивается по отложенным
+взаимодействиям: Recall@10 измеряет долю найденных целей, nDCG@10 дополнительно
+учитывает их порядок. Выше — лучше.
 
-Complete official VK slices replace the earlier small approximations. Both
-KuaiRec matrices are verified against the official release. Separate diagnostics
-test YAMBDA repeat rules/time boundaries and validation-selected ML-1M factors.
-Exact article reproduction remains unconfirmed; allowing music repeats differs
-from the article's action space and is reported as a protocol diagnostic.
+## Что реализовано
 
-## Archive versus article-formula runs (December 16, 2026)
+| Компонент | Содержание работы |
+|---|---|
+| Профиль iALS | Точное обновление профиля при изменении веса и предпочтения для объекта; проверка против прямого пересчёта |
+| Веса confidence | Сравнение ALS по истории, постоянного веса, единичной прибавки, стандартного iALS и веса по силе взаимодействия |
+| Реакция пользователя — outcome | Два исхода: принятие и пропуск. В проверенном аналитическом варианте профиль обновляется при принятии и сохраняется при пропуске |
+| Модели среды | Прогноз реакции по профилю и объекту; гибрид с историей событий; нейросетевое обновление состояния |
+| Выбор списка | Поиск продолжений через MCTS и отдельная политика, обучаемая offline через GRPO |
 
-[Findings and benchmark tables (Russian)](research/archive_comparison/findings_ru.md) ·
-[Full tables](research/archive_comparison/tables_ru.md) ·
-[Protocol and reproduction commands](research/archive_comparison/README.md)
+GRPO улучшает предварительно обученную SFT-политику, сравнивая награды нескольких
+списков для одного пользователя. При выдаче эта политика обходится без дерева.
+В завершённых пилотах награда вычисляется по логам; совместное обучение GRPO
+в нейросетевом симуляторе остаётся следующей задачей. Компоненты проверены
+отдельными экспериментальными сериями.
 
-Actual execution of the supplied archive, plus a matched comparison with the
-article-formula implementation on ML-1M, KuaiRec, full public YAMBDA listens and
-the authorized VK approximations. The matched track shares training factors,
-histories, targets and users across methods; archive-native runs are reported
-separately. The target remains arXiv:2607.02115v2, with unresolved author settings
-explicitly distinguished from our choices. This series evaluates test sets;
-the earlier validation-only study below is separate.
+## С чем сравниваем
 
-## Current study: exact iALS, outcomes and GRPO (December 16, 2026)
+Бейзлайн — простой метод, относительно которого оценивается улучшение.
 
-[Paper-style benchmark report (Russian PDF)](research/paper/benchmark_report_ru.pdf) ·
-[Markdown version](research/paper/benchmark_report_ru.md)
+| Метод | Как получает рекомендации |
+|---|---|
+| Популярность | Сортирует объекты по частоте в обучающих данных |
+| Норма объекта | Сортирует по длине обученного вектора объекта; не использует профиль пользователя |
+| iALS: dot / cosine | Ранжирует по текущему профилю: скалярное произведение / сходство направлений векторов |
+| Plan-1 | Независимо воображает принятие каждого объекта и оценивает результат одного перехода |
+| Жадный выбор | Выбирает лучший следующий объект, обновляет профиль и повторяет |
+| MCTS | Сравнивает несколько продолжений в дереве; недостающие позиции достраивает жадно |
+| SFT | Обучается на наблюдавшихся выборах из логов; дополнительный SFT служит контролем продолжения обучения |
+| REINFORCE | Улучшает SFT по награде Recall; сравнивается с GRPO в отдельном пилоте |
 
-[Interim validation report](research/report/findings.md) ·
-[230-cell registry](research/registry.tsv) · [Reproduction commands](research/report/reproduce.md)
+## Данные и протоколы
 
-[Expanded validation batch: plan and monitoring](research/STAGE2.md) — H14 stopped;
-All 18 new runs completed and passed verification on December 16, 2026.
-[Expanded validation results](research/report/stage2/findings.md).
+**Основная test-серия:** ML-1M, KuaiRec, YAMBDA, VK_UP и VK_IP; три инициализации
+факторов, до 2000 пользователей в полном сравнении и общие 500 пользователей
+для сравнения поиска. Настройки выбирались по validation.
 
-[Direct tree/GRPO comparison](research/TREE_GRPO_COMPARISON.md) uses the same
-policy validation cohorts and appears in tables 15/16 of the benchmark report.
+- **LLN:** последние пять событий каждого пользователя отложены на test.
+- **GTS:** общие временные границы train / validation / test.
 
-Completed 30 fixed-factor confidence runs across five dataset labels, LLN/GTS and
-three seeds, plus response/hybrid/neural-world, GRPO-LIST and outcome/MCTS pilots.
-YAMBDA is a public pilot subset and VK slices are explicitly approximate. Test
-evaluation remains unopened; the report preserves negative and uncertain results.
-New implementations are under `src/mf_mdp/study` and `experiments/study`.
+В сравнении формул факторы объектов фиксированы: меняется расчёт профиля
+и его обновление, а не отдельно обученная модель для каждого confidence.
+Архив авторов тоже обучает факторы через iALS, но рассчитывает пользовательский
+профиль только по положительной истории.
 
-## Scientific Studio article
+**Модели среды и GRPO:** более ранние validation-пилоты с другими порогами,
+периодами и наборами кандидатов. Их абсолютные метрики не сравниваются с test-серией.
+Основная серия использует официальные VK-срезы; в ранних пилотах были приближения.
+У VK точное время события внутри недели недоступно — используется порядок строк.
+Детали подготовки и ограничений зафиксированы в [протоколе](research/als_vs_ials/PROTOCOL.md).
 
-[Read the version 3.1 article (PDF)](paper/article.pdf) · [LaTeX source](paper/article.tex) ·
-[41-source literature review](paper/literature_review.csv) · [Submission checklist](paper/SUBMISSION_CHECKLIST.txt)
+## Основные результаты
 
-Prepared for December 10, 2026 using the official ICLR 2026 template without a running
-header. The article has 9 main-text pages, 3 reference pages, and 8 appendix pages.
+### Планирование на одинаковых кандидатах
 
-Version 3.1 adds three vector illustrations: the policy loop, retrieval versus replay
-contrasts, and an explanatory state-aliasing example. There are six figures in total,
-four in the main text. The 41 cited sources and scientific conclusions are retained.
+GTS / test, **nDCG@10 ↑**. Внутри каждой строки совпадают 500 пользователей,
+профили стандартного iALS, факторы и пул не более 150 объектов.
+Показано среднее по трём инициализациям. Cosine ранжирует без изменения профиля;
+жадный метод и дерево используют одну награду.
 
-## Research question and evidence
+| Датасет | Без поиска: cosine | Жадный выбор | Дерево: MCTS |
+|---|---:|---:|---:|
+| ML-1M | 0,09115 | 0,08489 | 0,07944 |
+| KuaiRec | 0,00548 | 0,00433 | 0,00401 |
+| YAMBDA | 0,05422 | 0,05389 | 0,05408 |
+| VK_UP | 0,00426 | 0,00306 | 0,00278 |
+| VK_IP | 0,00200 | 0,00194 | 0,00206 |
 
-When do better predictive models, state updates, and additional search improve
-recommendation decisions? The article separates retrieval accuracy, response
-prediction, mean fixed-outcome replay reward, and true simulator return.
+В этой серии среднее MCTS ниже cosine на четырёх из пяти датасетов.
+В LLN есть локальное улучшение относительно жадного выбора на KuaiRec,
+но обычный cosine выше обоих методов. Выигрыш MCTS над простым методом,
+выбранным по validation, не подтверждён ни в одном из десяти условий.
 
-![Matched cluster-policy comparisons](paper/cluster_v3.png)
+Бюджет MCTS — 256 симуляций. В среднем по серии около 4 позиций списка
+получены из дерева, остальные достроены жадно. Сравнения с популярностью,
+нормой объекта, dot и Plan-1 представлены в [полных таблицах](research/als_vs_ials/tables_ru.md)
+и на слайдах 8–13 презентации.
 
-The updated synthesis uses completed H11–H13 evidence and audits the H14 draft:
+### Профиль, реакция и обученная политика
 
-| Experiment | Finding | Evidence scope |
-|---|---|---|
-| MovieLens reproduction | Static dot-product recall is close; static nDCG and the reported planning gains are not reproduced under our choices | Historical report |
-| KuaiRec recency | Next-positive Recall@10 +.0294, but mean replay reward -.0884 | Completed H6 report |
-| KuaiRec updates and search | Updated greedy gains +.0070 under LLN; extra item-level search contributes little in the tested replay | Completed H11/H12 reports |
-| Cluster planning | LLN K=50 MCTS minus cluster-static +.01704; still -.16285 below item-static on matched users | Independently recomputed from saved per-user outputs |
-| Catalog scale | Average leverage follows the analytic bound; observed return differences do not establish a universal monotone law | Ten saved scale cells recomputed |
-| H14 representations | Factor consistency, time-unit, test-selection, and bootstrap defects prevent confirmatory interpretation | Source audit and reproduced invariant failure |
-| Controlled Env-S | Stochastic minus optimistic return +.122, 95% CI [.115, .129] | Verified rerun |
-| MF skips / budget scheduler | No demonstrated identity advantage over valid negative evidence; scheduler gain inconclusive with greater latency | Previously verified saved runs |
+| Проверка | Полученный результат |
+|---|---|
+| Старый профиль → точный iALS | Эффект зависит от датасета и протокола; универсального улучшения нет |
+| Порядок истории в модели реакции | На KuaiRec GTS validation LogLoss снижается с 0,5274 до 0,5233 относительно истории без порядка; меньше — лучше |
+| Учёт принятия и пропуска | Улучшение готового списка пока не подтверждено |
+| GRPO после SFT | В GTS validation nDCG растёт с 0,08238 до 0,09432 на ML-1M и с 0,39525 до 0,40452 на KuaiRec; на ML-1M обычный dot остаётся сильнее |
 
-Replay assumes outcomes stay fixed under a different recommendation order. These
-results do not establish causal gains for real users. The leverage bound d/N is a
-catalog average, not a bound for every selected action.
+**Итог:** улучшения отдельных компонентов измерены, но устойчивый выигрыш
+полного списка от планирования и точное воспроизведение выигрыша исходной
+статьи пока не подтверждены.
 
-## Revisions and build
+Test-периоды ранее исследовались; доверительные интервалы имеют
+исследовательский характер и не скорректированы за множество сравнений.
+Бюджеты обучения GRPO и REINFORCE различаются. Оценка по логам не устанавливает
+причинный эффект на реальных пользователях.
 
-The working branch remains H9 at `b2dca0e`. Newly fetched evidence is inspected from
-`origin/h13/leverage-restoration` (`cdc7992`) and
-`origin/h14/representation-sufficiency` (`3d11423`), without switching or merging.
-See [the manuscript guide](paper/ARTICLE.md) and [the new evidence audit](paper/NEW_EVIDENCE_AUDIT.txt).
+## Воспроизводимость
+
+Последняя серия включает 10 validation- и 30 test-прогонов. Независимая проверка
+пересчитала **5 469 331** выдачу; сохранены [результат проверки](research/als_vs_ials/verification.json),
+[происхождение данных и запусков](research/als_vs_ials/provenance.json),
+[CSV метрик](research/als_vs_ials/aggregate.csv) и [парных сравнений](research/als_vs_ials/paired.csv).
+
+Проверка формул на CPU, без загрузки датасетов (Python 3.11+):
 
 ```bash
-bash paper/build.sh
-.venv/bin/python paper/check_article.py
-.venv/bin/python paper/make_artifacts_v3.py
+git clone --branch h9/self-loop-transitions https://github.com/arinaromashkina/planning_over_MF_MDP.git
+cd planning_over_MF_MDP
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -e '.[dev]'
+PYTHONPATH=src .venv/bin/python -m pytest -q \
+  experiments/als_vs_ials/test_formulas.py tests/test_study_ials.py
 ```
 
-The PDF build needs Tectonic or latexmk and uses bundled figures. No raw dataset is
-needed. `verify_new_evidence.py` recomputes the new comparisons when the ignored input
-snapshots/downloads are present; `make_artifacts_v3.py` renders portable summaries.
-The earlier `make_artifacts.py` retains MF and scheduler evidence verification.
+[Полный запуск экспериментов](research/als_vs_ials/README.md) требует подготовленных
+данных и факторов. Сырые данные, веса и индивидуальные предсказания исключены
+из Git. Готовые отчёты и презентация доступны непосредственно в репозитории;
+[инструкция сборки презентации](final_presentation/README.md#пересборка)
+описывает проверенное окружение macOS с Arial.
 
-The current working-tree suite has 107 passing tests. The inspected H13 snapshot has
-119 passing tests and one skip; H14 has 13 passing tests and one skip. Existing tests
-did not detect the new H14 scoring defect. No experiment was relaunched for article v3.
+## Где искать код
 
-## Repository layout
+| Каталог | Назначение |
+|---|---|
+| [final_presentation/](final_presentation/) | Финальные PDF/PPTX, заметки к выступлению, исходники и проверка слайдов |
+| [src/mf_mdp/](src/mf_mdp/) | Матричная факторизация, состояния, планировщики и метрики |
+| [src/mf_mdp/study/](src/mf_mdp/study/) | Точные переходы, модели среды и политики |
+| [experiments/als_vs_ials/](experiments/als_vs_ials/) | Последнее сравнение формул и поиска, независимый аудит |
+| [experiments/study/](experiments/study/) | Эксперименты с outcome, моделями среды и GRPO |
+| [research/](research/) | Протоколы, проверенные таблицы и отчёты экспериментальных серий |
+| [docs/](docs/) | Исследовательские решения и документация |
+| [paper/](paper/ARTICLE.md) | Более ранняя статья курса; не заменяет финальную test-серию |
 
-```
-src/mf_mdp/       Models, transitions, environments, planners, evaluation
-experiments/     Research runners available on the current branch
-docs/            Protocols, assumptions, results, and execution records
-paper/           Version 3 manuscript, bibliography, figures, summaries, checks
-studio/          Earlier presentation materials; not updated for article v3
-outputs/         Local run artifacts and immutable inspection copies (git-ignored)
-```
+История предыдущих этапов и их отчёты сохранены в
+[исследовательской хронологии](docs/RESEARCH_HISTORY.md).
 
-## Documentation
+## Исходная работа
 
-- [H9_MF_EXECUTION.md](docs/H9_MF_EXECUTION.md) — **H9 MF results**: no demonstrated self-loop advantage over valid negative evidence; [Env-S results](docs/H9_EXECUTION.md)
-- [H10_BUDGET_ADAPTIVE_MCTS.md](docs/H10_BUDGET_ADAPTIVE_MCTS.md) — multi-budget learned MCTS scheduler protocol; [results](docs/H10_EXECUTION.md): inconclusive return gain, higher scheduling overhead
-- [paper/ARTICLE.md](paper/ARTICLE.md) — **version 3.1 manuscript guide** (current PDF, source, evidence, and build instructions) with [references.bib](paper/references.bib)
-- [RESEARCH_PLAN.md](docs/RESEARCH_PLAN.md) — research questions and phase map
-- [REPRODUCTION.md](docs/REPRODUCTION.md) — reproduction protocol and verdict
-- [PLANNING_DIAGNOSTICS.md](docs/PLANNING_DIAGNOSTICS.md) — leverage/alignment analysis (+ audit addendum)
-- [PHASE4_RESULTS.md](docs/PHASE4_RESULTS.md) — reward/value model experiments
-- [PHASE5_HYPOTHESES.md](docs/PHASE5_HYPOTHESES.md) / [PHASE5_EXPERIMENT_PLAN.md](docs/PHASE5_EXPERIMENT_PLAN.md) — frozen protocol
-- [PHASE5_RESULTS.md](docs/PHASE5_RESULTS.md) — **Phase 5 results** (gates A–E, H1–H3)
-- [LITERATURE_REVIEW_PHASE5.md](docs/LITERATURE_REVIEW_PHASE5.md) — comparison table
-- [STUDIO.md](docs/STUDIO.md) — course alignment (RU), experiment goal
-- [EXPERIMENT_LOG.md](docs/EXPERIMENT_LOG.md) — every run with metrics
-
-## Status notes
-
-- MF hyperparameters of the starting paper are unreported; ours are validation-selected
-  and documented in [DECISIONS.md](docs/DECISIONS.md).
-- `V_logging` (logging-policy value) is never `V_target`; labeling contracts in
-  [PHASE4_DESIGN.md](docs/PHASE4_DESIGN.md).
-- KuaiRand-1K and MovieLens data are git-ignored (public datasets; see
-  [DATASETS.md](docs/DATASETS.md)).
+Mikhail Trapeznikov, Maksim Utushkin. *Planning over Matrix-Factorization MDPs
+for Candidate Generation*. KDD CJ Workshop, 2026.
+[arXiv:2607.02115v2](https://arxiv.org/abs/2607.02115v2).
+Неуказанные авторские настройки и принятые допущения описаны в
+[протоколе воспроизведения](research/als_vs_ials/README.md#search-and-reproducibility-limits).

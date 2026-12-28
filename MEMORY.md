@@ -1,3 +1,20 @@
+## Repository overview prepared for the defense — 2026-12-28
+
+Root README.md now leads with the final presentation, author/supervisors/course,
+problem and objective, method, baseline definitions, scope of each experimental
+series and verified results. The old chronological README is preserved in
+docs/RESEARCH_HISTORY.md with repaired relative links and an explicit historical
+status notice. Do not revive its obsolete "current study" or unopened-test claims.
+
+README's GTS search table uses the same 500-user, three-seed records as the
+presentation. Fifteen benchmark values and six pilot values checked against
+CSV/JSON; 80 local links checked for existence, Git inclusion and anchors.
+The documented CPU formula check passes: 25 tests. No research jobs launched.
+The presentation remains at 16 slides. Defense materials are on
+h9/self-loop-transitions; default-branch metadata still points to main. Give
+the direct GitHub tree link for this branch when showing the repository.
+User explicitly requested committing and pushing these documentation changes.
+
 ## Result tables explained and separated — 2026-12-28
 
 Owner found slide 8 unclear and explicitly prefers more result slides with
