@@ -1,6 +1,7 @@
 """Verify the short defense and its separate supplementary documents."""
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
 import re
@@ -28,8 +29,10 @@ def verify_bundle(basename: str, spec_name: str, covered: set[int], out: Path) -
     assert len(spec) == len(presentation.slides) == len(pdf)
     assert presentation.core_properties.author == "Ромашкина Арина"
     editable_tables = editable_text_boxes = equation_images = source_images = words = 0
+    per_slide_words = []
     pdf_texts = []
     for definition, slide, page in zip(spec, presentation.slides, pdf):
+        words_before = words
         slide_number = definition["number"]
         expected = []
         source_image_hashes = []
@@ -48,6 +51,7 @@ def verify_bundle(basename: str, spec_name: str, covered: set[int], out: Path) -
                 words += len(element["text"].split())
             elif element["type"] == "table":
                 words += len(" ".join(element["headers"]+sum(element["rows"],[])).split())
+        per_slide_words.append(words-words_before)
         missing = {c for c in set("".join(expected)) if ord(c)>32 and ord(c) not in covered}
         assert not missing, (basename, slide_number, missing)
         actual, embedded_hashes = [], []
@@ -90,7 +94,7 @@ def verify_bundle(basename: str, spec_name: str, covered: set[int], out: Path) -
         sheet.save(out/f"contact_{start//9+1}.png")
     (out/"extracted_text.txt").write_text("\n\n".join(pdf_texts))
     if basename == "final_research":
-        assert len(spec)==11 and all(not s["appendix"] for s in spec)
+        assert len(spec)==16 and all(not s["appendix"] for s in spec)
         assert [s["title"] for s in spec[1:5]] == [
             "Проблема","Цель исследования","Постановка задачи","Описание метода"]
         assert not any("Гипотеза:" in e.get("text","") for s in spec for e in s["elements"])
@@ -99,30 +103,66 @@ def verify_bundle(basename: str, spec_name: str, covered: set[int], out: Path) -
             assert compact(phrase) in title, phrase
         assert source_images==1
         assert "Trapeznikov" in pdf_texts[4] and "Utushkin" in pdf_texts[4]
-        assert words <= 450, words
+        assert [s["title"] for s in spec[7:13]] == [
+            "Бейзлайны: рекомендации без планирования", "Обычные методы: результаты",
+            "ALS и iALS: меняем только профиль", "Как сравниваем способы планирования",
+            "Результаты планирования: GTS", "Результаты планирования: LLN"]
+        assert words <= 1000 and max(per_slide_words) <= 110, (words, per_slide_words)
+        verify_benchmark_tables(spec)
     else:
         assert len(spec)==19 and all(s["appendix"] for s in spec)
     return dict(slides=len(spec), body_words_including_tables=words,
+                max_words_on_one_slide=max(per_slide_words),
                 editable_tables=editable_tables,editable_text_boxes=editable_text_boxes,
                 equation_images=equation_images,source_images=source_images)
+
+
+def verify_benchmark_tables(spec: list[dict]) -> None:
+    """Check that displayed comparisons use the same cohort and correct CSV methods."""
+    with (ROOT/"research/als_vs_ials/aggregate.csv").open() as handle:
+        records = list(csv.DictReader(handle))
+    index = {(r["condition"], r["cohort"], r["method"]): r for r in records}
+    datasets = ["ML-1M", "KuaiRec", "YAMBDA", "VK_UP", "VK_IP"]
+    comparisons = [
+        ("Обычные методы: результаты", "GTS",
+         ["popularity", "item_norm", "fixed:C3:full:dot", "fixed:C3:full:cos"]),
+        ("ALS и iALS: меняем только профиль", "GTS",
+         ["fixed:A0:full:dot", "fixed:C3:full:dot", "fixed:C3-bin:full:dot"]),
+        *[("Результаты планирования: "+protocol, protocol,
+           ["fixed:C3:pool:"+m for m in ["cos", "plan1", "greedy", "mcts"]])
+          for protocol in ["GTS", "LLN"]],
+    ]
+    for title, protocol, methods in comparisons:
+        definition = next(s for s in spec if s["title"] == title)
+        table, = [e for e in definition["elements"] if e["type"] == "table"]
+        assert [r[0] for r in table["rows"]] == datasets
+        for displayed, ds in zip(table["rows"], datasets):
+            expected = []
+            for method in methods:
+                source = index[ds+"_"+protocol, "search", method]
+                assert int(source["n_users"]) == 500 and int(source["n_seeds"]) == 3
+                expected.append(f"{float(source['ndcg']):.5f}".replace(".", ","))
+            assert displayed[1:] == expected, (title, ds, displayed, expected)
 
 
 def main() -> None:
     sources=json.loads((HERE/"source_manifest.json").read_text())
     for path,digest in sources["sources"].items():
         assert hashlib.sha256((ROOT/path).read_bytes()).hexdigest()==digest,path
-    assert sources["planned_duration_seconds"]==745
+    assert sources["planned_duration_seconds"]==885
     font=TTFont("/System/Library/Fonts/Supplemental/Arial.ttf")
     covered=set().union(*(set(table.cmap) for table in font["cmap"].tables))
     out=ROOT/"outputs/final_presentation/qa"
     main_result=verify_bundle("final_research","slides.json",covered,out/"main")
     backup_result=verify_bundle("appendix_research","appendix_research_slides.json",covered,out/"appendix")
     report=dict(passed=True,main=main_result,appendix=backup_result,
-                planned_duration_seconds=745,verified_source_files=len(sources["sources"]),
+                planned_duration_seconds=885,verified_source_files=len(sources["sources"]),
                 pilot_source_hashes_verified=sources["pilot_source_hashes_verified"],
                 checks=["source hashes","PPTX and PDF text against slide specifications",
                         "PPTX shape bounds","PDF glyph bounds","Arial glyph coverage",
-                        "speaker notes on every slide","short main deck and separate appendix",
+                        "speaker notes on every slide","main deck and separate appendix",
+                        "baseline definitions precede result tables",
+                        "75 benchmark values match the common 500-user, three-seed CSV records",
                         "author, supervisors and course on the title slide",
                         "problem, goal, formal task and method precede experiments",
                         "unchanged source figure embedded in PPTX with visible attribution"],

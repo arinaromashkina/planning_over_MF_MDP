@@ -132,39 +132,9 @@ def build_main(new, metric, effect, pilot, fmt, selections):
            42, 386, 876, 24)
     s.text("Серии сравниваются отдельно: подготовка данных различается.", 42, 477, 876, 21)
 
-    s = new("Качество планирования", "Основная серия: GTS / test",
-            "research/als_vs_ials/aggregate.csv, paired.csv, selections.json • search cohort",
-            "Показываем результаты GTS на всех пяти датасетах. Метрика — nDCG "
-            "в первой десятке; в каждом условии одна и та же группа из пятисот "
-            "пользователей и три инициализации факторов. Жадный метод и MCTS "
-            "используют C3, общий пул и одинаковую награду. Лучший простой "
-            "метод выбирался на validation и использует полный разрешённый "
-            "каталог. Это популярность на MovieLens, норма вектора объекта "
-            "на KuaiRec, dot без повторов на YAMBDA и VK_UP, dot архива на "
-            "VK_IP. Дерево не даёт подтверждённого выигрыша над этим контролем. "
-            "В LLN есть локальное улучшение относительно жадного метода на "
-            "KuaiRec, но обычный cosine и сильная статика выше. MCTS ограничен "
-            "256 симуляциями: около четырёх позиций выбираются из дерева, "
-            "остальные достраиваются жадно. Новое состояние без поиска "
-            "улучшает dot в шести из десяти условий; это отдельный эффект, "
-            "подробные таблицы сохранены в приложении. Интервалы исследовательские, "
-            "тестовые периоды уже изучались; полного выигрыша статьи не воспроизвели.", 90)
-    s.text("GTS, nDCG@10 ↑; 500 общих пользователей, 3 инициализации.", 42, 99, 876, 21)
-    rows=[]
-    baseline_names={"popularity":"Популярность", "item_norm":"Длина вектора",
-                    "fixed:C3-bin:full:dot":"dot без повторов", "fixed:A0:full:dot":"dot по истории"}
-    for ds in ["ML-1M","KuaiRec","YAMBDA","VK_UP","VK_IP"]:
-        c=ds+"_GTS"
-        rows.append([ds,baseline_names[selections[c]["best_static"]],fmt(metric(c,selections[c]["best_static"],"search")),
-                     fmt(metric(c,"fixed:C3:pool:greedy","search")),
-                     fmt(metric(c,"fixed:C3:pool:mcts","search"))])
-    s.table(["Датасет","Бейзлайн*","Его nDCG","Жадный","MCTS"],rows,
-            42, 151, [145,245,162,162,162], row_h=39, head_h=47, size=20)
-    s.text("* Выбран по validation из простых методов; использует доступный каталог.\n"
-           "Жадный и MCTS сравниваются в общем пуле кандидатов.",
-           42, 410, 876, 18, ink="gray")
-    s.text("Преимущество MCTS над сильным бейзлайном не подтверждено.",
-           42, 476, 876, 23)
+    from result_slides import build_search_results
+
+    build_search_results(new, metric, fmt)
 
     s = new("Качество модели реакции", "Пилот: KuaiRec / GTS validation",
             "research/paper/tables.json: world, world_effects, outcomes",
@@ -183,12 +153,19 @@ def build_main(new, metric, effect, pilot, fmt, selections):
             "который ещё нужно связать с выигрышем рекомендации.", 75)
     s.text("KuaiRec / GTS validation: 9521 показ, 256 пользователей.\nЦель — просмотр ≥ 80%; меньше LogLoss — лучше.",
            42, 96, 876, 22)
-    s.table(["Модель отклика", "LogLoss, mean ± SD"],
-            [[name,pilot("world",i,2,sd=True)] for i,name in
-             [(0,"Общая частота"),(2,"MLP: профиль и ролик"),(7,"История без порядка"),(6,"GRU: история по порядку")]],
-            95, 179, [490,280],row_h=43,head_h=44,size=23,accents={(3,1):"ink"})
-    s.text("Порядок улучшает прогноз реакции.\nВыигрыш готового списка с outcome пока не подтверждён.",
-           42, 441, 876, 24)
+    response_models = [
+        (0, "Константа", "Одна вероятность для всех показов"),
+        (2, "MLP:\nобычная сеть", "Профиль пользователя и ролик"),
+        (7, "История\nбез порядка", "Профиль, ролик, набор событий"),
+        (6, "GRU:\nсеть с памятью", "Профиль, ролик,\nпоследовательность событий"),
+    ]
+    s.table(["Модель", "Какие признаки использует", "LogLoss ↓"],
+            [[name, inputs, pilot("world", i, 2, sd=True)] for i, name, inputs in response_models],
+            42, 175, [180, 450, 246], row_h=50, head_h=44, size=21,
+            aligns=["left", "left", "center"], accents={(3, 2): "ink"})
+    s.text("Среднее ± SD по 3 инициализациям модели.", 42, 430, 876, 18, ink="gray")
+    s.text("Порядок улучшает прогноз реакции. Учёт принятия / пропуска\nпока не дал подтверждённого улучшения готового списка.",
+           42, 462, 876, 23)
 
     s = new("Обученная политика: GRPO", "Пилот: GTS validation",
             "research/paper/tables.json: grpo, grpo_effects",
@@ -204,17 +181,27 @@ def build_main(new, metric, effect, pilot, fmt, selections):
             "На KuaiRec основная прибавка уже есть у SFT, GRPO добавляет меньший "
             "эффект. Бюджеты GRPO и REINFORCE не уравнены, поэтому это сравнение "
             "полных пайплайнов. Это validation-пилот, не новый итоговый test.", 90)
-    s.text("GTS validation; общие пользователи, цели, факторы и пулы.\nnDCG@10 ↑; ML-1M: 481 пользователь, KuaiRec: 1000.",
-           42, 96, 876, 22)
-    chosen=[(1,"iALS: dot"),(3,"MCTS"),(4,"SFT"),(5,"SFT: больше шагов"),(6,"REINFORCE"),(7,"GRPO")]
-    s.table(["Метод","ML-1M","KuaiRec"],
-            [[name,pilot("grpo",i,2,100),pilot("grpo",i,4,100)] for i,name in chosen],
-            95, 177,[330,220,220],row_h=33,head_h=42,size=22,
-            accents={(0,1):"ink",(5,2):"ink"})
-    s.text("Политики: среднее 3 seed; static/MCTS: один расчёт.\nGRPO и REINFORCE: награда Recall; бюджеты оптимизации различаются.",
-           42, 428, 876, 17, ink="gray")
+    s.text("GTS / validation · nDCG@10 ↑ · ML-1M: 481 пользователь; KuaiRec: 1000.",
+           42, 95, 876, 21)
+    chosen = [
+        (1, "iALS: dot", "Ранжирует по текущему профилю"),
+        (3, "MCTS", "Ищет ветви дерева при выдаче"),
+        (4, "SFT (по логам)", "Учится на наблюдавшихся выборах"),
+        (5, "SFT: ещё 400 шагов", "Продолжает то же обучение по логам"),
+        (6, "REINFORCE", "Улучшает SFT по награде Recall"),
+        (7, "GRPO", "Улучшает SFT по относительной\nнаграде списков внутри группы"),
+    ]
+    s.table(["Метод", "Как получает список", "ML-1M", "KuaiRec"],
+            [[name, mechanism, pilot("grpo", i, 2, 100), pilot("grpo", i, 4, 100)]
+             for i, name, mechanism in chosen],
+            42, 139, [195, 385, 148, 148], row_h=44, head_h=43, size=18,
+            aligns=["left", "left", "center", "center"],
+            accents={(0, 2): "ink", (5, 3): "ink"})
+    s.text("Общие пользователи, факторы и пулы. Политики: 3 инициализации; dot/MCTS: один расчёт.\n"
+           "GRPO / REINFORCE учат Recall — долю найденных целей. Бюджеты обучения различаются.",
+           42, 455, 876, 16, ink="gray")
     s.text("GRPO улучшает SFT; на ML-1M обычный dot остаётся сильнее.",
-           42, 482, 876, 22)
+           42, 495, 876, 21)
 
     s = new("Выводы", "Ответ по основной задаче",
             "research/als_vs_ials/findings_ru.md; research/paper/manuscript_ru.md",

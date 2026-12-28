@@ -1,3 +1,28 @@
+## Result tables explained and separated — 2026-12-28
+
+Owner found slide 8 unclear and explicitly prefers more result slides with
+clear explanations of baselines. Replaced its mixed best-static/greedy/MCTS
+table with six slides: definitions of popularity/norm/dot/cosine; their GTS
+results; history ALS versus two iALS profiles; definitions of Plan-1/greedy/MCTS;
+matched search results separately for GTS and LLN. Result slides now live in
+final_presentation/result_slides.py. All four numerical benchmark tables use
+the same 500-user cohort within each dataset/protocol and three factor seeds.
+Full available catalog and common search pool are explicitly distinguished.
+History repeats are explained separately from duplicate recommendations.
+
+Latest main deck: 16 slides, 14 min 45 sec; separate appendix remains 19 slides.
+Response-model table now names input features; GRPO table explains what SFT,
+extra-SFT and REINFORCE do. Preserve the existing problem-led opening, author,
+supervisors, course and credited paper illustration. Prefer one comparison per
+table and definitions before numbers; an unexplained best-baseline column is
+not enough even if its names appear in footnotes. Validation pilots stay separate.
+
+Rebuilt PDF/PPTX and speaker notes; all main slides visually checked. Automated
+checks passed, including 75 displayed benchmark values against common-cohort
+CSV rows, text/geometry/fonts and source hashes. No research jobs launched.
+KB registry is unconfigured; existing project memory and exact local reports
+provided context. User's archive and presentation examples remain untouched.
+
 ## Short scientific defense with author and paper figure — 2026-12-28
 
 Latest presentation supersedes the versions below: 11 main slides, planned

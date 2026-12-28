@@ -1,22 +1,24 @@
 {
   "passed": true,
   "main": {
-    "slides": 11,
-    "body_words_including_tables": 438,
-    "editable_tables": 4,
-    "editable_text_boxes": 65,
+    "slides": 16,
+    "body_words_including_tables": 902,
+    "max_words_on_one_slide": 106,
+    "editable_tables": 9,
+    "editable_text_boxes": 92,
     "equation_images": 2,
     "source_images": 1
   },
   "appendix": {
     "slides": 19,
     "body_words_including_tables": 1426,
+    "max_words_on_one_slide": 112,
     "editable_tables": 15,
     "editable_text_boxes": 112,
     "equation_images": 5,
     "source_images": 0
   },
-  "planned_duration_seconds": 745,
+  "planned_duration_seconds": 885,
   "verified_source_files": 12,
   "pilot_source_hashes_verified": 30,
   "checks": [
@@ -26,19 +28,21 @@
     "PDF glyph bounds",
     "Arial glyph coverage",
     "speaker notes on every slide",
-    "short main deck and separate appendix",
+    "main deck and separate appendix",
+    "baseline definitions precede result tables",
+    "75 benchmark values match the common 500-user, three-seed CSV records",
     "author, supervisors and course on the title slide",
     "problem, goal, formal task and method precede experiments",
     "unchanged source figure embedded in PPTX with visible attribution"
   ],
   "rendering_limit": "PDF uses ReportLab; native PowerPoint/Keynote visual rendering was not available.",
   "artifact_sha256": {
-    "final_research.pptx": "fece8886f3d254f41027566f9f05dca5c3ee667012a97f6683536c8ba64ef701",
-    "final_research.pdf": "0bbea6b43bc003b48442cf62222112ef43d43a5da158a92c7228ac0b611f8d8d",
-    "speaker_notes_ru.md": "25bb50ea1b3f7a197b9b76e8c34f3976d88e888e74a767146ccd79d4f325aa16",
-    "slides.json": "1963d0c7032e9761b18ff6d0e3f8a8a608bbe013f7a37067f642e377101279cb",
-    "appendix_research.pptx": "fbe8240713ff38fb253044baf988fd66ac96ae90cac314b96639841cdacf8bd9",
-    "appendix_research.pdf": "0dcb1596e89800cd475c2c6acdab450bb4f7fa66dd979d45ad8a76f96bb1a607",
+    "final_research.pptx": "3638b3be1dbf3a3f3c60b01d731c9d8cb95cb09d24c9ceae10b5a3cc2b740c7b",
+    "final_research.pdf": "45fc0a455813c21cbc7fbb327d05f4d9c394d148ebbca11154ac091e41deeed1",
+    "speaker_notes_ru.md": "5444570470ee4ce9acef94b34e1ab8065a82124bd9e567238e08f3a151ace177",
+    "slides.json": "e8a5b29a73499c1a1043c4316ecbc2c034d0ac1b4ae95ad0290e347599bfd382",
+    "appendix_research.pptx": "4b992a4adcdd37f69ab30326aae8963041ae4dc367a877a47b8cfac01510a8c6",
+    "appendix_research.pdf": "cab9469c859b45a7f8fda22c4cd069df94dc712395b67e966b23c9f87bff56d5",
     "appendix_research_notes_ru.md": "199d876ee308cacda654857ba3a0c348daaac0bf4f7a24712603907ba2800bf0",
     "appendix_research_slides.json": "40659b82a6dd3f044067c28596aa1808710927227d65b32ba27216058b28778d"
   }
