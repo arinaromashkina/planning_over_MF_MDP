@@ -1,3 +1,32 @@
+## Defense narrative corrected after repeated feedback — 2026-12-28
+
+User rejected v2's framing: "сначала надо сформулировать проблему ... в чем
+проблема и зачем мы это решаем ... затем нужно цель постановку задачи описание
+метода ... не надо много гипотез фокусируйся на главном". Repro: open the deck
+at commit d873683; it starts with a combined goal/problem slide, a task inventory,
+then labels six experiments as separate hypotheses. Expected: one motivated
+research problem followed by goal, formal task and method. The previous visual
+simplification had left that content problem unresolved.
+
+Current deck has14main slides (13min20s),18backup slides. Slides2–5 are explicitly
+Problem → Goal → Formal task → Method; the verifier checks this ordering and
+absence of per-experiment "Гипотеза:" blocks. Core motivation: recommendation
+feedback changes available preference information, but original MF-MDP assumes
+every selected item is accepted. Goal: develop/evaluate planning with possible
+acceptance/skipping and a consistent iALS update. Formula, response model and
+GRPO are parts of this question, not independent research themes. Analytic
+outcome implementation updates profile on acceptance and keeps it on skip;
+selected items are excluded either way. Exact implementation checked against
+research/paper/manuscript_ru.md. Do not imply GRPO-SIM or a combined end-to-end
+test has completed: components were evaluated separately.
+
+All32 PDF pages rendered; PPTX/PDF texts, bounds, glyphs, source hashes and notes
+verified. Clear prose formulation: final_presentation/research_story_ru.md.
+Detailed confidence/world-model/outcome tables moved to backup. Keep future
+defenses problem-led; fewer hypothesis labels alone do not repair missing
+motivation. This local project-memory entry records the reproducible artifact
+bug; no external feedback was sent and no research experiments were launched.
+
 ## Presentation revised to match academic examples — 2026-12-28
 
 Owner found v1 vague and visually scattered; explicitly requested closer adherence

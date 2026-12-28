@@ -12,8 +12,8 @@
     "research/als_vs_ials/execution_notes.json": "7393340fc40c96120ca26b138ffc7b0f0c30d9f826866107832b49da2c2a3c4b"
   },
   "pilot_source_hashes_verified": 30,
-  "main_slides": 16,
-  "appendix_slides": 15,
+  "main_slides": 14,
+  "appendix_slides": 18,
   "planned_duration_seconds": 800,
   "metric_units": "Ranking metrics in fractions unless explicitly labeled percentage points",
   "used_records": [
@@ -412,69 +412,6 @@
     },
     {
       "source": "tables.json",
-      "table": "outcomes",
-      "row": 0,
-      "column": 1,
-      "raw": "1.980 ± 0.282"
-    },
-    {
-      "source": "tables.json",
-      "table": "outcomes",
-      "row": 0,
-      "column": 2,
-      "raw": "29.423 ± 4.855"
-    },
-    {
-      "source": "tables.json",
-      "table": "outcomes",
-      "row": 1,
-      "column": 1,
-      "raw": "1.982 ± 0.280"
-    },
-    {
-      "source": "tables.json",
-      "table": "outcomes",
-      "row": 1,
-      "column": 2,
-      "raw": "29.453 ± 4.817"
-    },
-    {
-      "source": "tables.json",
-      "table": "outcomes",
-      "row": 2,
-      "column": 1,
-      "raw": "1.978 ± 0.254"
-    },
-    {
-      "source": "tables.json",
-      "table": "outcomes",
-      "row": 2,
-      "column": 2,
-      "raw": "29.399 ± 4.669"
-    },
-    {
-      "source": "tables.json",
-      "table": "dynamics",
-      "row": 0,
-      "column": 2,
-      "raw": "0.6727 ± 0.0267"
-    },
-    {
-      "source": "tables.json",
-      "table": "dynamics",
-      "row": 1,
-      "column": 2,
-      "raw": "0.5864 ± 0.0108"
-    },
-    {
-      "source": "tables.json",
-      "table": "dynamics",
-      "row": 2,
-      "column": 2,
-      "raw": "0.6709 ± 0.0144"
-    },
-    {
-      "source": "tables.json",
       "table": "grpo",
       "row": 1,
       "column": 2,
@@ -556,6 +493,48 @@
       "row": 7,
       "column": 4,
       "raw": "40.452 ± 1.005"
+    },
+    {
+      "source": "tables.json",
+      "table": "outcomes",
+      "row": 0,
+      "column": 1,
+      "raw": "1.980 ± 0.282"
+    },
+    {
+      "source": "tables.json",
+      "table": "outcomes",
+      "row": 0,
+      "column": 2,
+      "raw": "29.423 ± 4.855"
+    },
+    {
+      "source": "tables.json",
+      "table": "outcomes",
+      "row": 1,
+      "column": 1,
+      "raw": "1.982 ± 0.280"
+    },
+    {
+      "source": "tables.json",
+      "table": "outcomes",
+      "row": 1,
+      "column": 2,
+      "raw": "29.453 ± 4.817"
+    },
+    {
+      "source": "tables.json",
+      "table": "outcomes",
+      "row": 2,
+      "column": 1,
+      "raw": "1.978 ± 0.254"
+    },
+    {
+      "source": "tables.json",
+      "table": "outcomes",
+      "row": 2,
+      "column": 2,
+      "raw": "29.399 ± 4.669"
     },
     {
       "source": "aggregate.csv",

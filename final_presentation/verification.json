@@ -1,14 +1,14 @@
 {
   "passed": true,
-  "slide_count": 31,
-  "main_slides": 16,
-  "appendix_slides": 15,
+  "slide_count": 32,
+  "main_slides": 14,
+  "appendix_slides": 18,
   "planned_duration_seconds": 800,
   "verified_source_files": 9,
   "pilot_source_hashes_verified": 30,
-  "editable_tables": 20,
-  "editable_text_boxes": 190,
-  "equation_images": 8,
+  "editable_tables": 19,
+  "editable_text_boxes": 200,
+  "equation_images": 10,
   "checks": [
     "source hashes",
     "native PPTX and PDF text against slide specification",
@@ -16,13 +16,15 @@
     "PDF glyph bounds",
     "Arial glyph coverage",
     "speaker notes on every slide",
-    "slide counts and timing"
+    "slide counts and timing",
+    "problem, goal, formal task and method precede experiments",
+    "no per-experiment hypothesis blocks in the main narrative"
   ],
   "rendering_limit": "PDF uses ReportLab; native PowerPoint/Keynote visual rendering was not available.",
   "artifact_sha256": {
-    "final_research.pptx": "46dd0e974b272c1bc254b052155c54e9ac64b255335a776180daa531dacca56b",
-    "final_research.pdf": "18e24316bcc8b7bf3b85d532b3cdfc65453d54f915fec8f68970ea8b7890d158",
-    "speaker_notes_ru.md": "8c76b11ab03bd767dfab049d14676be00df5db534a02626d57e2b32d3828d3cd",
-    "slides.json": "fb51df0aa91e39d1fc4a43b04f59c3c921faf4197c6f4f804a8e1d55c891f94a"
+    "final_research.pptx": "c13e01c6639204adbe263b3d407b05c28457e2e7d348baa4a4950fca20351478",
+    "final_research.pdf": "68d669b355288a6c3833d0bb19ab0237f25f46bec808eb91231f2614dfec2ca2",
+    "speaker_notes_ru.md": "ad5481a97cf3d1d5c6cf70bc4bf9009ac10359ccd668bc7d9d35e8cfddedb8b3",
+    "slides.json": "1880ee7d9f0459438892b88a917512b6ecbc2c47b1fc1fbf5f79dc88c4c64899"
   }
 }

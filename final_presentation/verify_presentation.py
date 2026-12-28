@@ -29,8 +29,12 @@ def main() -> None:
     presentation = Presentation(HERE/"final_research.pptx")
     pdf = pymupdf.open(HERE/"final_research.pdf")
     assert len(spec) == len(presentation.slides) == len(pdf)
-    assert sum(not s["appendix"] for s in spec) == 16
+    assert sum(not s["appendix"] for s in spec) == 14
     assert sources["planned_duration_seconds"] == 800
+    main = [s for s in spec if not s["appendix"]]
+    assert [s["title"] for s in main[1:5]] == [
+        "Проблема", "Цель исследования", "Постановка задачи", "Описание метода"]
+    assert not any("Гипотеза:" in e.get("text", "") for s in main for e in s["elements"])
     # Font used on this Mac; catches unsupported superscripts before delivery.
     font = TTFont("/System/Library/Fonts/Supplemental/Arial.ttf")
     covered = set().union(*(set(table.cmap) for table in font["cmap"].tables))
@@ -89,15 +93,17 @@ def main() -> None:
         sheet.save(out/f"contact_{start//9+1}.png")
     (out/"extracted_text.txt").write_text("\n\n".join(pdf_texts))
     report = dict(
-        passed=True, slide_count=len(spec), main_slides=16,
-        appendix_slides=len(spec)-16, planned_duration_seconds=800,
+        passed=True, slide_count=len(spec), main_slides=14,
+        appendix_slides=len(spec)-14, planned_duration_seconds=800,
         verified_source_files=len(sources["sources"]),
         pilot_source_hashes_verified=sources["pilot_source_hashes_verified"],
         editable_tables=editable_tables, editable_text_boxes=editable_text_boxes,
         equation_images=equation_images,
         checks=["source hashes", "native PPTX and PDF text against slide specification",
                 "PPTX shape bounds", "PDF glyph bounds", "Arial glyph coverage",
-                "speaker notes on every slide", "slide counts and timing"],
+                "speaker notes on every slide", "slide counts and timing",
+                "problem, goal, formal task and method precede experiments",
+                "no per-experiment hypothesis blocks in the main narrative"],
         rendering_limit="PDF uses ReportLab; native PowerPoint/Keynote visual rendering was not available.",
         artifact_sha256={name: hashlib.sha256((HERE/name).read_bytes()).hexdigest()
                          for name in ["final_research.pptx", "final_research.pdf",
