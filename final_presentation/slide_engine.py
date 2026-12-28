@@ -28,7 +28,7 @@ from reportlab.pdfgen import canvas
 
 W, H = 960.0, 540.0
 COLORS = dict(
-    ink="#171717", blue="#426FC2", navy="#244576", orange="#E87916",
+    ink="#171717", blue="#2C4E78", navy="#244576", orange="#2C4E78",
     teal="#167B73", red="#A94F59", gray="#626262", muted="#F2F2F2",
     line="#B7B7B7", white="#FFFFFF", pale_orange="#FCF2E9",
     pale_teal="#EAF5F2", pale_red="#FAEDEF",
@@ -135,6 +135,11 @@ class Slide:
     def equation(self, latex: str, x: float, y: float, w: float, h: float,
                  size: float = 28) -> None:
         self.elements.append(dict(type="equation", latex=latex, x=x, y=y, w=w, h=h, size=size))
+
+    def picture(self, path: str, x: float, y: float, w: float, h: float) -> None:
+        """Place an unchanged extracted source figure; path is relative to the project."""
+        assert (ROOT/path).is_file(), path
+        self.elements.append(dict(type="picture", path=path, x=x, y=y, w=w, h=h))
 
     def table(self, headers: list[str], rows: list[list[str]], x: float, y: float,
               widths: list[float], row_h: float = 34, head_h: float = 42,
@@ -258,20 +263,23 @@ def render(slides: list[Slide], output: Path, basename: str = "final_research") 
     presentation.core_properties.title = "Планирование рекомендаций на основе iALS"
     presentation.core_properties.subject = "Согласованные переходы, модели среды и offline GRPO"
     presentation.core_properties.language = "ru-RU"
+    presentation.core_properties.author = "Ромашкина Арина"
     pdf = canvas.Canvas(str(output/(basename+".pdf")), pagesize=(W,H))
     pdf.setTitle(presentation.core_properties.title)
     pdf.setSubject(presentation.core_properties.subject)
-    notes = ["# Сценарий научной защиты", "",
-             f"Основной рассказ: {main_count} слайдов; плановый тайминг "
-             f"{sum(s.seconds for s in slides if not s.appendix)//60} мин "
-             f"{sum(s.seconds for s in slides if not s.appendix)%60} с.",
+    pdf.setAuthor("Ромашкина Арина")
+    timing = (f"Основной рассказ: {main_count} слайдов; плановый тайминг "
+              f"{sum(s.seconds for s in slides if not s.appendix)//60} мин "
+              f"{sum(s.seconds for s in slides if not s.appendix)%60} с.") if main_count else (
+              f"Дополнительные материалы: {len(slides)} слайдов для ответов на вопросы.")
+    notes = ["# Сценарий научной защиты" if main_count else "# Заметки к приложению", "", timing,
              "Приложение предназначено для вопросов; его не нужно читать подряд.", ""]
     manifests = []
     appendix_index = 0
     for index, content in enumerate(slides, 1):
         slide = presentation.slides.add_slide(presentation.slide_layouts[6])
         elements = list(content.elements)
-        if index != 1:
+        if index != 1 or content.appendix:
             header = Slide("")
             header.rect(0,0,W,61,"muted")
             header.text(content.title,28,17,904,30,False,"blue",max_h=42)
@@ -321,8 +329,8 @@ def render(slides: list[Slide], output: Path, basename: str = "final_research") 
                 p=pdf.beginPath();p.moveTo(points[0][0],H-points[0][1])
                 for x,y in points[1:]:p.lineTo(x,H-y)
                 p.close();pdf.setFillColor(HexColor(el["fill"]));pdf.drawPath(p,stroke=0,fill=1)
-            elif kind=="equation":
-                path=equation_image(el,assets)
+            elif kind in ("equation", "picture"):
+                path=equation_image(el,assets) if kind=="equation" else ROOT/el["path"]
                 width,height=Image.open(path).size
                 scale=min(el["w"]/width,el["h"]/height)
                 ww,hh=width*scale,height*scale
@@ -379,5 +387,7 @@ def render(slides: list[Slide], output: Path, basename: str = "final_research") 
         pdf.showPage()
     pdf.save()
     presentation.save(output/(basename+".pptx"))
-    (output/"speaker_notes_ru.md").write_text("\n".join(notes))
-    (output/"slides.json").write_text(json.dumps(manifests,ensure_ascii=False,indent=2)+"\n")
+    notes_name = "speaker_notes_ru.md" if basename == "final_research" else basename+"_notes_ru.md"
+    slides_name = "slides.json" if basename == "final_research" else basename+"_slides.json"
+    (output/notes_name).write_text("\n".join(notes))
+    (output/slides_name).write_text(json.dumps(manifests,ensure_ascii=False,indent=2)+"\n")

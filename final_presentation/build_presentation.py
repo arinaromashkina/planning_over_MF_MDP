@@ -31,6 +31,11 @@ SELECTIONS = read(LATEST / "selections.json")
 REF = read(LATEST / "paper_reference.csv")
 TABLES = read(PAPER / "tables.json")
 OLD_SOURCES = read(PAPER / "sources.json")
+FIGURE_SOURCE = read(HERE / "figures/source.json")
+for filename, expected in FIGURE_SOURCE["files"].items():
+    path = HERE / "figures" / filename
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == expected, filename
+    SOURCES[str(path.relative_to(ROOT))] = expected
 for relative, expected in OLD_SOURCES["sources"].items():
     actual = hashlib.sha256((ROOT / relative).read_bytes()).hexdigest()
     assert actual == expected, f"Changed pilot source: {relative}"
@@ -92,8 +97,10 @@ def new(title: str, section: str, source: str, notes: str, seconds: int = 45,
 
 
 from main_slides import build_main
+from backup_slides import build_backup
 
-build_main(new, metric, effect, pilot, fmt)
+build_main(new, metric, effect, pilot, fmt, SELECTIONS)
+build_backup(new, metric, effect, pilot, fmt)
 
 # Backup slides contain the complete benchmark coverage and explicit controls.
 for protocol in ["LLN", "GTS"]:
@@ -311,7 +318,7 @@ s = new("Источники и проверяемые артефакты", "Пр
         "В PPTX редактируются текст, таблицы и схемы; исходный LaTeX формул сохранён "
         "в заметках. PDF и PPTX построены из одной спецификации слайда.", 0, True)
 for i, (head, body) in enumerate([
-    ("Исходная статья", "Planning over Matrix-Factorization MDPs for Candidate Generation\narXiv:2607.02115v2; архив PlanMCTSALS"),
+    ("[1] Исходная статья", "M. Trapeznikov, M. Utushkin. Planning over Matrix-Factorization MDPs for Candidate Generation.\nKDD CJ Workshop, 2026; arXiv:2607.02115v2. Рис. 3 — источник иллюстрации."),
     ("Основная серия: iALS, confidence и поиск", "research/als_vs_ials/findings_ru.md • tables_ru.md\naggregate.csv • paired.csv • PROTOCOL.md"),
     ("Outcome, модели среды и GRPO", "research/paper/manuscript_ru.md • tables.json • sources.json\nresearch/report/stage2/ • research/report/tree_grpo/"),
     ("Пересборка презентации", "final_presentation/build_presentation.py\nREADME.md • speaker_notes_ru.md • source_manifest.json")]):
@@ -323,7 +330,10 @@ for i, (head, body) in enumerate([
 if __name__ == "__main__":
     total = sum(s.seconds for s in SLIDES if not s.appendix)
     assert 12*60 <= total <= 15*60, total
-    render(SLIDES, HERE)
+    main_slides = [s for s in SLIDES if not s.appendix]
+    backup_slides = [s for s in SLIDES if s.appendix]
+    render(main_slides, HERE)
+    render(backup_slides, HERE, basename="appendix_research")
     manifest = dict(
         research_scope="Completed test comparisons and separately labeled validation pilots",
         sources=SOURCES,
@@ -332,7 +342,12 @@ if __name__ == "__main__":
         appendix_slides=sum(s.appendix for s in SLIDES),
         planned_duration_seconds=total,
         metric_units="Ranking metrics in fractions unless explicitly labeled percentage points",
+        author="Ромашкина Арина",
+        supervisors=["Максим Утушкин", "Александр Дьяконов"],
+        course="Научная студия",
+        figure_sources=[FIGURE_SOURCE],
+        separate_appendix=True,
         used_records=USED,
     )
     (HERE/"source_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2)+"\n")
-    print(json.dumps({k: v for k, v in manifest.items() if k not in ["sources", "used_records"]}, ensure_ascii=False))
+    print(json.dumps({k: v for k, v in manifest.items() if k not in ["sources", "used_records", "figure_sources"]}, ensure_ascii=False))

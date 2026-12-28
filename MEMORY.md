@@ -1,3 +1,26 @@
+## Short scientific defense with author and paper figure — 2026-12-28
+
+Latest presentation supersedes the versions below: 11 main slides, planned
+12 min 25 sec (745 seconds), with a separate 19-slide appendix. Title names:
+Ромашкина Арина; scientific supervisors Максим Утушкин и Александр Дьяконов;
+course «Научная студия». Preserve these exact names and the problem → goal →
+formal task → method opening. Main body reduced from 705 to 438 words (38%);
+academic dark-blue/black styling, sparse tables and two main-deck equations.
+
+Main deliverables remain final_presentation/final_research.pdf and .pptx.
+Details now live in appendix_research.pdf/.pptx with separate specifications
+and speaker notes. Main slide 5 embeds unchanged Figure 3 (page 4) from the
+provided 2607.02115v2.pdf: movie history and recommendation tree. Visible credit
+to Trapeznikov and Utushkin (2026), full reference in notes/README/appendix;
+figures/source.json records provenance, crop and source/artifact hashes.
+This is the paper's method illustration, not our measured result.
+
+All 30 pages visually inspected; verification passed for native text/tables,
+geometry, fonts, notes, title details, source figure bytes and source hashes.
+Twelve source files and 30 pilot-source hashes checked. Test and validation
+series remain separate; no universal planning gain or full reproduction claim.
+No research jobs launched. User's archive and example presentations untouched.
+
 ## Defense narrative corrected after repeated feedback — 2026-12-28
 
 User rejected v2's framing: "сначала надо сформулировать проблему ... в чем

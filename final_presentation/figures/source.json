@@ -1,0 +1,19 @@
+{
+  "source": "outputs/author_reproduction/inspection/2607.02115v2.pdf",
+  "source_sha256": "7d155351d90a69d230753dc8d3defd5a3daaf388a9d03d6f5f146f9c3a6251c9",
+  "page": 4,
+  "figure": 3,
+  "clip_pdf_points": [
+    69.0,
+    337.0,
+    542.0,
+    611.0
+  ],
+  "operation": "extract the unchanged figure from the user-provided local PDF",
+  "citation": "Trapeznikov, M.; Utushkin, M. Planning over Matrix-Factorization MDPs for Candidate Generation. KDD CJ Workshop, 2026. arXiv:2607.02115v2. Figure 3.",
+  "url": "https://arxiv.org/abs/2607.02115v2",
+  "files": {
+    "paper_figure_3.png": "f3fe1eed6dd541bc801000dc35f4089fb930938663fb8a44c0144cfdf4085ccc",
+    "paper_figure_3.pdf": "b83e085d51af3f4991fd43f695d988912a3803b274954ea75135788ecf95ba3d"
+  }
+}
